@@ -1,36 +1,86 @@
 # Clóset Wada
 
-App Android para registrar tu ropa con la cámara, recortar cada prenda, confirmar su color y armar outfits con las 348 combinaciones del *Dictionary of Color Combinations* de Sanzo Wada.
+**Tu clóset, en clave de color.** Clóset Wada es una app para fotografiar tu ropa, recortar cada prenda, confirmar su color y armar outfits con las 348 combinaciones del *Dictionary of Color Combinations* de Sanzo Wada.
 
-Todo funciona dentro del celular: las prendas y sus fotos se guardan en el dispositivo, sin cuentas ni servidores.
+La app no depende de servicios de inteligencia artificial ni de servidores propios: el recorte, la detección de color y el motor de combinaciones corren en el propio dispositivo. Funciona como APK de Android (con Capacitor) y como página web.
 
-## Cómo obtener el APK (sin instalar nada)
+> **Estado:** Fase 1 (el clóset) funcional. La versión de referencia es el **Prototipo v0.1** de la rama [`prototipo-v1`](../../tree/prototipo-v1). Ver [Hoja de ruta](docs/roadmap.md).
 
-1. Sube este proyecto a un repositorio de GitHub.
-2. En el repositorio, entra a la pestaña **Actions** y abre **Compilar APK**. Se ejecuta solo con cada cambio en `main`; también puedes lanzarlo con **Run workflow**.
-3. Cuando termine (unos 5 minutos), abre la ejecución y descarga **closet-wada-apk** en la sección *Artifacts*. Es un `.zip` con el archivo `app-debug.apk`.
-4. Pasa el `.apk` al celular y ábrelo. Android pedirá permitir la instalación de apps de origen desconocido para esa app (por ejemplo, tu navegador o el administrador de archivos).
+---
 
-## Cómo compilarlo en tu computador
+## Qué hace
 
-Necesitas Node.js 20, JDK 17 y Android Studio.
+| | |
+| --- | --- |
+| **Registrar prendas** | Toma o sube una foto, recorta la prenda con varita, lazo y pinceles, y confirma el color de Wada que la app propone. |
+| **Planchar** | Muestra una prenda en formato de catálogo (13 formas y 7 patrones) en vez de la foto, si el usuario lo prefiere. |
+| **Combinar** | Probador por filas al estilo *Dress Me*: desliza cada tipo de prenda, fija las que te gustan y toca ✦ para que Wada complete el resto. |
+| **Buscar** | Buscador de prendas por nombre, tipo o color, con filtros por categoría y por color. |
+| **Colores** | Los 159 colores de Wada como franjas desplegables, con descripciones amigables, favoritos y búsqueda por estado de ánimo. |
+| **Guardados** | Outfits guardados y registro de "lo usé hoy" para no repetir. |
+| **Ideas** | Sugerencias para cada prenda nueva, aunque el clóset esté vacío. |
+| **Pinterest** | Abre una búsqueda de outfits con los colores de una combinación (sin copiar imágenes). |
+| **Usuarios nuevos** | Bienvenida de 4 pantallas, guía del probador y un clóset de ejemplo con 53 prendas reales. |
+| **Opiniones** | Botón "Opinar" para que los testers califiquen la app y dejen comentarios. |
+
+La guía completa, pantalla por pantalla, está en [docs/funcionalidades.md](docs/funcionalidades.md).
+
+## Probar la app
+
+**APK de Android (sin instalar nada en el computador)**
+
+1. En este repositorio, abre la pestaña **Actions** y entra a la ejecución más reciente de **Compilar APK** para la rama que quieras (se compila sola con cada cambio, en todas las ramas).
+2. En la sección **Artifacts**, descarga `closet-wada-apk-<rama>`. Es un `.zip` con `app-debug.apk`.
+3. Pasa el `.apk` al celular y ábrelo. Android pedirá permitir la instalación desde esa fuente.
+
+**En el navegador**
+
+```bash
+cd www
+python3 -m http.server 8000
+# abre http://localhost:8000
+```
+
+En el navegador las prendas se guardan solo en ese navegador (IndexedDB).
+
+## Desarrollo rápido
+
+Requisitos para compilar el APK en tu equipo: Node.js 20, JDK 17 y Android SDK (o Android Studio).
 
 ```bash
 npm ci
 npx cap sync android
-npx cap open android   # abre Android Studio; luego Build > Build APK(s)
+npm run apk          # genera android/app/build/outputs/apk/debug/app-debug.apk
 ```
+
+Toda la app vive en `www/index.html` (HTML, CSS y JavaScript en un solo archivo, con los datos de Wada incluidos). Detalles en [docs/desarrollo.md](docs/desarrollo.md).
 
 ## Estructura
 
-| Carpeta | Qué contiene |
+| Ruta | Contenido |
 | --- | --- |
-| `www/` | La app completa (HTML, CSS y JavaScript en un solo archivo, con los datos de Wada incluidos) |
-| `android/` | Proyecto Android generado por Capacitor |
-| `.github/workflows/apk.yml` | Compilación automática del APK en GitHub Actions |
+| `www/index.html` | La app completa |
+| `www/demo-closet.json`, `www/demo/` | Clóset de ejemplo: 53 prendas reales recortadas (WebP) y sus colores |
+| `android/` | Proyecto Android generado por Capacitor (`co.estelarmaster.closetwada`) |
+| `.github/workflows/apk.yml` | Compilación automática del APK en GitHub Actions, en todas las ramas |
+| `docs/` | Documentación del proyecto |
 
-## Notas
+## Documentación
 
-- El APK de prueba (`debug`) sirve para instalarlo en tu celular y compartirlo con amigos. Para publicar en Google Play hay que generar una versión firmada (`release`).
-- La detección de color usa CIELAB y Delta E 2000; el recorte (varita, lazo y pinceles) corre en el propio celular.
-- Datos de color: [mattdesl/dictionary-of-colour-combinations](https://github.com/mattdesl/dictionary-of-colour-combinations).
+| Documento | Para qué sirve |
+| --- | --- |
+| [Funcionalidades](docs/funcionalidades.md) | Qué hace cada pantalla y cada flujo |
+| [Arquitectura](docs/arquitectura.md) | Cómo está organizado el código: estado, render, hojas, acciones y almacenamiento |
+| [Motor de color](docs/motor-de-color.md) | CIELAB, Delta E 2000, extracción de colores y algoritmos de combinación |
+| [Modelo de datos](docs/datos.md) | Qué se guarda, dónde y con qué forma |
+| [Desarrollo](docs/desarrollo.md) | Correr, probar, compilar y convenciones del código |
+| [Ramas y versiones](docs/ramas-y-versiones.md) | Qué contiene cada rama y cuál usar como base |
+| [Hoja de ruta](docs/roadmap.md) | Estado de la Fase 1, pendientes y propuesta para la Fase 2 |
+
+## Créditos y licencias de terceros
+
+- **Colores y combinaciones:** datos del libro *A Dictionary of Color Combinations* de Sanzo Wada (1883–1967), publicado por Seigensha. Se usa el conjunto de datos [mattdesl/dictionary-of-colour-combinations](https://github.com/mattdesl/dictionary-of-colour-combinations) (licencia MIT), basado en el trabajo de [dblodorn/sanzo-wada](https://github.com/dblodorn/sanzo-wada).
+- **Fotos del clóset de ejemplo:** [clothing-dataset-small](https://github.com/alexeygrigorev/clothing-dataset-small) de Alexey Grigorev (licencia CC0 1.0). Las fotos se recortaron y se ajustaron de tamaño para la app.
+- **App Android:** [Capacitor](https://capacitorjs.com/) 6.
+
+El código de este repositorio todavía no declara una licencia propia.
