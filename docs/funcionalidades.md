@@ -1,6 +1,6 @@
 # Funcionalidades
 
-Guía de lo que hace la app, pantalla por pantalla. Describe el **Prototipo v0.1** (rama `prototipo-v1`).
+Guía de lo que hace la app, pantalla por pantalla. Describe el **Prototipo v0.2** (rama `main`).
 
 La app tiene cuatro pestañas abajo (**Inicio**, **Combinar**, **Colores** y **Guardados**) y un botón **+** central para agregar prendas.
 
@@ -134,7 +134,7 @@ Debajo de las filas, la app revisa en vivo lo que se armó:
 Arriba de Combinar hay una barra de búsqueda con dos íconos integrados a la derecha:
 
 - **Ver todas** (con el número de combinaciones posibles): una cuadrícula de miniaturas. Al tocar una, se carga en las filas. Respeta lo fijado.
-- **Ajustar:** "¿Qué tan fiel a la paleta de Wada?" (de *Muy fiel* a *Más opciones*), "Mostrar mis prendas", clóset de prueba, volver a ver la bienvenida y dar una opinión.
+- **Ajustar:** "¿Qué tan fiel a la paleta de Wada?" (de *Muy fiel* a *Más opciones*), "Mostrar mis prendas", copia de seguridad, clóset de prueba, volver a ver la bienvenida y dar una opinión.
 
 Al tocar la barra se abre el buscador de prendas:
 
@@ -181,6 +181,20 @@ Junto con la opinión se envía la pantalla actual, cuántas prendas tiene la pe
 - **Dónde se guardan:** en la base de datos de la página web.
 - **Quién las lee:** solo el dueño, en **Ajustar › Comentarios de testers**, con nombre, cara, etiquetas y promedio.
 - **Si no se puede guardar** (en la APK o para alguien con permiso solo de lectura): la app ofrece enviar la opinión por WhatsApp o copiarla.
+
+## Copia de seguridad
+
+En el APK y en el navegador, el clóset vive solo en ese dispositivo: si se borra la app o se cambia de celular, se pierde. La copia de seguridad lo evita.
+
+- **Dónde está:** en **Combinar › Ajustar › Copia de seguridad** y con el enlace "Copia de seguridad" al final de Inicio.
+- **Exportar:** crea un archivo `closet-wada-AAAA-MM-DD.json` con todas las prendas (con sus fotos, reducidas a WebP de hasta 1200 px), los outfits guardados y los colores favoritos.
+  - En el celular se abre el menú de compartir de Android, para guardarlo en Drive, Archivos o enviarlo por WhatsApp.
+  - En el navegador se descarga.
+  - En la página publicada, el navegador pide confirmar la descarga.
+- **Importar:** se elige el archivo y la app muestra cuántas prendas y outfits trae antes de agregarlos.
+  - Las prendas que ya están no se duplican y nada de lo actual se borra.
+  - Los outfits se reconectan con sus prendas.
+- **Recordatorio:** en Inicio, si hay 5 prendas o más guardadas solo en el dispositivo y no hay una copia de los últimos 30 días, aparece una nota para hacerla.
 
 ## Accesibilidad
 

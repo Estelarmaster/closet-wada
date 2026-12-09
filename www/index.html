@@ -666,6 +666,7 @@ h2.sec, .sec-head h2 { font-family: var(--f-display); font-weight: 800; font-siz
 
 <input type="file" id="in-camera" class="vh" accept="image/*" capture="environment" tabindex="-1" aria-hidden="true">
 <input type="file" id="in-gallery" class="vh" accept="image/*" tabindex="-1" aria-hidden="true">
+<input type="file" id="in-backup" class="vh" accept=".json,application/json" tabindex="-1" aria-hidden="true">
 
 <div class="sheet" id="sheet" hidden>
   <button class="sheet-bg" data-action="close-sheet" aria-label="Cerrar" tabindex="-1"></button>
@@ -1429,7 +1430,9 @@ function viewCloset() {
         ? `<button class="chip" data-action="filter" data-f="all" aria-pressed="false">Volver a todas</button>`
         : `<button class="chip" data-action="filter" data-f="all" aria-pressed="${S.filter === 'all'}">Todas<span class="n">${active.length}</span></button>${CATS.filter(c => counts[c.id]).map(c => `<button class="chip" data-action="filter" data-f="${c.id}" aria-pressed="${S.filter === c.id}">${c.chip}<span class="n">${counts[c.id]}</span></button>`).join('')}${archived.length ? `<button class="chip" data-action="filter" data-f="archived" aria-pressed="false">Archivadas<span class="n">${archived.length}</span></button>` : ''}`}
     </div>
-    ${list.length ? `<div class="grid">${list.map(card).join('')}</div>` : `<div class="empty" style="margin-top:12px">${q ? 'No encontré prendas con esa búsqueda.' : 'No hay prendas con este filtro.'}</div>`}`;
+    ${list.length ? `<div class="grid">${list.map(card).join('')}</div>` : `<div class="empty" style="margin-top:12px">${q ? 'No encontré prendas con esa búsqueda.' : 'No hay prendas con este filtro.'}</div>`}
+    ${backupDue() ? `<p class="note" style="margin-top:16px">Tu clóset vive ${IN_APP ? 'solo en este celular' : 'solo en este navegador'} y aún no tiene una copia reciente. <button class="linkbtn" data-action="backup-open">Hacer una copia de seguridad</button></p>` : ''}
+    ${S.garments.length || S.mode === 'local' ? `<p class="proto-ver" style="margin-top:20px"><button class="linkbtn" data-action="backup-open">Copia de seguridad</button></p>` : ''}`;
 }
 function viewSaved() {
   if (!S.loaded) return loaderHtml('Cargando…');
@@ -1891,7 +1894,7 @@ function drPut(g, pin) {
 
 
 /* ---------- Bienvenida para usuarios nuevos ---------- */
-const APP_VERSION = 'Prototipo v0.1';
+const APP_VERSION = 'Prototipo v0.2';
 function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
 function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 const CAM_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
@@ -2000,6 +2003,109 @@ async function fbLoadAll() {
     S.fbAll = { loading: false, list };
   } catch (e) { S.fbAll = { loading: false, list: [], error: true }; }
   renderSheet();
+}
+
+
+/* ---------- Copia de seguridad del clóset ---------- */
+const BACKUP_SCHEMA = 1;
+function blobToDataURL(b) { return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => rej(r.error); r.readAsDataURL(b); }); }
+async function dataURLToBlob(u) { const r = await fetch(u); return r.blob(); }
+// Las fotos van como WebP de hasta 1200 px para que la copia no pese demasiado
+async function compactPhoto(blob) {
+  try {
+    const url = URL.createObjectURL(blob);
+    const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; });
+    const k = Math.min(1, 1200 / Math.max(img.naturalWidth, img.naturalHeight));
+    const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(img.naturalWidth * k)); c.height = Math.max(1, Math.round(img.naturalHeight * k));
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+    const out = await new Promise(res => c.toBlob(res, 'image/webp', 0.85));
+    return out && out.size < blob.size ? out : blob;
+  } catch (e) { return blob; }
+}
+function backupStamp() { const t = Number(lsGet('closet-wada-lastbackup')); return t > 0 ? t : 0; }
+function backupDue() { return S.mode === 'local' && !S.demo && S.garments.length >= 5 && Date.now() - backupStamp() > 30 * 864e5; }
+async function buildBackup(onStep) {
+  const gs = S.garments, out = [];
+  for (let i = 0; i < gs.length; i++) {
+    const g = gs[i]; if (onStep) onStep(i + 1, gs.length);
+    let photo = null;
+    const src = g.assetId ? gSrc(g) : null;
+    if (src && !src.startsWith('data:')) {
+      try { const r = await fetch(src); if (r.ok) photo = await blobToDataURL(await compactPhoto(await r.blob())); } catch (e) {}
+    }
+    const c = Object.assign({}, g); delete c.assetId;
+    out.push(Object.assign(c, { photo }));
+  }
+  return { app: 'closet-wada', schema: BACKUP_SCHEMA, version: APP_VERSION, exportedAt: new Date().toISOString(), garments: out, outfits: S.outfits.map(o => Object.assign({}, o)), favs: (S.favs || []).slice() };
+}
+async function deliverBackup(json, filename) {
+  const P = IN_APP && window.Capacitor && window.Capacitor.Plugins;
+  if (P && P.Filesystem && P.Share) {
+    // En el celular: se escribe el archivo y se abre el menú de compartir (Drive, WhatsApp, Archivos…)
+    const w = await P.Filesystem.writeFile({ path: filename, data: json, directory: 'CACHE', encoding: 'utf8' });
+    await P.Share.share({ title: 'Copia de Clóset Wada', text: 'Copia de seguridad de mi clóset', url: w.uri, dialogTitle: 'Guardar la copia de seguridad' });
+    return;
+  }
+  let dl = null;
+  try { dl = window.claude && typeof window.claude.use === 'function' ? await claude.use('downloads') : null; } catch (e) { dl = null; }
+  if (dl) { await dl.save({ filename, data: new Blob([json], { type: 'application/json' }) }); return; }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([json], { type: 'application/json' })); a.download = filename;
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 3000);
+}
+async function exportBackup() {
+  if (!S.garments.length || (S.bk && S.bk.busy)) return;
+  S.bk = { busy: true, msg: 'Preparando la copia…' }; renderSheet();
+  try {
+    const data = await buildBackup((i, n) => { S.bk.msg = `Copiando fotos: ${i} de ${n}…`; const m = $('#bk-msg'); if (m) m.textContent = S.bk.msg; });
+    const d = new Date(), pad = x => String(x).padStart(2, '0');
+    await deliverBackup(JSON.stringify(data), `closet-wada-${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}.json`);
+    lsSet('closet-wada-lastbackup', String(Date.now()));
+    S.bk = { done: `Copia lista: ${data.garments.length} prendas y ${data.outfits.length} outfits.` };
+  } catch (e) {
+    const code = e && (e.code || e.message || '');
+    S.bk = { error: /declined|cancel/i.test(String(code)) ? 'No se guardó la copia.' : 'No se pudo crear la copia. Inténtalo de nuevo.' };
+  }
+  render();
+}
+async function readBackup(file) {
+  if (!file) return;
+  let data = null;
+  try { data = JSON.parse(await file.text()); } catch (e) { data = null; }
+  if (!data || data.app !== 'closet-wada' || !Array.isArray(data.garments)) {
+    S.bk = { error: 'Ese archivo no es una copia de Clóset Wada.' }; openSheet('backup'); return;
+  }
+  S.bk = { pending: data, file: file.name };
+  if (!S.stack.length || S.stack[S.stack.length - 1].type !== 'backup') openSheet('backup'); else renderSheet();
+}
+async function runImport() {
+  const d = S.bk && S.bk.pending; if (!d || S.bk.busy) return;
+  S.bk.busy = true; S.bk.msg = 'Importando…'; renderSheet();
+  const idMap = {}; let added = 0, skipped = 0;
+  try {
+    for (let i = 0; i < d.garments.length; i++) {
+      const g = d.garments[i];
+      const same = S.garments.find(x => x.id === g.id || (x.createdAt === g.createdAt && x.name === g.name));
+      if (same) { idMap[g.id] = same.id; skipped++; continue; }
+      let assetId = null;
+      if (g.photo) { try { const b = await dataURLToBlob(g.photo); assetId = await Store.uploadPhoto(b, b.type || 'image/png'); } catch (e) {} }
+      const doc = Object.assign({}, g); delete doc.id; delete doc.photo; doc.assetId = assetId;
+      idMap[g.id] = await Store.addGarment(doc); added++;
+      S.bk.msg = `Importando prendas: ${i + 1} de ${d.garments.length}…`; const m = $('#bk-msg'); if (m) m.textContent = S.bk.msg;
+    }
+    let outs = 0;
+    for (const o of d.outfits || []) {
+      const ids = (o.garmentIds || []).map(id => idMap[id]).filter(Boolean);
+      if (!ids.length || ids.length !== (o.garmentIds || []).length) continue;
+      const key = ids.slice().sort().join(',');
+      if (S.outfits.some(x => (x.garmentIds || []).slice().sort().join(',') === key && x.comboNo === o.comboNo)) continue;
+      await Store.addOutfit({ comboNo: o.comboNo || 0, garmentIds: ids, createdAt: o.createdAt || Date.now(), wornAt: (o.wornAt || []).slice(-30) }); outs++;
+    }
+    const favs = [...new Set((S.favs || []).concat(d.favs || []))];
+    if (favs.length !== (S.favs || []).length) { S.favs = favs; Store.saveFavs(); }
+    S.bk = { done: `Listo: ${added} ${added === 1 ? 'prenda' : 'prendas'} y ${outs} ${outs === 1 ? 'outfit' : 'outfits'} agregados${skipped ? ` (${skipped} ya ${skipped === 1 ? 'estaba' : 'estaban'})` : ''}.` };
+  } catch (e) { S.bk = { error: 'La importación se detuvo. Lo que alcanzó a entrar quedó guardado.' }; }
+  render();
 }
 
 /* ---------- Probador: una fila por tipo de prenda ---------- */
@@ -2291,6 +2397,25 @@ const SHEETS = {
     const res = S.pasRes || [];
     return { title: res.length === 1 ? '1 outfit posible' : `${res.length} outfits posibles`, body: `<div class="pas-grid">${res.map((o, k) => `<button class="pas-mini${k === S.pasIdx ? ' cur' : ''}" data-action="pas-pick" data-k="${k}" aria-label="Outfit ${k + 1}, combinación ${o.combo.no}"><div class="stage"><div class="bgl" style="background:${pasBg(o)}"></div>${pasLayer(o)}</div>${pasStrip(o)}<span class="mini-no">N.º ${o.combo.no} · ${fitLabel(o.score)}</span></button>`).join('')}</div>` };
   },
+  backup() {
+    const b = S.bk || {}, n = S.garments.length, last = backupStamp();
+    const where = S.mode === 'cloud' ? 'en tu cuenta' : IN_APP ? 'solo en este celular' : 'solo en este navegador';
+    if (b.pending) {
+      const d = b.pending, when = d.exportedAt ? new Date(d.exportedAt).toLocaleDateString('es-CO', { day: 'numeric', month: 'long', year: 'numeric' }) : 'fecha desconocida';
+      return { title: 'Importar copia', body: `
+        <p style="margin:0">La copia <b>${esc(b.file || '')}</b> es del ${esc(when)} y trae <b>${d.garments.length} ${d.garments.length === 1 ? 'prenda' : 'prendas'}</b> y <b>${(d.outfits || []).length} ${(d.outfits || []).length === 1 ? 'outfit' : 'outfits'}</b>.</p>
+        <p class="hint" style="margin:0">Se agregan a tu clóset. Las prendas que ya tienes no se duplican y nada de lo actual se borra.</p>
+        ${b.busy ? `<p id="bk-msg" role="status">${esc(b.msg || '')}</p>` : ''}
+        <div class="row"><button class="btn primary" data-action="bk-import"${b.busy ? ' disabled' : ''}>Importar</button><button class="btn" data-action="bk-cancel"${b.busy ? ' disabled' : ''}>Cancelar</button></div>` };
+    }
+    return { title: 'Copia de seguridad', body: `
+      <p style="margin:0">Tu clóset se guarda <b>${where}</b>. ${S.mode === 'cloud' ? 'Una copia te sirve para pasarlo a la app del celular.' : 'Si cambias de teléfono o borras la app, se pierde: haz una copia y guárdala en Drive o en WhatsApp.'}</p>
+      <p class="hint" style="margin:0">${last ? 'Última copia: ' + esc(new Date(last).toLocaleDateString('es-CO', { day: 'numeric', month: 'long', year: 'numeric' })) + '.' : 'Todavía no has hecho una copia.'} La copia incluye tus prendas con sus fotos, tus outfits y tus colores favoritos.</p>
+      ${b.busy ? `<p id="bk-msg" role="status">${esc(b.msg || '')}</p>` : ''}
+      ${b.done ? `<p class="note" role="status" style="margin:0">${esc(b.done)}</p>` : ''}${b.error ? `<p class="note" role="alert" style="margin:0">${esc(b.error)}</p>` : ''}
+      <div class="row"><button class="btn primary" data-action="bk-export"${!n || b.busy ? ' disabled' : ''}>${n ? `Exportar copia · ${n} ${n === 1 ? 'prenda' : 'prendas'}` : 'Aún no tienes prendas'}</button>
+        <label class="btn" for="in-backup">Importar copia</label></div>` };
+  },
   pasadj() {
     const p = pool();
     const opts = [`<option value="">Sorpréndeme: todo el clóset</option>`].concat(CATS.map(c => {
@@ -2308,6 +2433,7 @@ const SHEETS = {
         <span class="hint">Con fotos originales, solo se ven planchadas las prendas sin foto y las que planches tú desde su ficha.</span></div>
       ${S.garments.length ? `<div class="field"><span class="eyebrow">Clóset de prueba</span><div class="row"><button class="btn small${S.demo ? ' primary' : ''}" data-action="${S.demo ? 'demo-off' : 'demo-on'}">${S.demo ? 'Salir del clóset de prueba' : 'Usar clóset de prueba con fotos reales'}</button></div>
         <span class="hint">Más de 50 prendas reales fotografiadas en casa, para ver cómo se ve la app con ropa de verdad. Tu clóset no cambia.</span></div>` : ''}
+      <div class="field"><span class="eyebrow">Tu clóset</span><div class="row"><button class="btn small" data-action="backup-open">Copia de seguridad</button></div></div>
       <div class="field"><span class="eyebrow">Ayuda</span><div class="row"><button class="btn small" data-action="onb-again">Ver la bienvenida otra vez</button><button class="btn small" data-action="fb-open">Dar mi opinión</button>${S.isOwner && Store.anyDb ? '<button class="btn small" data-action="fb-admin">Comentarios de testers</button>' : ''}</div></div>
       <p class="proto-ver">Clóset Wada · ${APP_VERSION}</p>` };
   },
@@ -2773,6 +2899,10 @@ const A = {
     S.demo = true; demoReset(); closeAll(); render(); window.scrollTo({ top: 0 }); toast(`Clóset de prueba: ${DEMO.length} prendas reales.`);
   },
   'demo-off'() { S.demo = false; demoReset(); closeAll(); render(); window.scrollTo({ top: 0 }); },
+  'backup-open'() { S.bk = null; closeAll(); openSheet('backup'); },
+  'bk-export'() { exportBackup(); },
+  'bk-import'() { runImport(); },
+  'bk-cancel'() { S.bk = null; renderSheet(); },
   'coach-ok'() { lsSet('closet-wada-coach', '1'); const c = document.querySelector('.coach'); if (c) c.remove(); },
   'onb-again'() { closeAll(); Onb.open(); },
   'fb-open'() { S.fb = null; openSheet('feedback'); },
@@ -2965,6 +3095,7 @@ document.addEventListener('input', e => {
 document.addEventListener('change', async e => {
   const t = e.target;
   if (t.id === 'in-camera' || t.id === 'in-gallery') { const f = t.files && t.files[0]; t.value = ''; handleFile(f); }
+  else if (t.id === 'in-backup') { const f = t.files && t.files[0]; t.value = ''; readBackup(f); }
   else if (t.id === 'f-anchor') { S.anchor = t.value; S.pasIdx = 0; render(); }
   else if (t.id === 'f-tol') { S.pasIdx = 0; render(); }
   else if (t.id === 'fab-size') { extractFabric(); }

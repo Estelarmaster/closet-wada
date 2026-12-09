@@ -1,17 +1,24 @@
 {
   "name": "closet-wada",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Clóset Wada: tu ropa combinada con las 348 combinaciones de Sanzo Wada",
   "scripts": {
     "sync": "cap sync android",
-    "apk": "cap sync android && cd android && ./gradlew assembleDebug"
+    "apk": "cap sync android && cd android && ./gradlew assembleDebug",
+    "test": "playwright test",
+    "apk:release": "cap sync android && cd android && ./gradlew assembleRelease bundleRelease"
   },
   "dependencies": {
     "@capacitor/android": "^6.2.0",
-    "@capacitor/core": "^6.2.0"
+    "@capacitor/core": "^6.2.0",
+    "@capacitor/filesystem": "^6.0.4",
+    "@capacitor/share": "^6.0.4"
   },
   "devDependencies": {
-    "@capacitor/cli": "^6.2.0"
-  }
+    "@capacitor/cli": "^6.2.0",
+    "@playwright/test": "^1.63.0"
+  },
+  "license": "UNLICENSED",
+  "author": "Estelarmaster"
 }

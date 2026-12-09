@@ -10,6 +10,7 @@
 | Bienvenida vista | `localStorage` `closet-wada-onboarded` | Lo anterior y además `…/prefs/app` |
 | Guía del probador vista | `localStorage` `closet-wada-coach` | Igual |
 | Preferencias de interfaz | `localStorage` `closet-wada-prefs` | Igual |
+| Fecha de la última copia de seguridad | `localStorage` `closet-wada-lastbackup` | Igual |
 | Opiniones de testers | No se guardan: se ofrece WhatsApp o copiar | `feedback/<id del tester>` |
 
 Si IndexedDB no está disponible, la app usa `localStorage` (`closet-wada-data`) como respaldo, con mucho menos espacio.
@@ -88,6 +89,24 @@ Una prenda imaginada no tiene foto (`assetId` y `thumb` en `null`) y siempre se 
 
 Reglas de acceso declaradas en la página: `feedback` se lee y se escribe solo como dueño; `feedback/{self}` se lee y se escribe con nivel *interact*. Por eso los testers deben recibir la página compartida como **Colaboradores**.
 
+## Copia de seguridad (`closet-wada-AAAA-MM-DD.json`)
+
+```jsonc
+{
+  "app": "closet-wada",        // la importación rechaza cualquier otro archivo
+  "schema": 1,
+  "version": "Prototipo v0.2",
+  "exportedAt": "2026-12-09T12:00:00.000Z",
+  "garments": [ { /* prenda sin assetId */ "photo": "data:image/webp;base64,…" } ],
+  "outfits": [ /* outfits tal como se guardan */ ],
+  "favs": [ 12, 48 ]
+}
+```
+
+- **Fotos:** cada prenda lleva su foto como data URL, en WebP de hasta 1200 px. Las prendas imaginadas llevan `photo: null`.
+- **Al importar:** la foto se vuelve a subir al almacenamiento del destino, la prenda recibe un `id` nuevo y los outfits se reconectan con un mapa de `id` viejo a nuevo.
+- **Sin duplicados:** una prenda se considera repetida si coincide su `id`, o su `createdAt` y su `name`.
+
 ## Clóset de ejemplo (`www/demo-closet.json`)
 
 Es un arreglo de 53 prendas con la forma `{ name, category, shape, colors, neutral, thumb }`. En este caso `thumb` es la ruta relativa a la foto recortada (`demo/gNN.webp`, 800 px aproximadamente, con transparencia). Al cargarse se convierten en prendas de solo lectura con `demo: true` y `example: true`.
@@ -96,4 +115,4 @@ Los colores se calcularon con el mismo método de la app y se corrigieron a mano
 
 ## Migraciones
 
-No hay esquema versionado. Los campos nuevos son opcionales y el código los trata como ausentes: `look`, `chosen` y `favs` se agregaron así. Para cambios que rompan el formato, conviene agregar un campo `schema` antes de la Fase 2.
+Las prendas y los outfits guardados no tienen esquema versionado. Los campos nuevos son opcionales y el código los trata como ausentes: `look`, `chosen` y `favs` se agregaron así. La copia de seguridad sí lleva `schema: 1`. Para cambios que rompan el formato de los datos guardados, conviene agregar un campo `schema` también ahí antes de la Fase 2.

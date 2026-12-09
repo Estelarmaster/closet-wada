@@ -39,7 +39,7 @@ El `<script>` está dividido en secciones marcadas con comentarios `/* ---------
 10. **Pasarela (legado):** funciones `pas*`. Hoy solo se usan para dibujar las miniaturas de "Ver todas".
 11. **Fijar y completar:** `pinColor()`, `drComplete()`.
 12. **Buscador de Combinar:** `drSearchBar()`, `drSearchHtml()`.
-13. **Bienvenida y opiniones:** `Onb`, `coachHtml()`, `fbSend()`, `fbLoadAll()`.
+13. **Bienvenida, opiniones y copia de seguridad:** `Onb`, `coachHtml()`, `fbSend()`, `fbLoadAll()`, `buildBackup()`, `deliverBackup()`, `exportBackup()`, `readBackup()`, `runImport()`.
 14. **Probador por filas:** `drItems()`, `matchMix()`, `drFoot()`, `mountDress()`, `drApply()`.
 15. **Franjas de color:** `DESC` (frase, "Transmite", "Te recuerda a" y "Lúcelo en" para cada color), favoritos y acordeones.
 16. **Hojas:** `openSheet`, `closeSheet`, `closeAll`, `renderSheet` y el diccionario `SHEETS`.
@@ -87,7 +87,7 @@ Las tarjetas con `role="button"` también responden a Enter y Espacio desde el m
 
 ### Hojas
 
-`SHEETS` es un diccionario de funciones que devuelven `{ title, body }`: `add`, `draft`, `imagine`, `garment`, `ideas`, `pick`, `color`, `combo`, `pasall`, `pasadj`, `feedback` y `fbadmin`. Para abrir una, usa `openSheet('tipo', datos)`. Encima de una hoja se puede abrir otra (por ejemplo, elegir color desde el registro), y "Volver" regresa a la anterior.
+`SHEETS` es un diccionario de funciones que devuelven `{ title, body }`: `add`, `draft`, `imagine`, `garment`, `ideas`, `pick`, `color`, `combo`, `pasall`, `pasadj`, `backup`, `feedback` y `fbadmin`. Para abrir una, usa `openSheet('tipo', datos)`. Encima de una hoja se puede abrir otra (por ejemplo, elegir color desde el registro), y "Volver" regresa a la anterior.
 
 ### Probador
 
@@ -114,7 +114,9 @@ Por eso la app cambia de color cada día.
 - `appName`: Clóset Wada
 - `webDir`: `www`
 
-El permiso de cámara está declarado en `android/app/src/main/AndroidManifest.xml`. La app no usa plugins nativos: la cámara y la galería se abren con `<input type="file" accept="image/*" capture>`.
+El permiso de cámara está declarado en `android/app/src/main/AndroidManifest.xml`. La cámara y la galería se abren con `<input type="file" accept="image/*" capture>`, sin plugins.
+
+Los únicos complementos nativos son **Filesystem** y **Share** (`@capacitor/filesystem` y `@capacitor/share`). Los usa la copia de seguridad para escribir el archivo y abrir el menú de compartir de Android. La app los toma de `Capacitor.Plugins`, que existe solo dentro del APK.
 
 ## Decisiones de diseño
 

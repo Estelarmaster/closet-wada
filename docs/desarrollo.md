@@ -7,6 +7,7 @@
 | Editar y probar en el navegador | Un editor y cualquier servidor estático (Python 3 sirve) |
 | Compilar el APK en tu equipo | Node.js 20, JDK 17 y Android SDK (o Android Studio) |
 | Compilar el APK sin instalar nada | Solo subir los cambios a GitHub: lo hace GitHub Actions |
+| Correr las pruebas | Node.js 20 y Chromium de Playwright (`npx playwright install chromium`) |
 
 ## Correr en el navegador
 
@@ -29,7 +30,13 @@ A['demo-on']();                                                         // forza
 
 ## Compilar el APK
 
-**En GitHub (recomendado).** El flujo `.github/workflows/apk.yml` se ejecuta con cada `push` a **cualquier rama** y también a mano con *Run workflow*. Instala Node 20 y JDK 17, ejecuta `npx cap sync android` y `./gradlew assembleDebug`. Luego publica el artefacto `closet-wada-apk-<rama>` con `app-debug.apk` adentro. Tarda unos 5 minutos.
+**En GitHub (recomendado).** El flujo `.github/workflows/apk.yml` se ejecuta con cada `push` a **cualquier rama** y también a mano con *Run workflow*. Tiene tres trabajos:
+
+1. **Pruebas:** corre `npx playwright test`.
+2. **APK de pruebas:** si las pruebas pasan, ejecuta `npx cap sync android` y `./gradlew assembleDebug`, y publica `closet-wada-apk-<rama>`.
+3. **Versión firmada:** solo en `main` o a mano, y solo si existe la llave en los secretos. Publica `closet-wada-release-<número>` con el APK y el AAB firmados.
+
+Todo tarda unos 6 a 8 minutos.
 
 **En tu equipo:**
 
@@ -56,15 +63,29 @@ Cada vez que cambies `www/`, ejecuta `npx cap sync android` (el script `apk` ya 
 - **Accesibilidad:** botones reales (`<button>`) o `role="button"` con `tabindex="0"`, `aria-label` en los íconos y `aria-pressed` en los interruptores.
 - **Datos que crecen:** campos nuevos opcionales y tolerantes a ausencia (ver [Modelo de datos](datos.md#migraciones)).
 
-## Cómo se probó hasta ahora
+## Pruebas automáticas
 
-No hay pruebas automáticas en el repositorio. Cada cambio se verificó con **Playwright** (Chromium sin interfaz, con viewport de celular de 390 × 844) sirviendo `www/` con `python3 -m http.server`. Los scripts:
+`tests/app.spec.js` recorre la app con **Playwright**, en Chromium sin interfaz y con pantalla de celular (390 × 844). Cada prueba arranca con el almacenamiento vacío y además falla si aparece cualquier error de JavaScript en la página. Hay 7 pruebas:
 
-- recorrían los flujos (bienvenida, registrar una prenda con una foto generada, recortar, confirmar colores, planchar, fijar, buscar, opinar);
-- tomaban capturas en modo claro y oscuro;
-- revisaban que no hubiera errores de JavaScript en la consola.
+| Prueba | Qué comprueba |
+| --- | --- |
+| Bienvenida | Sale la primera vez, lleva al probador y no vuelve a salir |
+| Clóset de ejemplo | Carga las 53 prendas reales |
+| Registrar una prenda | Foto, recorte automático, confirmar colores, tipo y guardar; aparecen las ideas |
+| Buscadores | Ninguno escribe al revés (Imaginar, Elegir color, Inicio, Colores, Combinar) |
+| Probador | Fijar una fila y completar con Wada sin mover lo fijado |
+| Copia de seguridad | Exportar, importar en un "celular nuevo" vacío y no duplicar al importar dos veces |
+| Pestañas | Todas abren en modo oscuro y con movimiento reducido |
 
-Para la siguiente fase se recomienda guardar esos recorridos como pruebas en `tests/` y correrlos en el mismo flujo de GitHub Actions antes de compilar el APK.
+```bash
+npm ci
+npx playwright install chromium   # la primera vez
+npm test
+```
+
+En GitHub Actions las pruebas corren antes de compilar: si una falla, no se genera el APK, y el reporte queda en **Artifacts** como `reporte-pruebas-<rama>`.
+
+> **No cubren** lo que solo pasa en el celular: la cámara real y el menú de compartir del APK. Eso se prueba a mano.
 
 Recorrido mínimo para probar a mano antes de publicar:
 
@@ -73,10 +94,13 @@ Recorrido mínimo para probar a mano antes de publicar:
 3. En Combinar: deslizar filas, fijar una prenda, tocar ✦ dos veces y guardar el outfit.
 4. Buscar "azul" en Combinar y en Inicio; buscar "calma" en Colores; escribir en "Imaginar prenda" y comprobar que el texto no sale al revés.
 5. En Guardados, tocar "Lo usé hoy".
-6. Repetir en modo oscuro y con movimiento reducido.
+6. En el APK: exportar una copia de seguridad, compartirla a Drive o WhatsApp y volver a importarla.
+7. Repetir en modo oscuro y con movimiento reducido.
 
 ## Publicar una versión para testers
 
 La vista previa web del prototipo se publica como página privada en claude.ai, y el dueño la comparte desde su menú *Compartir*. Los testers deben entrar como **Colaboradores** para que sus prendas y opiniones se guarden en la nube. En el APK las opiniones se envían por WhatsApp.
 
-Al publicar una versión nueva, actualiza `APP_VERSION` en `www/index.html` (hoy `Prototipo v0.1`). Esa versión aparece en Ajustar y en cada opinión recibida.
+Al publicar una versión nueva, actualiza `APP_VERSION` en `www/index.html` (hoy `Prototipo v0.2`), `version` en `package.json` y `versionName` en `android/app/build.gradle`. La versión aparece en Ajustar y en cada opinión recibida.
+
+Para la versión firmada de Google Play, ver [Publicar en Google Play](publicar-en-google-play.md).

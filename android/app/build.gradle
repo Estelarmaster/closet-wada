@@ -7,8 +7,9 @@ android {
         applicationId "co.estelarmaster.closetwada"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
-        versionName "1.0"
+        // En GitHub Actions el número de versión sube solo con cada compilación (Google Play lo exige)
+        versionCode((System.getenv("CW_VERSION_CODE") ?: "1").toInteger())
+        versionName "0.2.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -16,8 +17,23 @@ android {
             ignoreAssetsPattern '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    // Firma de la versión release: solo si existen los secretos (ver docs/publicar-en-google-play.md).
+    // La llave nunca se guarda en el repositorio.
+    signingConfigs {
+        release {
+            if (System.getenv("CW_KEYSTORE_FILE")) {
+                storeFile file(System.getenv("CW_KEYSTORE_FILE"))
+                storePassword System.getenv("CW_KEYSTORE_PASSWORD")
+                keyAlias System.getenv("CW_KEY_ALIAS")
+                keyPassword System.getenv("CW_KEY_PASSWORD")
+            }
+        }
+    }
     buildTypes {
         release {
+            if (System.getenv("CW_KEYSTORE_FILE")) {
+                signingConfig signingConfigs.release
+            }
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }

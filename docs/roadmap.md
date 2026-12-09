@@ -1,6 +1,6 @@
 # Hoja de ruta
 
-## Fase 1: el clóset ✅ funcional
+## Fase 1: el clóset 🟡 en cierre
 
 **Objetivo:** que una persona pueda registrar su ropa y armar outfits con las combinaciones de Sanzo Wada, sin depender de servicios externos.
 
@@ -21,23 +21,29 @@
 - [x] Botón Opinar y visor de comentarios para el dueño.
 - [x] APK automático por rama en GitHub Actions.
 
-### Para cerrar la Fase 1
+### Tareas de cierre
 
-Ordenado por prioridad:
+| # | Tarea | Estado |
+| --- | --- | --- |
+| 1 | Probar con 5 a 10 usuarios reales | ⏳ **Pendiente: depende de ti.** Ver [Prueba con usuarios](guia-testers.md) |
+| 2 | Fusionar `prototipo-v1` en `main` y corregir las ramas viejas | ✅ Hecho (9 dic 2026) |
+| 3 | Copia de seguridad: exportar e importar el clóset | ✅ Hecho en v0.2 |
+| 4 | APK release firmado para Google Play | 🟡 Flujo listo; falta crear la llave y subirla como secreto. Ver [Publicar en Google Play](publicar-en-google-play.md) |
+| 5 | Pruebas automáticas en GitHub Actions | ✅ Hecho: 7 recorridos con Playwright |
+| 6 | Dividir `index.html` en módulos | ➡️ Movida al inicio de la Fase 2 |
+| 7 | Licencia del código | ✅ Todos los derechos reservados ([LICENSE](../LICENSE)) |
 
-1. **Probar con usuarios reales.** Todavía no hay opiniones registradas. Compartir el prototipo con 5 a 10 personas como Colaboradores y revisar sus respuestas en **Ajustar › Comentarios de testers**.
-2. **Fusionar `prototipo-v1` en `main`** y corregir el buscador que escribe al revés en las ramas viejas (ver [Ramas y versiones](ramas-y-versiones.md)).
-3. **Respaldo del clóset.** En el APK todo vive en el celular: si se pierde o se borra la app, se pierde el clóset. Como mínimo, exportar e importar un archivo `.json` con las fotos.
-4. **APK release firmado** para distribuir fuera de pruebas y preparar Google Play. Requiere llave de firma, ícono y pantalla de inicio propios, política de privacidad y ficha de la tienda.
-5. **Pruebas automáticas** de los recorridos principales en `tests/`, ejecutadas en GitHub Actions.
-6. **Dividir `index.html` en módulos** (datos, motor, interfaz) con un paso de compilación sencillo, antes de que la Fase 2 lo haga crecer más.
-7. **Licencia del código:** decidir si el repositorio es privado o abierto, y con qué licencia.
+**La Fase 1 se da por cerrada** cuando al menos 5 personas hayan registrado prendas propias y armado un outfit, sin problemas que lo impidan (ver la [guía](guia-testers.md#cuándo-dar-la-fase-1-por-cerrada)).
 
 ## Fase 2: venta de ropa de segunda mano (propuesta)
 
 **Idea:** vender lo que ya no se usa, aprovechando que cada prenda ya está fotografiada, recortada y con sus colores de Wada.
 
 **Lo que la diferenciaría:** buscar ropa usada **por color y por combinación**. Por ejemplo, "me falta algo *Olive Green* para la combinación 243". Eso conecta la venta con el clóset de cada persona.
+
+### Primer paso técnico
+
+**Dividir `index.html` en módulos** (datos, motor de color, interfaz, almacenamiento) con un paso de compilación sencillo que siga generando un solo archivo para `www/`. Las pruebas automáticas permiten hacerlo sin romper nada.
 
 ### Primer alcance posible
 

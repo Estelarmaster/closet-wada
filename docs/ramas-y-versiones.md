@@ -3,29 +3,27 @@
 Cada rama es una versión completa de la app que se puede probar sola. GitHub Actions compila un APK por cada rama, con el nombre `closet-wada-apk-<rama>`.
 
 ```
-main ──┬── maniqui ── personaje-3d
-       │
-       └── muestrario ── combinar-pasarela ── prototipo-v1   ◄ versión de referencia
+main ◄──────────────────────────────────────────────┐   ◄ versión de referencia (Prototipo v0.2)
+  ├── maniqui ── personaje-3d                       │
+  └── muestrario ── combinar-pasarela ── prototipo-v1 ┘  (fusionada en main)
 ```
 
 | Rama | Qué contiene | Estado |
 | --- | --- | --- |
-| `main` | Primera versión completa con interfaz verde de estilo familiar (tipo Rappi): registro con recorte manual, confirmación de color, combinaciones, guardados, ideas para cada prenda, animación de carga y botón de Pinterest. | Estable, pero desactualizada |
+| `main` | Empezó como la versión verde de estilo familiar (tipo Rappi). Desde el 9 de diciembre de 2026 contiene `prototipo-v1` fusionado, más la copia de seguridad, las pruebas automáticas, la firma release y la licencia: **Prototipo v0.2**. | **Versión de referencia** |
 | `maniqui` | `main` más un maniquí que muestra el conjunto completo pintado con los colores de cada prenda. | Experimento |
 | `personaje-3d` | `maniqui` más un probador 3D con Three.js: un personaje propio que se viste con el outfit, gira con el dedo y cambia de tono de piel. | Experimento |
 | `muestrario` | Rediseño centrado en el color: paleta del día que tiñe la app, clóset por color, colores como franjas desplegables con descripciones amigables, favoritos y Pinterest como ícono. | Base del diseño actual |
 | `combinar-pasarela` | `muestrario` más el nuevo Combinar (pasarela animada y luego probador por filas), prendas planchadas, clóset de prueba con fotos reales, buscador con filtros y fijar prendas. | Activa |
-| `prototipo-v1` | `combinar-pasarela` más la bienvenida para usuarios nuevos, la guía del probador, el botón Opinar y el visor de comentarios para el dueño. **Prototipo v0.1.** | **Versión de referencia** |
+| `prototipo-v1` | `combinar-pasarela` más la bienvenida para usuarios nuevos, la guía del probador, el botón Opinar y el visor de comentarios para el dueño. **Prototipo v0.1.** | Fusionada en `main` |
 
-## Recomendación para la siguiente fase
+## Cómo seguir
 
-1. **Fusionar `prototipo-v1` en `main`**, para que `main` vuelva a ser la versión de referencia y el README de GitHub coincida con la app.
-2. **Dejar `maniqui` y `personaje-3d` como experimentos.** Si se retoma el probador visual, conviene portarlo sobre el diseño actual en una rama nueva en vez de fusionarlas, porque parten de la interfaz vieja.
-3. **Retirar `muestrario` y `combinar-pasarela`** una vez fusionado el prototipo, porque su contenido ya está incluido.
+1. **Trabajar sobre `main`.** Las ramas nuevas (por ejemplo `fase-2-venta`) salen de `main` y vuelven a `main`.
+2. **`maniqui` y `personaje-3d` son experimentos.** Si se retoma el probador visual, conviene portarlo sobre el diseño actual en una rama nueva en vez de fusionarlas, porque parten de la interfaz vieja.
+3. **`muestrario`, `combinar-pasarela` y `prototipo-v1` se pueden borrar** cuando quieras, porque su contenido ya está en `main`. Borrarlas también deja de compilar sus APK.
 
-## Corrección pendiente en ramas viejas
-
-El buscador de "Imaginar prenda" y el de "Elegir color de Wada" escribían el texto al revés. Está corregido en `combinar-pasarela` y en `prototipo-v1` (commit `43519b5`). Las ramas `main`, `muestrario`, `maniqui` y `personaje-3d` comparten ese código y probablemente tienen el mismo error.
+El buscador que escribía al revés ("Imaginar prenda" y "Elegir color de Wada") está corregido en todas las ramas.
 
 ## Versión personal "Lado B"
 
@@ -48,3 +46,5 @@ Hubo un prototipo aparte con estética rock de los 80 para uso personal ("Clóse
 | `9d0c843` · `298b6f5` | Buscador con filtros, fijar prendas y fondo de color al fijar |
 | `1ec410f` | Prototipo v0.1: bienvenida, guía del probador y Opinar |
 | `43519b5` | Corrección del texto al revés en los buscadores de color |
+| `5a870cb` | `prototipo-v1` fusionada en `main` |
+| *v0.2* | Copia de seguridad, pruebas automáticas, firma release y licencia |
