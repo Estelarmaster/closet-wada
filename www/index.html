@@ -10,7 +10,7 @@
 <title>Clóset Wada</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Shippori+Mincho:wght@600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap">
 <style>
 /* Layout: app móvil familiar — saludo y buscador arriba, categorías con íconos, tarjetas redondeadas, barra inferior con botón + al centro */
 :root {
@@ -321,6 +321,327 @@ h2.sec, .sec-head h2 { font-family: var(--f-display); font-weight: 800; font-siz
 }
 
 .pinbox { display: grid; gap: 6px; justify-items: start; }
+
+/* ---------- Muestrario: el color manda ---------- */
+/* Fondo neutro a propósito: no altera cómo se ven los colores de la ropa. El acento cambia con la paleta del día (lo fija el script). */
+:root { --paper: #f3f3f1; --surface: #ffffff; --ink: #1c1d21; --muted: #6a6c73; --line: #e2e2de;
+  --f-swatch: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif; --pal-strip: var(--accent); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --paper: #141517; --surface: #1d1e21; --ink: #ededea; --muted: #9c9da3; --line: #2d2e32; } }
+:root[data-theme="dark"] { --paper: #141517; --surface: #1d1e21; --ink: #ededea; --muted: #9c9da3; --line: #2d2e32; }
+.hello { font-family: var(--f-swatch); font-weight: 700; }
+.swname, .palette .pal span, .colorrow .nm b, .confirm .nm b, .sw .lbl b { font-family: var(--f-swatch); font-weight: 600; }
+.linkbtn, .sec-head .linkbtn { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.tagline.ok, .step .mono { color: var(--ink); }
+.bottomnav .tab[aria-selected="true"] { color: var(--ink); }
+.bottomnav .tab::after { content: ""; width: 22px; height: 3px; border-radius: 2px; background: transparent; }
+.bottomnav .tab[aria-selected="true"]::after { background: var(--pal-strip); }
+.fab { box-shadow: 0 6px 16px rgba(0, 0, 0, .2); }
+.add-opt .ic { background: var(--accent); color: var(--on-accent); }
+/* Paleta de hoy */
+.today { display: grid; gap: 10px; margin: 6px 0 2px; }
+.today-head, .today-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.today-sw { display: flex; width: 100%; height: 156px; border: 0; padding: 0; border-radius: 18px; overflow: hidden; cursor: pointer; box-shadow: var(--shadow); }
+.today-sw span { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 2px; padding: 10px; text-align: left; }
+.today-sw b { font-family: var(--f-swatch); font-weight: 600; font-size: 14px; line-height: 1.15; overflow-wrap: anywhere; }
+.today-sw small { font-size: 11.5px; font-variant-numeric: tabular-nums; }
+.today-sw:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.today-have { display: flex; }
+.hv { flex: 1; display: flex; justify-content: center; border: 0; background: none; padding: 0; cursor: pointer; }
+.hv .media { width: 48px; aspect-ratio: 1; border-radius: 12px; box-shadow: 0 0 0 2px var(--paper), 0 0 0 3px var(--line); }
+.missbox { width: 48px; height: 48px; border-radius: 12px; border: 2px dashed var(--muted); display: grid; place-items: center; color: var(--muted); }
+.missbox svg { width: 20px; height: 20px; }
+.today-foot > span { font-size: 14px; color: var(--muted); }
+/* Clóset por color */
+.cbar-wrap { display: grid; gap: 6px; margin-bottom: 12px; }
+.cbar { display: flex; gap: 3px; overflow-x: auto; padding: 3px 2px; scrollbar-width: none; }
+.cbar::-webkit-scrollbar { display: none; }
+.cseg { min-width: 12px; height: 30px; border: 0; border-radius: 6px; padding: 0; cursor: pointer; box-shadow: 0 0 0 1px var(--line); }
+.cseg[aria-pressed="true"] { outline: 2.5px solid var(--ink); outline-offset: 2px; }
+.cseg:focus-visible { outline: 2.5px solid var(--ink); outline-offset: 2px; }
+.type-chips { margin-top: 2px; }
+/* Prendas como fichas de color */
+.card.swatch { border-radius: 14px; overflow: hidden; }
+.card.swatch .media { aspect-ratio: 1; }
+.media.ico { display: grid; place-items: center; background: var(--paper); }
+.media.ico svg { width: 50%; height: 50%; }
+.chipband { display: grid; gap: 2px; padding: 8px 10px 10px; text-align: left; min-width: 0; }
+.chipband .card-name { font-weight: 700; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chipband .row2 { display: flex; justify-content: space-between; align-items: center; gap: 6px; min-width: 0; }
+.chipband .swname { font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chipband .extra { display: inline-flex; gap: 3px; flex: none; }
+.chipband .extra i { width: 11px; height: 11px; border-radius: 3px; box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .7); display: block; }
+
+/* ---------- Franjas de color desplegables ---------- */
+.bands-list { margin-inline: -16px; display: grid; }
+.band { position: relative; overflow: hidden; background: var(--bg); color: var(--ink); height: 72px; transition: height .45s cubic-bezier(.3, .7, .2, 1); cursor: pointer; text-align: left; }
+.band.open { height: 360px; cursor: default; }
+.band:focus-visible { outline: 3px solid var(--ink); outline-offset: -3px; }
+.band-head { position: absolute; left: 20px; right: 20px; top: 0; height: 72px; display: flex; flex-direction: column; justify-content: center; transition: top .45s cubic-bezier(.3, .7, .2, 1); }
+.band.open .band-head { top: 18px; height: auto; }
+.band-k { font-family: var(--f-body); font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; height: 0; opacity: 0; overflow: hidden; transition: opacity .3s, height .3s; }
+.band.open .band-k { height: 16px; opacity: 1; }
+.band-name { font-family: var(--f-display); font-weight: 800; font-size: 22px; line-height: 1.1; letter-spacing: -.01em; transition: font-size .45s cubic-bezier(.3, .7, .2, 1); overflow-wrap: anywhere; padding-right: 48px; }
+.band.open .band-name { font-size: 34px; }
+.band-body { position: absolute; inset: 0; opacity: 0; pointer-events: none; transition: opacity .25s; }
+.band.open .band-body { opacity: 1; pointer-events: auto; transition: opacity .35s .15s; }
+.specs { position: absolute; right: 20px; top: 112px; margin: 0; display: grid; gap: 10px; text-align: right; font-family: var(--f-display); }
+.specs dt { font-size: 10.5px; font-weight: 700; letter-spacing: .06em; font-family: var(--f-body); }
+.specs dd { margin: 0; font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.vlabel { position: absolute; left: 20px; bottom: 74px; transform: rotate(-90deg); transform-origin: left bottom; font-family: var(--f-body); font-size: 10.5px; font-weight: 700; letter-spacing: .32em; white-space: nowrap; }
+.band-actions { position: absolute; left: 20px; right: 20px; bottom: 18px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.band-btn { border: 2px solid currentColor; background: transparent; color: inherit; border-radius: 999px; padding: 6px 12px; font-family: var(--f-body); font-weight: 700; font-size: 13px; cursor: pointer; }
+.band-note { font-size: 12.5px; font-weight: 600; }
+.pin-ico { width: 40px; height: 40px; border-radius: 50%; background: #ffffff; display: grid; place-items: center; box-shadow: 0 2px 8px rgba(0, 0, 0, .18); flex: none; }
+.pin-ico svg { width: 36px; height: 36px; display: block; }
+.pin-ico:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.band .pin-ico { position: absolute; right: 16px; top: 16px; }
+.acc { position: relative; height: 500px; display: flex; flex-direction: column; border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); }
+.acc .band { height: auto; flex: 1 1 0; min-height: 56px; transition: flex-grow .5s cubic-bezier(.3, .7, .2, 1); }
+.acc .band.open { flex-grow: 5; height: auto; }
+.acc .band-head { height: 56px; }
+.acc .band-name { font-size: 19px; }
+.acc .band.open .band-name { font-size: 30px; }
+.acc .specs { top: 96px; gap: 8px; }
+.acc .vlabel { bottom: 22px; }
+.acc .band-body .band-actions { display: none; }
+.dict-tools { display: flex; gap: 10px; align-items: end; margin-bottom: 14px; }
+@media (prefers-reduced-motion: reduce) { .band, .band-head, .band-name, .band-body, .acc .band { transition: none !important; } }
+
+/* Descripciones amigables */
+.band-tag { font-family: var(--f-body); font-size: 14.5px; font-weight: 600; line-height: 1.35; max-width: 80%; height: 0; opacity: 0; overflow: hidden; transition: opacity .3s; margin-top: 6px; }
+.band.open .band-tag { height: auto; opacity: 1; }
+.band.open { height: 410px; }
+.specs { top: 158px; max-width: 64%; justify-items: end; }
+.specs dt { text-transform: uppercase; }
+.specs dd { font-size: 17px; line-height: 1.2; }
+.acc { height: 560px; }
+.acc .specs { top: 150px; }
+.acc .band.open .band-name { font-size: 28px; }
+/* Favoritos */
+.fav-ico { position: absolute; right: 16px; top: 16px; z-index: 2; width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .92); display: grid; place-items: center; cursor: pointer; box-shadow: 0 2px 8px rgba(0, 0, 0, .14); transition: transform .15s; }
+.fav-ico svg { width: 22px; height: 22px; display: block; }
+.fav-ico:active { transform: scale(.88); }
+.fav-ico:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.band .fav-ico:not(.on) { background: transparent; box-shadow: none; color: var(--ink); }
+.band .fav-ico:not(.on) svg path { stroke: currentColor; }
+.fav-ico.on svg path { fill: #e0245e; stroke: #e0245e; }
+.band .pin-ico { right: 64px; }
+.band.no-fav .pin-ico { right: 16px; }
+.band-name { padding-right: 56px; }
+.fav-ico.pop { animation: favpop .35s ease; }
+@keyframes favpop { 40% { transform: scale(1.3); } }
+.dict-seg { display: flex; gap: 6px; margin: 4px 0 12px; }
+.fav-empty { text-align: center; padding: 26px 18px; border: 2px dashed var(--line); border-radius: 18px; color: var(--muted); }
+.fav-empty b { display: block; color: var(--ink); font-size: 17px; margin-bottom: 6px; }
+.fav-empty .fav-demo { display: inline-grid; vertical-align: middle; position: static; width: 30px; height: 30px; margin: 0 2px; pointer-events: none; }
+.fav-empty .fav-demo svg { width: 18px; height: 18px; }
+@media (prefers-reduced-motion: reduce) { .fav-ico.pop { animation: none; } }
+
+/* ---------- Prendas planchadas ---------- */
+.media.flatm { background: var(--paper); }
+.media.flatm .flat { width: 100%; height: 100%; padding: 9%; box-sizing: border-box; display: block; filter: drop-shadow(0 6px 7px rgba(0, 0, 0, .16)); }
+.hero-look { width: 100%; max-width: 320px; aspect-ratio: 1; margin: 0 auto; display: grid; place-items: center; background: var(--paper); border-radius: var(--r); }
+.hero-look svg { width: 86%; height: 86%; filter: drop-shadow(0 10px 10px rgba(0, 0, 0, .16)); }
+.look-modes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.look-mode { border: 2px solid transparent; border-radius: 18px; background: var(--paper); padding: 8px 8px 10px; display: grid; gap: 6px; cursor: pointer; color: var(--ink); font: inherit; text-align: center; }
+.look-mode b { font-family: var(--f-display); font-size: 14.5px; }
+.look-mode[aria-pressed="true"] { border-color: var(--ink); background: var(--surface); box-shadow: var(--shadow); }
+.look-mode:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.lm-img { aspect-ratio: 1; display: grid; place-items: center; border-radius: 12px; overflow: hidden; }
+.lm-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.lm-img.cut img { object-fit: contain; padding: 6%; box-sizing: border-box; filter: drop-shadow(0 6px 6px rgba(0, 0, 0, .16)); }
+.lm-img svg { width: 92%; height: 92%; filter: drop-shadow(0 8px 8px rgba(0, 0, 0, .16)); }
+.fab-box { position: relative; border-radius: var(--r); overflow: hidden; background: repeating-conic-gradient(#cfcfca 0 25%, #ecece8 0 50%) 0 0 / 18px 18px; display: flex; justify-content: center; touch-action: none; cursor: crosshair; user-select: none; }
+.fab-box img { max-width: 100%; max-height: 280px; display: block; pointer-events: none; -webkit-user-drag: none; }
+.fab-sel { position: absolute; border: 2.5px solid #fff; box-shadow: 0 0 0 2px rgba(0, 0, 0, .55), 0 0 0 9999px rgba(0, 0, 0, .32); border-radius: 6px; pointer-events: none; }
+
+/* ---------- Pasarela de Combinar ---------- */
+.pas-tools { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.pas-tools .btn svg { width: 16px; height: 16px; }
+.anchor-chip { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--surface); box-shadow: var(--shadow); border-radius: 999px; padding: 6px 6px 6px 14px; margin-bottom: 12px; font-size: 13.5px; }
+.anchor-chip .x { border: 0; background: var(--paper); border-radius: 50%; width: 28px; height: 28px; cursor: pointer; font-size: 16px; color: var(--ink); }
+.pasarela { position: relative; }
+.stage { position: relative; aspect-ratio: 4 / 5; max-height: 62vh; margin-inline: auto; border-radius: 26px; overflow: hidden; background: #f1f1ef; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.stage:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .stage { background: #2a2b2f; } }
+:root[data-theme="dark"] .stage { background: #2a2b2f; }
+.bgl, .layer { position: absolute; inset: 0; }
+.pz { position: absolute; will-change: transform; }
+.pz svg, .pz img { width: 100%; height: 100%; display: block; -webkit-user-drag: none; }
+.pz svg { filter: drop-shadow(0 12px 10px rgba(0, 0, 0, .17)); }
+.pz.photo img { object-fit: contain; filter: drop-shadow(0 12px 10px rgba(0, 0, 0, .2)); }
+.pz.photo:not(.cut) img { object-fit: cover; border-radius: 16px; filter: none; box-shadow: 0 8px 18px rgba(0, 0, 0, .18); }
+.pas-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 6; width: 42px; height: 42px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .88); color: #1c1d21; box-shadow: 0 2px 10px rgba(0, 0, 0, .15); display: grid; place-items: center; cursor: pointer; }
+.pas-arrow svg { width: 20px; height: 20px; }
+.pas-arrow.prev { left: 10px; } .pas-arrow.next { right: 10px; }
+.pas-arrow:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.pas-count { position: absolute; left: 14px; bottom: 12px; z-index: 6; background: rgba(255, 255, 255, .88); color: #1c1d21; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; font-variant-numeric: tabular-nums; }
+.pas-info { margin-top: 14px; display: grid; gap: 12px; }
+.pas-strip { display: flex; height: 14px; border-radius: 999px; overflow: hidden; }
+.pas-strip span { flex: 1; }
+.pas-meta { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.pas-meta b { display: block; font-family: var(--f-display); font-size: 18px; }
+.pas-meta .muted { font-size: 13px; }
+.pas-acts { display: flex; gap: 8px; align-items: center; flex: none; }
+.pas-acts .pin-ico { width: 38px; height: 38px; }
+.pas-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.pas-list li { display: flex; align-items: center; gap: 8px; font-size: 14px; min-width: 0; }
+.pas-list i { width: 14px; height: 14px; border-radius: 4px; background: var(--c); flex: none; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .1); }
+.pas-list .linkbtn { color: var(--ink); text-decoration: none; font-weight: 700; font-size: 14px; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pas-list .muted { font-size: 12.5px; white-space: nowrap; margin-left: auto; display: inline-flex; align-items: center; gap: 4px; }
+.pas-list i.sm { width: 10px; height: 10px; border-radius: 3px; }
+.pas-wada { display: flex; align-items: center; gap: 4px; margin-top: 2px; }
+.pas-wada .muted { margin-right: 4px; }
+.pas-wada i { width: 12px; height: 12px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .12); }
+.pas-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pas-mini { border: 2px solid transparent; background: transparent; padding: 0; border-radius: 20px; cursor: pointer; display: grid; gap: 6px; text-align: left; color: var(--ink); font: inherit; }
+.pas-mini.cur { border-color: var(--ink); }
+.pas-mini .stage { border-radius: 18px; max-height: none; width: 100%; }
+.pas-mini .pas-strip { height: 8px; margin-inline: 4px; }
+.pas-mini .mini-no { font-size: 12.5px; font-weight: 700; padding: 0 6px 6px; }
+.pas-mini:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.step .mono { white-space: nowrap; }
+.adj-scale { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+
+/* ---------- Probador por filas (Combinar) ---------- */
+.dr-chips { display: flex; gap: 6px; margin: 0 0 10px; flex-wrap: wrap; }
+.dr { margin-inline: -16px; background: #fbfbfa; display: grid; gap: 2px; padding: 12px 0; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .dr { background: var(--surface); } }
+:root[data-theme="dark"] .dr { background: var(--surface); }
+.dr-row { height: clamp(80px, calc(var(--h) * 1vh), calc(var(--h) * 8.4px)); container-type: inline-size; }
+.dr-row.dr-enter { animation: drIn .5s cubic-bezier(.2, .8, .25, 1) both; animation-delay: calc(var(--i) * 90ms); }
+@keyframes drIn { from { transform: translateX(60%); opacity: 0; } }
+.dr-track { position: relative; height: 100%; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; padding-inline: 17cqw; overscroll-behavior-x: contain; touch-action: pan-x pan-y; }
+.dr-track::-webkit-scrollbar { display: none; }
+.dr-track.drag { scroll-snap-type: none; cursor: grabbing; }
+.dr-track:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.dr-item { flex: 0 0 66cqw; height: 100%; scroll-snap-align: center; border: 0; background: none; padding: 6px 3%; display: block; opacity: .55; transform: scale(.86); transition: opacity .25s, transform .25s; cursor: pointer; min-width: 0; }
+.dr-item.cur { opacity: 1; transform: none; }
+.dr-item svg, .dr-item img { width: 100%; height: 100%; object-fit: contain; display: block; filter: drop-shadow(0 8px 8px rgba(0, 0, 0, .14)); -webkit-user-drag: none; pointer-events: none; }
+.dr-item.photo:not(.cut) img { object-fit: cover; border-radius: 14px; filter: none; box-shadow: 0 6px 14px rgba(0, 0, 0, .14); }
+.dr-empty { height: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; color: var(--muted); font-size: 13px; }
+.dr-foot { display: grid; gap: 12px; margin-top: 14px; }
+.dr-bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+.dr-bar .pin-ico { justify-self: end; }
+.dr-magic { width: 64px; height: 64px; border-radius: 50%; border: 0; background: var(--ink); color: var(--paper); display: grid; place-items: center; cursor: pointer; box-shadow: 0 6px 16px rgba(0, 0, 0, .22); }
+.dr-magic svg { width: 28px; height: 28px; }
+.dr-magic:active { transform: scale(.94); }
+.dr-magic:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.dr-cap { display: block; text-align: center; font-size: 11.5px; font-weight: 700; color: var(--muted); margin-top: 4px; }
+.dr-match b { display: block; font-family: var(--f-display); font-size: 18px; }
+.dr-match .muted { font-size: 13px; }
+@media (prefers-reduced-motion: reduce) { .dr-row.dr-enter { animation: none; } .dr-item { transition: none; } }
+
+/* ---------- Combinar: buscador, filtros y prendas fijadas ---------- */
+.dr-search { margin: 8px 0 12px; }
+.dr-search input { padding-right: 100px; text-overflow: ellipsis; }
+.dr-search.open input { padding-right: 140px; }
+.dr-search .sb-btns { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); display: flex; gap: 2px; }
+.dr-search .sb-btn { position: relative; width: 40px; height: 40px; border: 0; border-radius: 50%; background: transparent; color: var(--ink); display: grid; place-items: center; cursor: pointer; }
+.dr-search .sb-btn:hover { background: var(--paper); }
+.dr-search .sb-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.searchbar .sb-btn svg { position: static; transform: none; color: inherit; width: 21px; height: 21px; pointer-events: none; }
+.sb-btn .bdg { position: absolute; top: 3px; right: 1px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: 10px; font-weight: 800; line-height: 16px; text-align: center; }
+.ds-cols { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 2px 2px 10px; margin: 0 -2px; }
+.ds-cols::-webkit-scrollbar { display: none; }
+.ds-col { flex: none; width: 30px; height: 30px; border-radius: 50%; border: 0; background: var(--c); cursor: pointer; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .12); }
+.ds-col[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--ink); }
+.ds-col:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.ds-meta { display: flex; justify-content: space-between; align-items: center; margin: 4px 0 10px; font-size: 13px; color: var(--muted); }
+.ds-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.ds-card { position: relative; border: 0; padding: 0; background: var(--surface); border-radius: 16px; box-shadow: var(--shadow); cursor: pointer; text-align: left; color: var(--ink); font: inherit; overflow: hidden; min-width: 0; }
+.ds-card .ds-img { display: block; aspect-ratio: 1; padding: 8%; background: #fbfbfa; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ds-card .ds-img { background: var(--paper); } }
+:root[data-theme="dark"] .ds-card .ds-img { background: var(--paper); }
+.ds-card .ds-img img, .ds-card .ds-img svg { width: 100%; height: 100%; object-fit: contain; display: block; }
+.ds-card .ds-name { display: block; font-size: 12px; font-weight: 700; padding: 6px 8px 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ds-card.on { box-shadow: 0 0 0 2px var(--ink); }
+.ds-card .ds-on { position: absolute; left: 6px; top: 6px; font-size: 10px; font-weight: 800; background: var(--ink); color: var(--paper); border-radius: 999px; padding: 2px 7px; }
+.ds-pin { position: absolute; right: 4px; top: 4px; width: 32px; height: 32px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .92); color: #1c1d21; display: grid; place-items: center; cursor: pointer; box-shadow: 0 1px 4px rgba(0, 0, 0, .15); }
+.ds-pin svg, .dr-pin svg { width: 17px; height: 17px; }
+.ds-pin[aria-pressed="true"], .dr-pin[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.dr-row { position: relative; }
+.dr-pin { position: absolute; right: 10px; top: 8px; z-index: 3; width: 36px; height: 36px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .9); color: #1c1d21; display: grid; place-items: center; cursor: pointer; box-shadow: 0 1px 6px rgba(0, 0, 0, .14); }
+.dr-pin:focus-visible, .ds-pin:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.dr-row { transition: background-color .45s ease; }
+.dr-row.pinned { background-color: var(--pinbg); box-shadow: inset 0 10px 18px -12px rgba(0, 0, 0, .35), inset 0 -10px 18px -12px rgba(0, 0, 0, .35); }
+.dr-row.pinned .dr-track { overflow-x: hidden; touch-action: pan-y; }
+.dr-row.pinned .dr-item:not(.cur) { opacity: 0; }
+.dr-row.pinned .dr-item.cur { animation: pinSet .45s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes pinSet { 0% { transform: scale(1.06); } 100% { transform: none; } }
+.dr-row.nudge .dr-item.cur { animation: pinNudge .38s ease; }
+@keyframes pinNudge { 20% { transform: translateX(-9px); } 45% { transform: translateX(7px); } 70% { transform: translateX(-4px); } 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .dr-row.pinned .dr-item.cur, .dr-row.nudge .dr-item.cur { animation: none; } }
+.dr-pins { font-size: 13px; color: var(--muted); }
+.dr-pins b { color: var(--ink); }
+
+/* ---------- Bienvenida (usuarios nuevos) ---------- */
+.onb { position: fixed; inset: 0; z-index: 60; background: var(--surface); color: var(--ink); display: flex; flex-direction: column; padding: calc(14px + env(safe-area-inset-top, 0px)) 20px calc(18px + env(safe-area-inset-bottom, 0px)); }
+.onb-top { display: flex; justify-content: space-between; align-items: center; min-height: 40px; }
+.onb-dots { display: flex; gap: 6px; }
+.onb-dots i { width: 8px; height: 8px; border-radius: 999px; background: var(--line); transition: width .3s, background .3s; }
+.onb-dots i.on { width: 22px; background: var(--ink); }
+.onb-skip { border: 0; background: none; color: var(--muted); font: inherit; font-weight: 700; font-size: 14px; cursor: pointer; padding: 8px; }
+.onb-body { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 18px; max-width: 520px; width: 100%; margin: 0 auto; animation: onbIn .45s cubic-bezier(.2, .8, .25, 1) both; }
+.onb-body.back { animation-name: onbBack; }
+@keyframes onbIn { from { opacity: 0; transform: translateX(40px); } }
+@keyframes onbBack { from { opacity: 0; transform: translateX(-40px); } }
+.onb h2 { font-family: var(--f-display); font-weight: 800; font-size: clamp(28px, 8vw, 38px); line-height: 1.08; letter-spacing: -.01em; margin: 0; }
+.onb p { margin: 0; font-size: 16px; line-height: 1.5; color: var(--muted); }
+.onb p b { color: var(--ink); }
+.onb-vis { position: relative; height: min(40vh, 340px); border-radius: 26px; overflow: hidden; display: flex; }
+.onb-vis .band { flex: 1; height: 100%; transform-origin: bottom; animation: onbBand .7s cubic-bezier(.2, .8, .25, 1) both; animation-delay: calc(var(--k) * 90ms); }
+@keyframes onbBand { from { transform: scaleY(0); } }
+.onb-vis .hero { position: absolute; inset: 8% 14%; display: grid; place-items: center; animation: onbHero .8s .35s cubic-bezier(.2, .8, .25, 1) both; }
+.onb-vis .hero img, .onb-vis .hero svg { max-width: 100%; max-height: 100%; object-fit: contain; filter: drop-shadow(0 16px 18px rgba(0, 0, 0, .28)); }
+@keyframes onbHero { from { opacity: 0; transform: translateY(24px) scale(.94); } }
+.onb-combos { display: grid; gap: 12px; }
+.onb-combo { display: flex; height: 64px; border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); animation: onbIn .5s cubic-bezier(.2, .8, .25, 1) both; animation-delay: calc(var(--k) * 120ms); }
+.onb-combo span { flex: 1; display: flex; align-items: flex-end; padding: 6px 8px; font-size: 10.5px; font-weight: 700; }
+.onb-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.onb-steps li { display: flex; gap: 14px; align-items: flex-start; animation: onbIn .5s cubic-bezier(.2, .8, .25, 1) both; animation-delay: calc(var(--k) * 120ms); }
+.onb-steps .ic { flex: none; width: 48px; height: 48px; border-radius: 16px; display: grid; place-items: center; background: var(--c); color: var(--ci); }
+.onb-steps .ic svg { width: 24px; height: 24px; }
+.onb-steps b { display: block; font-family: var(--f-display); font-size: 17px; }
+.onb-steps span { color: var(--muted); font-size: 14.5px; line-height: 1.4; }
+.onb-choices { display: grid; gap: 12px; }
+.onb-choice { display: flex; gap: 14px; align-items: center; text-align: left; border: 0; border-radius: 20px; padding: 16px; cursor: pointer; font: inherit; color: var(--ink); background: var(--paper); }
+.onb-choice.main { background: var(--accent); color: var(--on-accent); }
+.onb-choice .ic { flex: none; width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: rgba(255, 255, 255, .22); }
+.onb-choice:not(.main) .ic { background: var(--surface); }
+.onb-choice .ic svg { width: 24px; height: 24px; }
+.onb-choice b { display: block; font-family: var(--f-display); font-size: 17px; }
+.onb-choice small { font-size: 13.5px; opacity: .85; }
+.onb-choice:focus-visible, .onb-next:focus-visible, .onb-skip:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.onb-foot { display: flex; justify-content: flex-end; max-width: 520px; width: 100%; margin: 0 auto; gap: 10px; }
+.onb-next { border: 0; border-radius: 999px; padding: 15px 26px; background: var(--ink); color: var(--paper); font: inherit; font-weight: 800; font-size: 16px; cursor: pointer; }
+.onb-prev { border: 0; border-radius: 999px; padding: 15px 20px; background: var(--paper); color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; margin-right: auto; }
+@media (prefers-reduced-motion: reduce) { .onb-body, .onb-vis .band, .onb-vis .hero, .onb-combo, .onb-steps li { animation: none; } }
+.coach { background: var(--ink); color: var(--paper); border-radius: 20px; padding: 14px 16px; margin-bottom: 12px; display: grid; gap: 10px; animation: onbIn .45s ease both; }
+.coach b { font-family: var(--f-display); font-size: 16px; }
+.coach ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 14px; }
+.coach li { display: flex; gap: 10px; align-items: center; }
+.coach li i { flex: none; width: 28px; height: 28px; border-radius: 50%; background: rgba(255, 255, 255, .14); display: grid; place-items: center; font-style: normal; font-weight: 800; }
+.coach li i svg { width: 15px; height: 15px; }
+.coach button { justify-self: end; border: 0; border-radius: 999px; padding: 8px 16px; background: var(--paper); color: var(--ink); font: inherit; font-weight: 800; cursor: pointer; }
+
+/* ---------- Opiniones de testers ---------- */
+.fb-fab { position: fixed; left: 14px; bottom: calc(96px + env(safe-area-inset-bottom, 0px)); z-index: 12; border: 0; border-radius: 999px; padding: 10px 14px 10px 12px; background: var(--surface); color: var(--ink); box-shadow: 0 4px 16px rgba(0, 0, 0, .18); display: flex; gap: 6px; align-items: center; font: inherit; font-weight: 800; font-size: 13.5px; cursor: pointer; }
+.fb-fab svg { width: 18px; height: 18px; }
+.fb-faces { display: flex; justify-content: space-between; gap: 6px; }
+.fb-face { flex: 1; aspect-ratio: 1; max-width: 62px; border: 2px solid transparent; border-radius: 18px; background: var(--paper); font-size: 28px; cursor: pointer; }
+.fb-face[aria-pressed="true"] { border-color: var(--ink); background: var(--surface); transform: scale(1.06); }
+.fb-face:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.sheet textarea { width: 100%; min-height: 76px; border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; font: inherit; font-size: 15px; background: var(--surface); color: var(--ink); resize: vertical; box-sizing: border-box; }
+.fb-item { border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; display: grid; gap: 6px; }
+.fb-item .fb-h { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--muted); }
+.fb-item .fb-h b { color: var(--ink); font-size: 14px; }
+.fb-item p { margin: 0; font-size: 14px; }
+.fb-tags { display: flex; gap: 4px; flex-wrap: wrap; }
+.fb-tags span { font-size: 11.5px; font-weight: 700; background: var(--paper); border-radius: 999px; padding: 2px 8px; }
+.proto-ver { text-align: center; font-size: 12px; color: var(--muted); }
+/* Saludo solo en Inicio */
+.wrap.sin-saludo { padding-top: 12px; }
 </style>
 
 <div class="wrap">
@@ -334,7 +655,7 @@ h2.sec, .sec-head h2 { font-family: var(--f-display); font-weight: 800; font-siz
 
   <nav class="tabs bottomnav" role="tablist" aria-label="Secciones">
     <button class="tab" role="tab" id="tab-closet" data-action="tab" data-tab="closet" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Inicio</span></button>
-    <button class="tab" role="tab" id="tab-combine" data-action="tab" data-tab="combine" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5 13.8 11.3 12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>Combinar</span></button>
+    <button class="tab" role="tab" id="tab-combine" data-action="tab" data-tab="combine" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7.6a2.1 2.1 0 1 1 2.1-2.1c0 .9-.6 1.4-1.3 1.9-.5.3-.8.7-.8 1.2V9.3"/><path d="M12 9.3l-8.9 6.4c-.8.6-.4 1.8.6 1.8h16.6c1 0 1.4-1.2.6-1.8z"/></svg><span>Combinar</span></button>
     <button class="fab" data-action="add-menu" aria-label="Agregar prenda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
     <button class="tab" role="tab" id="tab-dict" data-action="tab" data-tab="dict" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-.5-.2-.8-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5c0-4-4-7.4-9-7.4z"/><circle cx="7.5" cy="11.5" r="1.2"/><circle cx="10.5" cy="7.5" r="1.2"/><circle cx="15.5" cy="8" r="1.2"/></svg><span>Colores</span></button>
     <button class="tab" role="tab" id="tab-saved" data-action="tab" data-tab="saved" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>Guardados</span></button>
@@ -350,11 +671,12 @@ h2.sec, .sec-head h2 { font-family: var(--f-display); font-weight: 800; font-siz
   <button class="sheet-bg" data-action="close-sheet" aria-label="Cerrar" tabindex="-1"></button>
   <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheet-title" id="sheet-panel"></div>
 </div>
+<button class="fb-fab" data-action="fb-open" aria-label="Dar mi opinión sobre la app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Opinar</button>
 <div class="toast" id="toast" role="status" hidden></div>
 
 <script>
 /*CORE-START*/
-const RAW = [["Hermosa Pink","f9c1ce",[176,227,273]],["Corinthian Pink","f8b6ba",[27,43,87,97,128,169,174,206,246,254,264,342]],["Cameo Pink","e0b3b6",[101,105,116,120,165,231]],["Fawn","d1b0a7",[18,125,308]],["Light Brown Drab","b59392",[35,68,185,191,223,239,244,268,285,321]],["Coral Red","f58e84",[92,123,320,332]],["Fresh Color","f6917e",[240]],["Grenadine Pink","f48067",[6,21,112,166,193,201,230,300,315,341]],["Eosine Pink","f37f94",[34,59,90,108,134,153,197,242,248,276,287,314,327,336]],["Spinel Red","f27291",[14,147,165,184,195,224,277]],["Old Rose","d46d7a",[55,162,260,265]],["Eugenia Red | A","e2625e",[284]],["Eugenia Red | B","da525d",[17,77,252,262,270,280,282,325]],["Raw Sienna","bb7125",[3,13,33,70,86,130,131,182,243,247,252,255,268,269,279,293,298,319,327]],["Vinaceous Tawny","c56127",[40,85,244]],["Jasper Red","eb5324",[155,194,216,219]],["Spectrum Red","e31f26",[257,266,301,322]],["Red Orange","dd4027",[31,164,179,241,264]],["Etruscan Red","c55347",[25,47,97,137,152,185,275]],["Burnt Sienna","ae5224",[198,242,263,285,286,297,312,333,343]],["Ochre Red","ab544d",[199,283]],["Scarlet","cb2f43",[136,308,332]],["Carmine","cc1236",[39,117,122,154,225,232,307,313]],["Indian Lake","c53c69",[299,331]],["Rosolanc Purple","b73f74",[48,144,170,204,277,346]],["Pomegranite Purple","b71f57",[220,271]],["Hydrangea Red","a94151",[142]],["Brick Red","a84222",[37,108,246,322,328]],["Carmine Red","a62c37",[35,51,104,130,181,200,221,228,233,237,245,338]],["Pompeian Red","ab2439",[30,71,120,212,311,324]],["Red","a72144",[251,261]],["Brown","7c4226",[110,121,145,161]],["Hay's Russet","793327",[58,82,95,152,186,231,249,304,314,336,345]],["Vandyke Red","82241f",[16,133,147,316,335]],["Pansy Purple","7d133a",[157,273]],["Pale Burnt Lake","802626",[124,171,177,205,217,258,269,283]],["Violet Red","642d5e",[9]],["Vistoris Lake","6d4145",[63,91,165,226,290,337]],["Sulpher Yellow","f5ecc2",[52,72,80,104,132,135,151,208,246,254,270,294,296,310,315,320,321,326]],["Pale Lemon Yellow","ffefae",[3,31,60,76,99,109,111,169,185,195,203,228,241,261,272,281,290,292,336]],["Naples Yellow","fbe6a0",[14,115,166,193,303,325]],["Ivory Buff","ebd3a2",[11,50,94,102,126,178,184,190,209,214,235,243,262,266,301,343]],["Seashell Pink","fdd4bd",[45,84,88,113,150,176,194,276,334]],["Light Pinkish Cinnamon","fcc79b",[317]],["Pinkish Cinnamon","eeb480",[78,161,175,232,258,263,292,305,310]],["Cinnamon Buff","fdc57e",[23,127,137,180,210,234,246,323,344]],["Cream Yellow","fdbf68",[122,192,215,226,267,278,294,295,300,302,304,311,329,342]],["Golden Yellow","f3a257",[26,81,132,138,140,179,206,229,309,315]],["Vinaceous Cinnamon","eea78c",[203,205,213,256,260,279,299]],["Ochraceous Salmon","d8a37b",[32,71,121,186,217,220,223,238,296,339]],["Isabella Color","c5a56e",[4,12,241,292]],["Maple","c59f6b",[282]],["Olive Buff","c1c494",[83,175,200,330,348]],["Ecru","c2ae93",[167,249,275,279,292,302,317,327]],["Yellow","fff200",[22,62,68,154,240,251,295,313]],["Lemon Yellow","f8ed43",[45,123,138,158,168,173,189,210,253,259,289,298,306,317,333]],["Apricot Yellow","ffdd00",[107,129,163,198,213,247,265,284,305,319]],["Pyrite Yellow","cab356",[239,250,255,287]],["Olive Ocher","d6b43e",[66,148,149,156,157,249,278]],["Yellow Ocher","e2b540",[42,96,118,124,126,191,222,325]],["Orange Yellow","fcb315",[114,148,153,164,170,257,286,338]],["Yellow Orange","f99d1b",[2,53,89,151,171,209,222,235,267,288,297,312,319,335]],["Apricot Orange","f68c50",[211,253,309,328]],["Orange","f37420",[7,46,141,144,149,256,272]],["Peach Red","f15a30",[115,250,274,285,298,303,326,340]],["English Red","d96629",[1,131,190,308,339]],["Cinnamon Rufous","c27544",[8,10,103,158,172,204,206]],["Orange Rufous","c16b27",[91,102,222]],["Sulphine Yellow","c19f2c",[36,65,142,160,252]],["Khaki","bc892b",[129,146,159,236,248]],["Citron Yellow","b2b73e",[40,87,145,150,153,196,305,323]],["Citrine","b09f36",[59,93,132,133,262]],["Buffy Citrine","96874d",[100,177,233]],["Dark Citrine","8b835b",[10,41,274,304]],["Light Grayish Olive","848061",[107,184]],["Krongbergs Green","84875e",[29]],["Olive","837e31",[96,201,254,258,277,310,334]],["Orange Citrine","986f2d",[212,342]],["Sudan Brown","a36752",[207,214,273]],["Olive Green","6b7140",[66,243,270,297]],["Light Brownish Olive","806e4b",[199,318]],["Deep Grayish Olive","635a3a",[146,343]],["Pale Raw Umber","71502f",[26,73,160,234,296]],["Sepia","644b1e",[24,288]],["Madder Brown","762c19",[28,79,98,173,237,275,323]],["Mars Brown Tobacco","653514",[19]],["Vandyke Brown","4b3317",[110,113,118,182,192,328]],["Turquoise Green","b5decc",[36,74,147,163,173,202,223,230,263,272,285,293,300,305,317,346]],["Glaucous Green","b4cdc2",[7,150,171,207,239,260]],["Dark Greenish Glaucous","b7c2a9",[264,311]],["Yellow Green","afd472",[111,141,276,326,334]],["Light Green Yellow","c7d14f",[61,289,291,311,346]],["Night Green","87c540",[19,32,158,326]],["Olive Yellow","a6a159",[124,211,265,347]],["Artemesia Green","709390",[293,312]],["Andover Green","6d7e77",[244,346]],["Rainette Green","8fa071",[73,162,188,266,301]],["Chromium Green","719470",[105,200,219,283]],["Pistachio Green","648f7b",[127,137]],["Sea Green","00b49b",[17,21,58,86,133,250,260,284,291,340,347]],["Benzol Green","00978d",[15,54,92,122,155,247,266,267,281,304,306]],["Light Porcelain Green","00908a",[44,193,328]],["Green","489b6e",[198,216,293]],["Dull Viridian Green","009465",[136,256,306,316]],["Oil Green","819238",[245,299,320]],["Diamine Green","1a7444",[38,146,217,242,251,313]],["Cossack Green","437742",[5,135,262,270,278,294,319,341,348]],["Lincoln Green","555832",[70,121,203,210,280,290]],["Blackish Olive","42533e",[109,318,336]],["Deep Slate Olive","253122",[189,229,268,303,310,321,332,341,342,348]],["Nile Blue","bce4e5",[25,250,268,302,306,330,345]],["Pale King's Blue","a7d4e4",[16,49,72,75,167,196,213,234,287]],["Light Glaucous Blue","a5c8d1",[54,93,119,152,178,204,227,320,339,341]],["Salvia Blue","97acc8",[29,129,135,139,142,188,209,212,237,272,294,321,330]],["Cobalt Green","96d1aa",[156,188,201,202,230,271,281,282,290,291,308,333]],["Calamine BLue","78cdd0",[20,41,65,159,176,255,261,287,291,300]],["Venice Green","62c6bf",[78,128,138,189,283,345]],["Cerulian Blue","0093a5",[1,63,99,125,148,227,240,264]],["Peacock Blue","00939b",[131,286]],["Green Blue","099197",[12,74,79,178,208,252,259,271,330]],["Olympic Blue","5a82b3",[44,67,157,194,231,274,324]],["Blue","006eb8",[49,51,88,143,154,186,191,215,257,267,295,333]],["Antwarp Blue","007190",[85,106,114,140,163,172,208,244,258,281,299,302,334]],["Helvetia Blue","005b8d",[39,48,161,187,218,259,312,347]],["Dark Medici Blue","547076",[160,224,241,249]],["Dusky Green","004f46",[94,219,225,278,284,318,332,338]],["Deep Lyons Blue","1c4286",[22,38,101,126,179,199,236,247,314,344]],["Violet Blue","40456a",[75,83,89,98,125,233,286,289,297,309,339]],["Vandar Poel's Blue","064f6e",[5,77,151,167,168,309,343]],["Dark Tyrian Blue","12354e",[2,60,67,119,141,245,279]],["Dull Violet Black","1e0e3f",[95,106,145,265,277,289,295,331]],["Deep Indigo","051230",[6,28,139,155,182,211,232]],["Deep Slate Green","112f2c",[84,149,166,271,318,325]],["Grayish Lavender - A","b5b1d8",[8,15,159,177,218,248,307]],["Grayish Lavender - B","c0a9b3",[47,56,174,187,235,327,329,338]],["Laelia Pink","ca92a8",[20,254,280,337]],["Lilac","b984af",[143,162,282,347]],["Eupatorium Purple","bf5892",[215,315,322]],["Light Mauve","9a72aa",[23,80,128,134,180,274,331]],["Aconite Violet","a36aa5",[43,64,90,187,220,257,269,301,307,324,344]],["Dull Blue Violet","80719e",[9,100]],["Dark Soft Violet","66629c",[64,127,197]],["Blue Violet","6450a1",[116,175,196,322,345]],["Purple Drab","84565b",[236]],["Deep Violet / Plumbeous","70727c",[183,192,218]],["Veronia Purple","8c4c62",[13,24,168,183]],["Dark Slate Purple","704357",[225,248]],["Taupe Brown","7a4456",[57,123,174,224,275,280,288]],["Violet Carmine","713b4c",[337]],["Violet","4f4086",[42,56,130,156,164,181,205,214,226,316,331,335]],["Red Violet","59256a",[4,37,134,136,170,172,183,316]],["Cotinga Purple","501345",[61,181,238,253,307,329,348]],["Dusky Madder Violet","4e1d4c",[18,50,53,82,103,314]],["White","ffffff",[55]],["Neutral Gray","b6bfc1",[34,139,180,195,197,221,228,229,273,303,324,340]],["Mineral Gray","a2b0ad",[11,30]],["Warm Gray","a1a39a",[69,76,81,143,169,238,259,261]],["Slate Color","34454c",[27,33,57,140,202,243,245,251,253,263,296,329,335]],["Black","111314",[46,52,62,69,112,117,144,190,207,216,221,242,255,256,269,276,288,298,313,323,337,340,344]]];
+const RAW = [["Hermosa Pink","f9c1ce",[176,227,273],[0,30,6,0]],["Corinthian Pink","f8b6ba",[27,43,87,97,128,169,174,206,246,254,264,342],[0,35,15,0]],["Cameo Pink","e0b3b6",[101,105,116,120,165,231],[10,32,19,0]],["Fawn","d1b0a7",[18,125,308],[18,31,30,0]],["Light Brown Drab","b59392",[35,68,185,191,223,239,244,268,285,321],[8,30,20,25]],["Coral Red","f58e84",[92,123,320,332],[0,55,40,0]],["Fresh Color","f6917e",[240],[0,53,45,0]],["Grenadine Pink","f48067",[6,21,112,166,193,201,230,300,315,341],[0,62,58,0]],["Eosine Pink","f37f94",[34,59,90,108,134,153,197,242,248,276,287,314,327,336],[0,63,23,0]],["Spinel Red","f27291",[14,147,165,184,195,224,277],[0,70,21,0]],["Old Rose","d46d7a",[55,162,260,265],[15,70,40,0]],["Eugenia Red | A","e2625e",[284],[7,76,60,0]],["Eugenia Red | B","da525d",[17,77,252,262,270,280,282,325],[0,80,50,10]],["Raw Sienna","bb7125",[3,13,33,70,86,130,131,182,243,247,252,255,268,269,279,293,298,319,327],[18,58,100,12]],["Vinaceous Tawny","c56127",[40,85,244],[17,72,100,6]],["Jasper Red","eb5324",[155,194,216,219],[2,83,100,0]],["Spectrum Red","e31f26",[257,266,301,322],[5,100,100,0]],["Red Orange","dd4027",[31,164,179,241,264],[9,90,100,0]],["Etruscan Red","c55347",[25,47,97,137,152,185,275],[16,80,74,6]],["Burnt Sienna","ae5224",[198,242,263,285,286,297,312,333,343],[22,76,100,15]],["Ochre Red","ab544d",[199,283],[18,73,63,20]],["Scarlet","cb2f43",[136,308,332],[10,95,72,7]],["Carmine","cc1236",[39,117,122,154,225,232,307,313],[0,100,75,16]],["Indian Lake","c53c69",[299,331],[12,89,35,9]],["Rosolanc Purple","b73f74",[48,144,170,204,277,346],[30,90,33,0]],["Pomegranite Purple","b71f57",[220,271],[23,100,50,6]],["Hydrangea Red","a94151",[142],[38,90,70,0]],["Brick Red","a84222",[37,108,246,322,328],[22,84,100,18]],["Carmine Red","a62c37",[35,51,104,130,181,200,221,228,233,237,245,338],[25,95,80,16]],["Pompeian Red","ab2439",[30,71,120,212,311,324],[18,97,74,19]],["Red","a72144",[251,261],[30,100,70,10]],["Brown","7c4226",[110,121,145,161],[35,74,90,35]],["Hay's Russet","793327",[58,82,95,152,186,231,249,304,314,336,345],[37,85,87,35]],["Vandyke Red","82241f",[16,133,147,316,335],[32,95,95,33]],["Pansy Purple","7d133a",[157,273],[34,100,60,34]],["Pale Burnt Lake","802626",[124,171,177,205,217,258,269,283],[25,90,80,40]],["Violet Red","642d5e",[9],[75,100,50,5]],["Vistoris Lake","6d4145",[63,91,165,226,290,337],[40,71,55,40]],["Sulpher Yellow","f5ecc2",[52,72,80,104,132,135,151,208,246,254,270,294,296,310,315,320,321,326],[4,4,28,0]],["Pale Lemon Yellow","ffefae",[3,31,60,76,99,109,111,169,185,195,203,228,241,261,272,281,290,292,336],[0,4,38,0]],["Naples Yellow","fbe6a0",[14,115,166,193,303,325],[2,7,44,0]],["Ivory Buff","ebd3a2",[11,50,94,102,126,178,184,190,209,214,235,243,262,266,301,343],[8,15,40,0]],["Seashell Pink","fdd4bd",[45,84,88,113,150,176,194,276,334],[0,19,23,0]],["Light Pinkish Cinnamon","fcc79b",[317],[0,25,40,0]],["Pinkish Cinnamon","eeb480",[78,161,175,232,258,263,292,305,310],[5,32,53,0]],["Cinnamon Buff","fdc57e",[23,127,137,180,210,234,246,323,344],[0,25,57,0]],["Cream Yellow","fdbf68",[122,192,215,226,267,278,294,295,300,302,304,311,329,342],[0,28,68,0]],["Golden Yellow","f3a257",[26,81,132,138,140,179,206,229,309,315],[2,42,74,0]],["Vinaceous Cinnamon","eea78c",[203,205,213,256,260,279,299],[4,40,42,0]],["Ochraceous Salmon","d8a37b",[32,71,121,186,217,220,223,238,296,339],[15,38,55,0]],["Isabella Color","c5a56e",[4,12,241,292],[15,28,60,10]],["Maple","c59f6b",[282],[5,26,56,20]],["Olive Buff","c1c494",[83,175,200,330,348],[16,6,42,12]],["Ecru","c2ae93",[167,249,275,279,292,302,317,327],[20,25,40,6]],["Yellow","fff200",[22,62,68,154,240,251,295,313],[0,0,100,0]],["Lemon Yellow","f8ed43",[45,123,138,158,168,173,189,210,253,259,289,298,306,317,333],[5,0,85,0]],["Apricot Yellow","ffdd00",[107,129,163,198,213,247,265,284,305,319],[0,10,100,0]],["Pyrite Yellow","cab356",[239,250,255,287],[23,25,80,0]],["Olive Ocher","d6b43e",[66,148,149,156,157,249,278],[18,26,90,0]],["Yellow Ocher","e2b540",[42,96,118,124,126,191,222,325],[12,28,88,0]],["Orange Yellow","fcb315",[114,148,153,164,170,257,286,338],[0,33,100,0]],["Yellow Orange","f99d1b",[2,53,89,151,171,209,222,235,267,288,297,312,319,335],[0,45,100,0]],["Apricot Orange","f68c50",[211,253,309,328],[0,55,75,0]],["Orange","f37420",[7,46,141,144,149,256,272],[0,68,100,0]],["Peach Red","f15a30",[115,250,274,285,298,303,326,340],[0,80,90,0]],["English Red","d96629",[1,131,190,308,339],[13,73,100,0]],["Cinnamon Rufous","c27544",[8,10,103,158,172,204,206],[20,60,82,5]],["Orange Rufous","c16b27",[91,102,222],[18,65,100,8]],["Sulphine Yellow","c19f2c",[36,65,142,160,252],[24,32,100,4]],["Khaki","bc892b",[129,146,159,236,248],[24,45,100,6]],["Citron Yellow","b2b73e",[40,87,145,150,153,196,305,323],[35,17,95,0]],["Citrine","b09f36",[59,93,132,133,262],[36,32,100,0]],["Buffy Citrine","96874d",[100,177,233],[42,40,82,8]],["Dark Citrine","8b835b",[10,41,274,304],[38,34,67,20]],["Light Grayish Olive","848061",[107,184],[43,36,62,19]],["Krongbergs Green","84875e",[29],[48,35,70,12]],["Olive","837e31",[96,201,254,258,277,310,334],[48,38,100,15]],["Orange Citrine","986f2d",[212,342],[28,48,92,24]],["Sudan Brown","a36752",[207,214,273],[25,60,65,19]],["Olive Green","6b7140",[66,243,270,297],[56,40,85,22]],["Light Brownish Olive","806e4b",[199,318],[42,46,73,24]],["Deep Grayish Olive","635a3a",[146,343],[50,48,78,37]],["Pale Raw Umber","71502f",[26,73,160,234,296],[46,63,87,32]],["Sepia","644b1e",[24,288],[48,60,100,40]],["Madder Brown","762c19",[28,79,98,173,237,275,323],[36,88,100,38]],["Mars Brown Tobacco","653514",[19],[39,76,100,47]],["Vandyke Brown","4b3317",[110,113,118,182,192,328],[56,71,97,52]],["Turquoise Green","b5decc",[36,74,147,163,173,202,223,230,263,272,285,293,300,305,317,346],[29,0,24,0]],["Glaucous Green","b4cdc2",[7,150,171,207,239,260],[30,9,24,0]],["Dark Greenish Glaucous","b7c2a9",[264,311],[30,15,36,0]],["Yellow Green","afd472",[111,141,276,326,334],[35,0,72,0]],["Light Green Yellow","c7d14f",[61,289,291,311,346],[26,5,85,0]],["Night Green","87c540",[19,32,158,326],[52,0,100,0]],["Olive Yellow","a6a159",[124,211,265,347],[40,30,80,0]],["Artemesia Green","709390",[293,312],[57,28,39,8]],["Andover Green","6d7e77",[244,346],[60,40,50,10]],["Rainette Green","8fa071",[73,162,188,266,301],[42,20,62,10]],["Chromium Green","719470",[105,200,219,283],[50,16,58,20]],["Pistachio Green","648f7b",[127,137],[64,29,56,6]],["Sea Green","00b49b",[17,21,58,86,133,250,260,284,291,340,347],[80,0,51,0]],["Benzol Green","00978d",[15,54,92,122,155,247,266,267,281,304,306],[100,15,55,0]],["Light Porcelain Green","00908a",[44,193,328],[86,22,50,3]],["Green","489b6e",[198,216,293],[75,21,73,0]],["Dull Viridian Green","009465",[136,256,306,316],[90,20,80,0]],["Oil Green","819238",[245,299,320],[53,28,100,8]],["Diamine Green","1a7444",[38,146,217,242,251,313],[87,32,91,18]],["Cossack Green","437742",[5,135,262,270,278,294,319,341,348],[76,32,91,18]],["Lincoln Green","555832",[70,121,203,210,280,290],[60,48,86,37]],["Blackish Olive","42533e",[109,318,336],[56,32,63,55]],["Deep Slate Olive","253122",[189,229,268,303,310,321,332,341,342,348],[76,60,80,62]],["Nile Blue","bce4e5",[25,250,268,302,306,330,345],[25,0,10,0]],["Pale King's Blue","a7d4e4",[16,49,72,75,167,196,213,234,287],[33,4,7,0]],["Light Glaucous Blue","a5c8d1",[54,93,119,152,178,204,227,320,339,341],[35,10,14,0]],["Salvia Blue","97acc8",[29,129,135,139,142,188,209,212,237,272,294,321,330],[41,25,10,0]],["Cobalt Green","96d1aa",[156,188,201,202,230,271,281,282,290,291,308,333],[42,0,42,0]],["Calamine BLue","78cdd0",[20,41,65,159,176,255,261,287,291,300],[50,0,20,0]],["Venice Green","62c6bf",[78,128,138,189,283,345],[58,0,30,0]],["Cerulian Blue","0093a5",[1,63,99,125,148,227,240,264],[84,26,32,0]],["Peacock Blue","00939b",[131,286],[100,19,43,0]],["Green Blue","099197",[12,74,79,178,208,252,259,271,330],[82,24,40,3]],["Olympic Blue","5a82b3",[44,67,157,194,231,274,324],[69,44,10,0]],["Blue","006eb8",[49,51,88,143,154,186,191,215,257,267,295,333],[95,54,0,0]],["Antwarp Blue","007190",[85,106,114,140,163,172,208,244,258,281,299,302,334],[100,40,30,10]],["Helvetia Blue","005b8d",[39,48,161,187,218,259,312,347],[100,62,19,10]],["Dark Medici Blue","547076",[160,224,241,249],[70,45,45,15]],["Dusky Green","004f46",[94,219,225,278,284,318,332,338],[100,30,64,50]],["Deep Lyons Blue","1c4286",[22,38,101,126,179,199,236,247,314,344],[100,85,15,6]],["Violet Blue","40456a",[75,83,89,98,125,233,286,289,297,309,339],[85,79,38,16]],["Vandar Poel's Blue","064f6e",[5,77,151,167,168,309,343],[100,73,43,10]],["Dark Tyrian Blue","12354e",[2,60,67,119,141,245,279],[90,66,36,50]],["Dull Violet Black","1e0e3f",[95,106,145,265,277,289,295,331],[95,106,38,50]],["Deep Indigo","051230",[6,28,139,155,182,211,232],[100,92,52,60]],["Deep Slate Green","112f2c",[84,149,166,271,318,325],[80,50,60,70]],["Grayish Lavender - A","b5b1d8",[8,15,159,177,218,248,307],[28,28,0,0]],["Grayish Lavender - B","c0a9b3",[47,56,174,187,235,327,329,338],[25,33,20,0]],["Laelia Pink","ca92a8",[20,254,280,337],[20,48,18,0]],["Lilac","b984af",[143,162,282,347],[28,54,8,0]],["Eupatorium Purple","bf5892",[215,315,322],[25,79,12,0]],["Light Mauve","9a72aa",[23,80,128,134,180,274,331],[43,62,5,0]],["Aconite Violet","a36aa5",[43,64,90,187,220,257,269,301,307,324,344],[39,68,5,0]],["Dull Blue Violet","80719e",[9,100],[57,60,17,0]],["Dark Soft Violet","66629c",[64,127,197],[70,68,13,0]],["Blue Violet","6450a1",[116,175,196,322,345],[72,80,0,0]],["Purple Drab","84565b",[236],[38,65,49,26]],["Deep Violet / Plumbeous","70727c",[183,192,218],[61,52,43,7]],["Veronia Purple","8c4c62",[13,24,168,183],[42,78,46,15]],["Dark Slate Purple","704357",[225,248],[64,85,60,10]],["Taupe Brown","7a4456",[57,123,174,224,275,280,288],[30,70,35,40]],["Violet Carmine","713b4c",[337],[64,90,70,10]],["Violet","4f4086",[42,56,130,156,164,181,205,214,226,316,331,335],[85,90,18,0]],["Red Violet","59256a",[4,37,134,136,170,172,183,316],[76,100,25,15]],["Cotinga Purple","501345",[61,181,238,253,307,329,348],[66,100,42,40]],["Dusky Madder Violet","4e1d4c",[18,50,53,82,103,314],[75,100,46,30]],["White","ffffff",[55],[0,0,0,0]],["Neutral Gray","b6bfc1",[34,139,180,195,197,221,228,229,273,303,324,340],[29,18,20,0]],["Mineral Gray","a2b0ad",[11,30],[33,18,25,7]],["Warm Gray","a1a39a",[69,76,81,143,169,238,259,261],[37,28,36,3]],["Slate Color","34454c",[27,33,57,140,202,243,245,251,253,263,296,329,335],[85,70,62,30]],["Black","111314",[46,52,62,69,112,117,144,190,207,216,221,242,255,256,269,276,288,298,313,323,337,340,344],[20,10,15,100]]];
 
 function hexToRgb(h) { h = h.replace('#', ''); return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)]; }
 function rgbToHex(r, g, b) { return '#' + [r, g, b].map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join(''); }
@@ -396,9 +718,9 @@ function de2000(c1, c2) {
   return Math.sqrt(Math.pow(dLp / Sl, 2) + Math.pow(dCp / Sc, 2) + Math.pow(dHp / Sh, 2) + Rt * (dCp / Sc) * (dHp / Sh));
 }
 
-const W = RAW.map(([name, hex, combos], i) => {
+const W = RAW.map(([name, hex, combos, cmyk], i) => {
   const rgb = hexToRgb(hex), lab = rgbToLab(...rgb);
-  return { i, name, hex: '#' + hex, rgb, lab, combos, light: lab[0] > 62 };
+  return { i, name, hex: '#' + hex, rgb, lab, combos, cmyk: cmyk || [0, 0, 0, 0], light: lab[0] > 62 };
 });
 const COMBOS = (() => {
   const m = {};
@@ -590,29 +912,29 @@ const CATS = [
 const CAT = Object.fromEntries(CATS.map(c => [c.id, c]));
 const byName = n => W.find(w => w.name === n).i;
 const EXAMPLES = [
-  ['Camisa azul salvia', 'top', 'Salvia Blue'],
-  ['Jean índigo oscuro', 'bottom', 'Deep Indigo'],
-  ['Chaqueta gris', 'outer', 'Neutral Gray'],
-  ['Camiseta marfil', 'top', 'Ivory Buff'],
-  ['Pantalón oliva', 'bottom', 'Olive Green'],
-  ['Botas siena', 'shoes', 'Raw Sienna'],
-  ['Suéter pizarra', 'top', 'Slate Color'],
-  ['Pantalón negro', 'bottom', 'Black'],
-  ['Saco carmín', 'outer', 'Carmine Red'],
-  ['Tenis blancos', 'shoes', 'White']
-].map(([name, category, color], k) => {
+  ['Camisa azul salvia', 'top', 'Salvia Blue', 'camisa'],
+  ['Jean índigo oscuro', 'bottom', 'Deep Indigo', 'pantalon'],
+  ['Chaqueta gris', 'outer', 'Neutral Gray', 'chaqueta'],
+  ['Camiseta marfil', 'top', 'Ivory Buff', 'camiseta'],
+  ['Pantalón oliva', 'bottom', 'Olive Green', 'pantalon'],
+  ['Botas siena', 'shoes', 'Raw Sienna', 'botas'],
+  ['Suéter pizarra', 'top', 'Slate Color', 'buzo'],
+  ['Pantalón negro', 'bottom', 'Black', 'pantalon'],
+  ['Saco carmín', 'outer', 'Carmine Red', 'chaqueta'],
+  ['Tenis blancos', 'shoes', 'White', 'tenis']
+].map(([name, category, color, shape], k) => {
   const w = W[byName(color)];
-  return { id: 'ex' + k, example: true, name, category, imagined: true, colors: [{ wada: w.i, lab: w.lab, hex: w.hex, weight: 1, de: 0, manual: true }], neutral: isNeutralLab(w.lab), createdAt: 0, archived: false };
+  return { id: 'ex' + k, example: true, name, category, imagined: true, colors: [{ wada: w.i, lab: w.lab, hex: w.hex, weight: 1, de: 0, manual: true }], neutral: isNeutralLab(w.lab), createdAt: 0, archived: false, look: { mode: 'flat', shape, pattern: 'liso' } };
 });
 
 /* ---------- Estado ---------- */
 const S = {
   tab: 'closet', filter: 'all', T: 16, anchor: '',
   mode: 'loading', garments: [], outfits: [], loaded: false,
-  stack: [], draft: null, imagine: null, armed: null, dictQuery: ''
+  stack: [], draft: null, imagine: null, armed: null, dictQuery: '', favs: [], dictView: null, lookPref: 'photo', pasIdx: 0, pasRes: [], dr: { sel: {}, pin: {}, extra: { outer: false, acc: false }, last: null, cyc: null, init: false, progUntil: 0 }, dq: '', dcat: '', dcol: null, dsearch: false
 };
-try { const p = JSON.parse(localStorage.getItem('closet-wada-prefs') || '{}'); if (p.T) S.T = p.T; if (p.tab) S.tab = p.tab; } catch (e) {}
-function savePrefs() { try { localStorage.setItem('closet-wada-prefs', JSON.stringify({ T: S.T, tab: S.tab })); } catch (e) {} }
+try { const p = JSON.parse(localStorage.getItem('closet-wada-prefs') || '{}'); if (p.T) S.T = p.T; if (p.tab) S.tab = p.tab; if (p.dictView) S.dictView = p.dictView; if (p.lookPref === 'flat' && p.lv === 2) S.lookPref = 'flat'; } catch (e) {}
+function savePrefs() { try { localStorage.setItem('closet-wada-prefs', JSON.stringify({ T: S.T, tab: S.tab, dictView: S.dictView, lookPref: S.lookPref, lv: 2 })); } catch (e) {} }
 
 /* ---------- Guardado en el dispositivo (app Android o navegador) ---------- */
 const IN_APP = !!window.Capacitor;
@@ -660,11 +982,19 @@ const Store = {
     let uid = null;
     try { uid = user ? await user.id() : null; } catch (e) { uid = null; }
     try { if (user) { const me = await user.me(); S.uname = (me.name || '').split(' ')[0]; } } catch (e) {}
-    if (db && uid) {
+    this.user = user; this.uid = uid; this.anyDb = db;
+    try { S.isOwner = user ? !!(await user.isOwner()) : false; } catch (e) { S.isOwner = false; }
+    let canWrite = true;
+    try { if (user && typeof user.can === 'function' && (await user.can('data.write')) === false) canWrite = false; } catch (e) {}
+    this.canWrite = !!(db && uid && canWrite);
+    if (db && uid && canWrite) {
       this.db = db; this.assets = assets;
       const base = db.doc('data/users/' + uid + '/closet');
       this.gCol = base.collection('garments');
       this.oCol = base.collection('outfits');
+      this.favDoc = base.collection('prefs').doc('colores');
+      this.appDoc = base.collection('prefs').doc('app');
+      this.favDoc.onSnapshot(s => { const d = s.exists ? s.data() : null; S.favs = d && Array.isArray(d.favs) ? d.favs.slice() : []; render(); }, () => {});
       S.mode = 'cloud';
       this.gCol.onSnapshot(s => {
         S.garments = s.docs.map(d => Object.assign({ id: d.id }, d.data()));
@@ -682,20 +1012,39 @@ const Store = {
         this.idb = true;
         try {
           const d = (await IDB.get('kv', 'data')) || legacy;
-          S.garments = d.garments || []; S.outfits = d.outfits || [];
+          S.garments = d.garments || []; S.outfits = d.outfits || []; S.favs = d.favs || [];
           const photos = await IDB.all('photos');
           for (const k in photos) LOCAL_URLS[k] = URL.createObjectURL(photos[k]);
         } catch (e) { S.garments = legacy.garments || []; S.outfits = legacy.outfits || []; }
-      } else { S.garments = legacy.garments || []; S.outfits = legacy.outfits || []; }
+      } else { S.garments = legacy.garments || []; S.outfits = legacy.outfits || []; S.favs = legacy.favs || []; }
       S.loaded = true;
     }
     render();
+    Onb.maybeStart();
+  },
+  async getFlag(k) {
+    if (lsGet('closet-wada-' + k)) return true;
+    if (this.appDoc) { try { const d = await this.appDoc.get(); return !!(d.exists && d.data()[k]); } catch (e) {} }
+    return false;
+  },
+  async setFlag(k) {
+    lsSet('closet-wada-' + k, '1');
+    if (this.appDoc) { try { const d = await this.appDoc.get(); await this.appDoc.set(Object.assign({}, d.exists ? d.data() : {}, { [k]: true })); } catch (e) {} }
   },
   persistLocal() {
-    const data = { garments: S.garments, outfits: S.outfits };
+    const data = { garments: S.garments, outfits: S.outfits, favs: S.favs };
     if (this.idb) { IDB.put('kv', 'data', data).catch(() => toast('No hay espacio para guardar más prendas.')); return; }
     try { localStorage.setItem('closet-wada-data', JSON.stringify(data)); }
     catch (e) { toast('No hay espacio en este navegador para guardar más fotos.'); }
+  },
+  favChain: Promise.resolve(),
+  saveFavs() {
+    if (S.mode === 'cloud' && this.favDoc) {
+      const favs = S.favs.slice();
+      this.favChain = this.favChain.then(() => this.favDoc.set({ favs })).catch(() => toast('No se pudo guardar el favorito.'));
+      return;
+    }
+    this.persistLocal();
   },
   async addGarment(doc) {
     if (S.mode === 'cloud') { const ref = await this.gCol.add(doc); return ref.id; }
@@ -757,21 +1106,186 @@ function toast(msg) {
   const t = $('#toast'); t.textContent = msg; t.hidden = false;
   clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, 3200);
 }
-function usingExamples() { return S.loaded && !S.garments.length; }
-function pool() { return (usingExamples() ? EXAMPLES : S.garments).filter(g => !g.archived); }
-function allGarments() { return usingExamples() ? EXAMPLES : S.garments; }
+function usingExamples() { return !!S.demo || (S.loaded && !S.garments.length); }
+function pool() { return allGarments().filter(g => !g.archived); }
+function allGarments() { return S.demo ? DEMO : usingExamples() ? (DEMO.length ? DEMO : EXAMPLES) : S.garments; }
+/* ---------- Clóset de prueba: fotos reales de un dataset libre (CC0), sin tocar tu ropa ---------- */
+let DEMO = [];
+async function loadDemo() {
+  if (DEMO.length) return true;
+  try {
+    const r = await fetch('demo-closet.json'); if (!r.ok) throw new Error(r.status);
+    const items = await r.json();
+    DEMO = items.map((it, k) => ({
+      id: 'demo' + k, demo: true, example: true, name: it.name, category: it.category, imagined: false, cutout: true,
+      colors: it.colors.map(c => ({ wada: c.wada, lab: c.lab, hex: c.hex, measuredHex: null, weight: c.weight, de: c.de, manual: false })),
+      neutral: it.neutral, thumb: it.thumb, assetId: null, createdAt: 0, archived: false, look: { mode: 'photo', shape: it.shape, pattern: 'liso' }
+    }));
+    return true;
+  } catch (e) { return false; }
+}
+function demoReset() { S.dr = { sel: {}, pin: {}, extra: { outer: false, acc: false }, last: null, cyc: null, init: false, progUntil: 0 }; S.dq = ''; S.dcat = ''; S.dcol = null; S.dsearch = false; S.pasIdx = 0; S.anchor = ''; S.colorF = null; }
+function demoNote(where) {
+  if (S.demo) return `<p class="note"><b>Clóset de prueba:</b> ${DEMO.length} prendas con fotos reales de un banco de imágenes libre. No se mezcla con tu ropa. <button class="linkbtn" data-action="demo-off">Salir</button></p>`;
+  if (!usingExamples()) return '';
+  return where === 'closet'
+    ? `<p class="note"><b>Este es un clóset de ejemplo${DEMO.length ? ' con fotos reales' : ''}.</b> Toca el botón + para registrar tu primera prenda y verás las tuyas.</p>`
+    : `<p class="note"><b>Clóset de ejemplo${DEMO.length ? ' con fotos reales' : ''}.</b> Desliza cada fila para probar prendas.</p>`;
+}
 function findG(id) { return allGarments().find(g => g.id === id); }
 function gSrc(g) {
   if (g.assetId && g.assetId.startsWith('local:')) return LOCAL_URLS[g.assetId.slice(6)] || g.thumb || null;
   return g.assetId ? '/_blob/' + g.assetId : (g.thumb || null);
 }
+/* ---------- Planchar: prenda en formato de catálogo ---------- */
+const SHAPES = {
+  camiseta: { label: 'Camiseta', cat: 'top',
+    body: 'M76 24 Q100 46 124 24 L160 36 L193 78 L167 96 L151 80 L151 188 Q100 192 49 188 L49 80 L33 96 L7 78 L40 36 Z',
+    parts: [{ d: 'M76 24 Q100 46 124 24 Q100 33 76 24 Z', kind: 'inner' }],
+    lines: 'M80 27 Q100 50 120 27 M186 70 L161 88 M14 70 L39 88 M50 176 Q100 180 150 176' },
+  camisa: { label: 'Camisa', cat: 'top',
+    body: 'M80 20 L120 20 L158 34 Q177 62 191 166 L168 173 L152 92 L152 188 Q126 200 100 192 Q74 200 48 188 L48 92 L32 173 L9 166 Q23 62 42 34 Z',
+    parts: [{ d: 'M80 20 Q100 27 120 20 L100 31 Z', kind: 'inner' }, { d: 'M80 20 L88 46 L100 38 L112 46 L120 20 L100 31 Z', kind: 'pat' }],
+    lines: 'M80 20 L88 46 L100 40 L112 46 L120 20 M100 40 L100 192 M189 152 L167 158 M11 152 L33 158',
+    dots: [[104, 62], [104, 88], [104, 114], [104, 140], [104, 166]] },
+  buzo: { label: 'Buzo', cat: 'top',
+    body: 'M78 24 Q100 42 122 24 L160 36 Q181 70 189 158 L189 174 L165 176 L163 160 L152 92 L152 192 L48 192 L48 92 L37 160 L35 176 L11 174 L11 158 Q19 70 40 36 Z',
+    parts: [{ d: 'M78 24 Q100 42 122 24 Q100 32 78 24 Z', kind: 'inner' }],
+    lines: 'M82 27 Q100 47 118 27 M48 176 L152 176 M189 158 L163 160 M11 158 L37 160 M54 182 L54 192 M66 182 L66 192 M78 182 L78 192 M90 182 L90 192 M102 182 L102 192 M114 182 L114 192 M126 182 L126 192 M138 182 L138 192' },
+  chaqueta: { label: 'Chaqueta', cat: 'outer',
+    body: 'M82 18 L118 18 L160 32 Q180 62 192 170 L168 176 L154 94 L154 194 L46 194 L46 94 L32 176 L8 170 Q20 62 40 32 Z',
+    parts: [{ d: 'M82 18 L72 52 L92 60 L100 92 L108 60 L128 52 L118 18 L100 24 Z', kind: 'shade' }],
+    lines: 'M82 18 L72 52 L92 60 L100 92 L108 60 L128 52 L118 18 M100 92 L100 194 M60 140 L84 140 M116 140 L140 140 M190 154 L167 160 M10 154 L33 160',
+    dots: [[106, 112], [106, 140], [106, 168]] },
+  pantalon: { label: 'Pantalón', cat: 'bottom',
+    body: 'M56 12 L144 12 L152 196 L110 196 L100 72 L90 196 L48 196 Z',
+    lines: 'M55 26 L145 26 M100 26 L100 60 Q100 66 94 66 M62 26 Q66 46 82 48 M138 26 Q134 46 118 48' },
+  short: { label: 'Short', cat: 'bottom',
+    body: 'M50 34 L150 34 L164 144 L110 152 L100 96 L90 152 L36 144 Z',
+    lines: 'M51 48 L149 48 M100 48 L100 82 M58 48 Q62 66 80 68 M142 48 Q138 66 120 68 M40 132 L88 138 M160 132 L112 138' },
+  falda: { label: 'Falda', cat: 'bottom',
+    body: 'M66 24 L134 24 L172 178 Q100 192 28 178 Z',
+    lines: 'M64 38 L136 38 M86 38 L72 182 M114 38 L128 182' },
+  vestido: { label: 'Vestido', cat: 'dress',
+    body: 'M76 10 L88 10 Q100 30 112 10 L124 10 L128 40 Q130 66 120 84 L170 192 Q100 206 30 192 L80 84 Q70 66 72 40 Z',
+    parts: [{ d: 'M88 10 Q100 30 112 10 Q100 18 88 10 Z', kind: 'inner' }],
+    lines: 'M80 84 Q100 92 120 84 M88 10 Q100 34 112 10' },
+  enterizo: { label: 'Enterizo', cat: 'dress',
+    body: 'M74 10 L88 10 Q100 30 112 10 L126 10 L130 44 L132 84 L148 196 L108 196 L100 112 L92 196 L52 196 L68 84 L70 44 Z',
+    lines: 'M68 84 Q100 92 132 84 M100 92 L100 112' },
+  tenis: { label: 'Tenis', cat: 'shoes',
+    body: 'M18 118 Q20 98 34 92 L84 78 Q94 76 100 84 L118 106 L162 118 Q190 126 192 146 L192 150 L18 150 Z',
+    parts: [{ d: 'M14 146 L194 146 Q196 164 182 166 L26 166 Q12 166 14 146 Z', kind: 'sole' }],
+    lines: 'M84 82 L104 112 M92 86 L74 96 M98 94 L80 104 M104 102 L86 112 M40 104 Q60 120 112 124' },
+  botas: { label: 'Botas', cat: 'shoes',
+    body: 'M50 20 L104 20 Q104 72 110 104 Q140 112 166 122 Q190 130 190 152 L190 162 L44 162 Q40 118 48 76 Z',
+    parts: [{ d: 'M40 160 L192 160 L192 174 Q192 180 186 180 L46 180 Q40 180 40 174 Z', kind: 'sole' }],
+    lines: 'M50 34 L104 34 M60 34 Q64 90 60 150 M110 104 Q98 122 108 146' },
+  bolso: { label: 'Bolso', cat: 'acc',
+    body: 'M36 78 L164 78 L174 182 Q100 190 26 182 Z',
+    handle: 'M68 80 Q66 26 100 26 Q134 26 132 80',
+    lines: 'M34 98 L166 98 M100 98 L100 112' },
+  gorra: { label: 'Gorra', cat: 'acc',
+    body: 'M30 132 Q28 56 104 54 Q172 58 172 132 Z',
+    parts: [{ d: 'M150 120 Q196 120 198 140 L150 140 Z', kind: 'pat' }],
+    lines: 'M104 56 L104 132 M66 64 Q80 96 74 132 M142 64 Q128 96 134 132', dots: [[104, 56]] }
+};
+// Recuadro real que ocupa cada figura (x, y, ancho, alto) dentro de 200×200
+const SHAPE_BOX = {"camiseta": [7, 24, 186, 166], "camisa": [9, 20, 182, 175], "buzo": [11, 24, 178, 168], "chaqueta": [8, 18, 184, 176], "pantalon": [48, 12, 104, 184], "short": [36, 34, 128, 118], "falda": [28, 24, 144, 161], "vestido": [30, 10, 140, 189], "enterizo": [52, 10, 96, 186], "tenis": [14, 78, 181, 88], "botas": [40, 20, 152, 160], "bolso": [21, 21, 158, 165], "gorra": [30, 54, 168, 86]};
+function flatBox(shape) { const b = SHAPE_BOX[shape] || [0, 0, 200, 200], m = 7; return [b[0] - m, b[1] - m, b[2] + 2 * m, b[3] + 2 * m]; }
+const SHAPE_BY_CAT = { top: ['camiseta', 'camisa', 'buzo'], bottom: ['pantalon', 'short', 'falda'], dress: ['vestido', 'enterizo'], outer: ['chaqueta', 'buzo'], shoes: ['tenis', 'botas'], acc: ['bolso', 'gorra'] };
+const PATTERNS = [
+  { id: 'liso', label: 'Liso' }, { id: 'rayas-h', label: 'Rayas' }, { id: 'rayas-v', label: 'Rayas verticales' },
+  { id: 'cuadros', label: 'Cuadros' }, { id: 'puntos', label: 'Puntos' }, { id: 'bloques', label: 'Bloques' }
+];
+function flatColors(g) {
+  const cs = (g.colors || []).filter(c => !c.off).slice().sort((a, b) => b.weight - a.weight);
+  return cs.length ? cs.map(c => ({ hex: W[c.wada] ? W[c.wada].hex : c.hex, w: Math.max(c.weight, .08), lab: W[c.wada] ? W[c.wada].lab : c.lab })) : [{ hex: '#c9ccd3', w: 1, lab: [80, 0, 0] }];
+}
+// Primero la ropa que se ve con su foto real; después las planchadas y las imaginadas
+function realRank(g) { return showsFlat(g) ? 1 : 0; }
+function suggestLook(g) {
+  const cs = flatColors(g);
+  return { mode: 'flat', shape: (SHAPE_BY_CAT[g.category] || SHAPE_BY_CAT.top)[0], pattern: cs.length > 1 && cs[1].w >= .2 ? 'rayas-h' : 'liso' };
+}
+function lookOf(g) {
+  const base = suggestLook(g), l = g.look || {};
+  const shapes = SHAPE_BY_CAT[g.category] || SHAPE_BY_CAT.top;
+  return {
+    mode: !gSrc(g) || (l.mode === 'flat' && l.chosen) ? 'flat' : 'photo',
+    shape: shapes.includes(l.shape) ? l.shape : base.shape,
+    pattern: l.pattern || base.pattern,
+    fabric: l.fabric || null
+  };
+}
+function showsFlat(g) {
+  if (!gSrc(g)) return true;
+  if (S.lookPref === 'flat') return true;
+  // Por defecto, la foto original; solo se ve planchada si la persona lo eligió en esa prenda
+  return !!(g.look && g.look.mode === 'flat' && g.look.chosen);
+}
+let FLAT_N = 0;
+function patternDef(id, look, cs) {
+  const c1 = cs[0].hex, c2 = (cs[1] || { hex: shadeHex(c1, cs[0].lab[0] > 60 ? -28 : 34) }).hex, c3 = cs[2] ? cs[2].hex : null;
+  const P = (w, h, inner, extra) => `<pattern id="${id}" patternUnits="userSpaceOnUse" width="${w}" height="${h}"${extra || ''}>${inner}</pattern>`;
+  switch (look.pattern) {
+    case 'rayas-h': case 'rayas-v': {
+      const seq = cs.length > 1 ? cs.slice(0, 4) : [cs[0], { hex: c2, w: .5 }];
+      const tot = seq.reduce((s, c) => s + c.w, 0), period = seq.length > 2 ? 30 : 16;
+      let y = 0; const rects = seq.map(c => { const hgt = Math.max(3, c.w / tot * period); const r = `<rect x="0" y="${y.toFixed(1)}" width="40" height="${(hgt + .4).toFixed(1)}" fill="${c.hex}"/>`; y += hgt; return r; }).join('');
+      return P(40, y.toFixed(1), rects, look.pattern === 'rayas-v' ? ' patternTransform="rotate(90)"' : '');
+    }
+    case 'cuadros':
+      return P(22, 22, `<rect width="22" height="22" fill="${c1}"/><rect y="7" width="22" height="8" fill="${c2}" opacity=".55"/><rect x="7" width="8" height="22" fill="${c2}" opacity=".55"/>${c3 ? `<rect y="18" width="22" height="1.6" fill="${c3}"/><rect x="18" width="1.6" height="22" fill="${c3}"/>` : ''}`);
+    case 'puntos':
+      return P(20, 20, `<rect width="20" height="20" fill="${c1}"/><circle cx="5" cy="5" r="2.8" fill="${c2}"/><circle cx="15" cy="15" r="2.8" fill="${c3 || c2}"/>`);
+    case 'bloques': {
+      const seq = cs.slice(0, 4), tot = seq.reduce((s, c) => s + c.w, 0); let acc = 0;
+      const stops = seq.map(c => { const a = acc / tot * 100; acc += c.w; const b = acc / tot * 100; return `<stop offset="${a.toFixed(1)}%" stop-color="${c.hex}"/><stop offset="${b.toFixed(1)}%" stop-color="${c.hex}"/>`; }).join('');
+      return `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">${stops}</linearGradient>`;
+    }
+    case 'tela':
+    { const z = look.fabricSize || 96;
+      return look.fabric ? P(z, z, `<image href="${look.fabric}" width="${z}" height="${z}" preserveAspectRatio="none"/>`) : P(10, 10, `<rect width="10" height="10" fill="${c1}"/>`); }
+    default:
+      return P(10, 10, `<rect width="10" height="10" fill="${c1}"/>`);
+  }
+}
+function shadeHex(hex, d) {
+  const n = parseInt(hex.slice(1), 16), f = v => Math.max(0, Math.min(255, v + d));
+  return '#' + [f(n >> 16), f((n >> 8) & 255), f(n & 255)].map(v => v.toString(16).padStart(2, '0')).join('');
+}
+function flatSvg(g, look, tight) {
+  look = look || lookOf(g);
+  const sh = SHAPES[look.shape] || SHAPES.camiseta, cs = flatColors(g), n = ++FLAT_N;
+  const pid = 'fp' + n, gid = 'fg' + n;
+  const dark = cs[0].lab[0] < 45;
+  const ink = dark ? 'rgba(255,255,255,.28)' : 'rgba(0,0,0,.2)';
+  const parts = (sh.parts || []).map(p => {
+    if (p.kind === 'sole') return `<path d="${p.d}" fill="#f4f2ee" stroke="rgba(0,0,0,.18)" stroke-width="1.2"/>`;
+    if (p.kind === 'inner') return `<path d="${p.d}" fill="url(#${pid})"/><path d="${p.d}" fill="rgba(0,0,0,.3)"/>`;
+    if (p.kind === 'shade') return `<path d="${p.d}" fill="url(#${pid})"/><path d="${p.d}" fill="rgba(0,0,0,.12)"/>`;
+    return `<path d="${p.d}" fill="url(#${pid})"/><path d="${p.d}" fill="url(#${gid})"/>`;
+  }).join('');
+  return `<svg class="flat" viewBox="${tight ? flatBox(look.shape).join(' ') : '0 0 200 200'}" role="img" aria-label="${esc((SHAPES[look.shape] || {}).label || 'Prenda')} planchada">
+    <defs>${patternDef(pid, look, cs)}<linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".14"/></linearGradient></defs>
+    ${sh.handle ? `<path d="${sh.handle}" fill="none" stroke="${cs[0].hex}" stroke-width="9" stroke-linecap="round"/><path d="${sh.handle}" fill="none" stroke="rgba(0,0,0,.15)" stroke-width="9" stroke-linecap="round"/>` : ''}
+    <path d="${sh.body}" fill="url(#${pid})" stroke="rgba(0,0,0,.16)" stroke-width="1.2" stroke-linejoin="round"/>
+    <path d="${sh.body}" fill="url(#${gid})"/>
+    ${parts}
+    <path d="${sh.lines}" fill="none" stroke="${ink}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    ${(sh.dots || []).map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.6" fill="${dark ? 'rgba(255,255,255,.55)' : 'rgba(0,0,0,.35)'}"/>`).join('')}
+  </svg>`;
+}
+
 function media(g, tag) {
   const src = gSrc(g);
   let inner;
-  if (src) inner = `<img src="${esc(src)}" alt="" loading="lazy"${g.assetId && g.thumb ? ` data-fb="${esc(g.thumb)}"` : ''}>`;
-  else inner = `<div class="bands">${gColors(g).map(c => `<span style="background:${W[c.wada].hex};flex:${c.weight}"></span>`).join('')}</div>`;
+  const flat = showsFlat(g);
+  if (flat) inner = flatSvg(g);
+  else inner = `<img src="${esc(src)}" alt="" loading="lazy"${g.assetId && g.thumb ? ` data-fb="${esc(g.thumb)}"` : ''}>`;
   const t = tag && g.imagined ? `<span class="tag">${g.example ? 'Ejemplo' : 'Imaginada'}</span>` : '';
-  return `<div class="media${g.cutout && src ? ' cut' : ''}">${inner}${t}</div>`;
+  return `<div class="media${flat ? ' flatm' : g.cutout && src ? ' cut' : ''}">${inner}${t}</div>`;
 }
 function fitLabel(score) { return score <= 7 ? 'Muy fiel' : score <= 12 ? 'Cercana' : 'Aproximada'; }
 function textOn(w) { return w.light ? '#1b1d27' : '#f8f8f4'; }
@@ -783,8 +1297,58 @@ function recentKeys() {
 }
 function savedFor(no, key) { return S.outfits.find(o => o.comboNo === no && (o.garmentIds || []).slice().sort().join(',') === key); }
 
+/* ---------- Paleta del día: define el color de la app ---------- */
+const PALETTES = COMBOS.filter(c => c.colors.length >= 3);
+function dayIndex() { const d = new Date(); return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); }
+function todayCombo() { return PALETTES[(dayIndex() * 37 + ((S && S.palShift) || 0)) % PALETTES.length]; }
+let PAL_NO = null;
+function applyPalette() {
+  const c = todayCombo();
+  if (PAL_NO === c.no) return;
+  PAL_NO = c.no;
+  const cols = c.colors.map(i => W[i]);
+  const chroma = w => Math.hypot(w.lab[1], w.lab[2]);
+  let pick = cols.filter(w => w.lab[0] >= 28 && w.lab[0] <= 64).sort((a, b) => chroma(b) - chroma(a))[0];
+  if (!pick) pick = cols.slice().sort((a, b) => Math.abs(a.lab[0] - 46) - Math.abs(b.lab[0] - 46))[0];
+  const r = document.documentElement.style, n = cols.length;
+  r.setProperty('--accent', pick.hex);
+  r.setProperty('--on-accent', pick.lab[0] > 62 ? '#1c1d21' : '#ffffff');
+  r.setProperty('--accent-soft', `rgba(${pick.rgb.join(', ')}, .14)`);
+  r.setProperty('--pal-strip', `linear-gradient(to right, ${cols.map((w, k) => `${w.hex} ${(k * 100 / n).toFixed(2)}% ${((k + 1) * 100 / n).toFixed(2)}%`).join(', ')})`);
+  const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.content = pick.hex;
+}
+function mainW(g) { const c = gColors(g)[0] || (g.colors || [])[0]; return c ? c.wada : null; }
+const PLUS_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+function paletteHero() {
+  const c = todayCombo(), p = pool();
+  const cells = c.colors.map(i => {
+    let best = null, bd = Infinity;
+    p.forEach(g => { const d = dist(g, i); if (d < bd) { bd = d; best = g; } });
+    return { i, g: bd <= S.T ? best : null };
+  });
+  const have = cells.filter(x => x.g).length;
+  return `<section class="today" aria-label="Paleta de hoy">
+    <div class="today-head"><span class="eyebrow">Paleta de hoy · N.º ${c.no}</span><button class="linkbtn" data-action="next-palette">Ver otra</button></div>
+    <button class="today-sw" data-action="open-combo" data-no="${c.no}" aria-label="Abrir la combinación ${c.no}">${c.colors.map(i => `<span style="background:${W[i].hex};color:${textOn(W[i])}"><b>${esc(W[i].name)}</b><small>${i + 1}</small></span>`).join('')}</button>
+    <div class="today-have">${cells.map(x => x.g
+      ? `<button class="hv" data-action="open-garment" data-id="${esc(x.g.id)}" aria-label="${esc(x.g.name)}">${media(x.g)}</button>`
+      : `<button class="hv" data-action="imagine-from" data-w="${x.i}" aria-label="Imaginar una prenda ${esc(W[x.i].name)}"><span class="missbox">${PLUS_SVG}</span></button>`).join('')}</div>
+    <div class="today-foot"><span>${have === c.colors.length ? 'Tienes todos los colores' : `Tienes ${have} de ${c.colors.length} colores`}</span><button class="btn primary small" data-action="open-combo" data-no="${c.no}">Vístete con ella</button></div>
+  </section>`;
+}
+function colorBar(active) {
+  const groups = new Map();
+  active.forEach(g => { const w = mainW(g); if (w != null) groups.set(w, (groups.get(w) || 0) + 1); });
+  if (!groups.size) return '';
+  const ws = [...groups.keys()].sort((a, b) => a - b), sel = S.colorF, n = sel != null ? groups.get(sel) : 0;
+  return `<div class="cbar-wrap"><span class="eyebrow">Tu clóset por color</span>
+    <div class="cbar" role="group" aria-label="Filtrar por color">${ws.map(w => `<button class="cseg" data-action="color-filter" data-w="${w}" aria-pressed="${sel === w}" style="flex:${groups.get(w)};background:${W[w].hex}" title="${esc(W[w].name)}" aria-label="${esc(W[w].name)}, ${groups.get(w)} ${groups.get(w) === 1 ? 'prenda' : 'prendas'}"></button>`).join('')}</div>
+    <span class="hint">${sel != null ? `<b class="swname">${esc(W[sel].name)}</b> · ${n} ${n === 1 ? 'prenda' : 'prendas'} · <button class="linkbtn" data-action="color-filter" data-w="${sel}">Quitar filtro</button>` : 'Toca un color para ver solo esas prendas. El ancho es cuántas tienes de cada uno.'}</span></div>`;
+}
+function catIconFill(id, hex) { return `<svg viewBox="0 0 24 24" fill="${hex}" stroke="var(--ink)" stroke-width="1.1" stroke-linejoin="round" aria-hidden="true">${CAT_ICON[id]}</svg>`; }
+
 /* ---------- Animación de carga ---------- */
-const LOADER_COMBO = (() => { const four = COMBOS.filter(c => c.colors.length === 4); return four[Math.floor(Math.random() * four.length)]; })();
+const LOADER_COMBO = todayCombo();
 function loaderHtml(text) {
   return `<div class="loader" role="status"><div class="loader-sw" aria-hidden="true">${LOADER_COMBO.colors.map((i, k) => `<span style="background:${W[i].hex};animation-delay:${(k * 0.12).toFixed(2)}s"></span>`).join('')}</div><p>${esc(text)}</p><small>Combinación N.º ${LOADER_COMBO.no}</small></div>`;
 }
@@ -797,16 +1361,21 @@ function hideSplash() {
 
 /* ---------- Render ---------- */
 function render() {
+  const enInicio = S.tab === 'closet';
+  const topEl = document.querySelector('.top'); if (topEl) topEl.hidden = !enInicio;
+  const wrapEl = document.querySelector('.wrap'); if (wrapEl) wrapEl.classList.toggle('sin-saludo', !enInicio);
+  applyPalette();
   if (S.loaded) hideSplash();
   const st = $('#status');
   st.dataset.mode = S.mode;
   st.textContent = { loading: 'Conectando…', cloud: 'Guardado en tu cuenta', local: IN_APP ? 'Guardado en este celular' : 'Solo en este navegador', error: 'Sin conexión con la base de datos' }[S.mode];
   document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', String(t.dataset.tab === S.tab)));
   const hello = $('#hello'); if (hello) hello.textContent = S.uname ? 'Hola, ' + S.uname : 'Hola';
+  const hs = $('#hello-sub'); if (hs) hs.textContent = '¿Qué te pones hoy? · ' + new Date().toLocaleDateString('es-CO', { weekday: 'short', day: 'numeric', month: 'short' });
   const v = $('#view');
   const focusId = document.activeElement && document.activeElement.id;
   if (S.tab === 'closet') v.innerHTML = viewCloset();
-  else if (S.tab === 'combine') v.innerHTML = viewCombine();
+  else if (S.tab === 'combine') { v.innerHTML = viewCombine(); mountDress(S.dr.enter); S.dr.enter = false; }
   else if (S.tab === 'saved') v.innerHTML = viewSaved();
   else v.innerHTML = viewDict();
   if (focusId && focusId.startsWith('f-')) { const el = document.getElementById(focusId); if (el) { el.focus(); if (el.setSelectionRange && el.type === 'search') el.setSelectionRange(el.value.length, el.value.length); } }
@@ -823,10 +1392,11 @@ const CAT_ICON = {
 };
 function catIcon(id) { return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${CAT_ICON[id]}</svg>`; }
 const SEARCH_SVG = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>`;
+function fold(t) { return String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
 function matchQuery(g, q) {
   if (!q) return true;
-  const hay = [g.name, CAT[g.category] ? CAT[g.category].chip : '', ...gColors(g).map(c => W[c.wada].name)].join(' ').toLowerCase();
-  return q.split(/\s+/).every(w => hay.includes(w));
+  const hay = fold([g.name, CAT[g.category] ? CAT[g.category].chip + ' ' + CAT[g.category].noun : '', ...gColors(g).map(c => W[c.wada].name + ' ' + colorWordEs(W[c.wada].lab))].join(' '));
+  return fold(q).split(/\s+/).filter(Boolean).every(w => hay.includes(w));
 }
 function addButtons() {
   return `<div class="actions">
@@ -842,28 +1412,24 @@ function viewCloset() {
   const archived = all.filter(g => g.archived);
   const active = all.filter(g => !g.archived);
   const q = (S.query || '').trim().toLowerCase();
+  if (S.colorF != null && !active.some(g => mainW(g) === S.colorF)) S.colorF = null;
   let list = S.filter === 'archived' ? archived : active.filter(g => S.filter === 'all' || g.category === S.filter);
-  list = list.filter(g => matchQuery(g, q)).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+  if (S.colorF != null && S.filter !== 'archived') list = list.filter(g => mainW(g) === S.colorF);
+  list = list.filter(g => matchQuery(g, q)).sort((a, b) => realRank(a) - realRank(b) || (b.createdAt || 0) - (a.createdAt || 0));
   const counts = {}; active.forEach(g => { counts[g.category] = (counts[g.category] || 0) + 1; });
-  const today = !q && S.filter === 'all' ? suggest(pool(), { T: S.T, recent: recentKeys(), limit: 1 })[0] : null;
-  const title = S.filter === 'archived' ? 'Archivadas' : S.filter === 'all' ? 'Tus prendas' : CAT[S.filter].chip;
-  return `<div class="searchbar">${SEARCH_SVG}<input type="search" id="f-search" placeholder="Busca por prenda o color" value="${esc(S.query || '')}" aria-label="Buscar en tu clóset"></div>
-    ${usingExamples() ? `<p class="note"><b>Este es un clóset de ejemplo.</b> Toca el botón + para registrar tu primera prenda y verás las tuyas.</p>` : ''}
+  const title = S.filter === 'archived' ? 'Archivadas' : 'Tu clóset';
+  return `${paletteHero()}
+    ${demoNote('closet')}
     ${S.mode === 'local' && !IN_APP ? `<p class="note">Estás fuera de tu cuenta: las prendas se guardan solo en este navegador.</p>` : ''}
-    <div class="cats" role="group" aria-label="Categorías">
-      ${CATS.map(c => `<button class="cat" data-action="filter" data-f="${S.filter === c.id ? 'all' : c.id}" aria-pressed="${S.filter === c.id}"><span class="ic">${catIcon(c.id)}</span>${c.chip}<span class="n">${counts[c.id] || 0}</span></button>`).join('')}
-    </div>
-    ${today ? `<div class="sec-head"><h2>Outfit del día</h2><button class="linkbtn" data-action="tab" data-tab="combine">Ver más</button></div>
-      <div class="hero-outfit">
-        <div class="meta"><b>Combinación N.º ${today.combo.no}</b><span class="fit">${fitLabel(today.score)}</span></div>
-        ${paletteHtml(today.combo.colors)}
-        <div class="thumbs">${today.pieces.map(g => media(g)).join('')}</div>
-        <span class="hint">${today.pieces.map(g => esc(g.name)).join(' + ')}</span>
-      </div>` : ''}
     <div class="sec-head"><h2>${title}</h2><span class="eyebrow">${list.length} ${list.length === 1 ? 'prenda' : 'prendas'}</span></div>
-    ${archived.length && S.filter !== 'archived' ? `<div class="chips" style="margin-bottom:4px"><button class="chip" data-action="filter" data-f="archived" aria-pressed="false">Ver archivadas<span class="n">${archived.length}</span></button></div>` : ''}
-    ${S.filter === 'archived' ? `<div class="chips" style="margin-bottom:4px"><button class="chip" data-action="filter" data-f="all" aria-pressed="false">Volver a todas</button></div>` : ''}
-    ${list.length ? `<div class="grid">${list.map(card).join('')}</div>` : `<div class="empty" style="margin-top:12px">${q ? 'No encontré prendas con esa búsqueda.' : 'No hay prendas en esta categoría.'}</div>`}`;
+    ${S.filter !== 'archived' ? colorBar(active) : ''}
+    <div class="searchbar">${SEARCH_SVG}<input type="search" id="f-search" placeholder="Busca por prenda o color" value="${esc(S.query || '')}" aria-label="Buscar en tu clóset"></div>
+    <div class="chips type-chips" role="group" aria-label="Tipo de prenda">
+      ${S.filter === 'archived'
+        ? `<button class="chip" data-action="filter" data-f="all" aria-pressed="false">Volver a todas</button>`
+        : `<button class="chip" data-action="filter" data-f="all" aria-pressed="${S.filter === 'all'}">Todas<span class="n">${active.length}</span></button>${CATS.filter(c => counts[c.id]).map(c => `<button class="chip" data-action="filter" data-f="${c.id}" aria-pressed="${S.filter === c.id}">${c.chip}<span class="n">${counts[c.id]}</span></button>`).join('')}${archived.length ? `<button class="chip" data-action="filter" data-f="archived" aria-pressed="false">Archivadas<span class="n">${archived.length}</span></button>` : ''}`}
+    </div>
+    ${list.length ? `<div class="grid">${list.map(card).join('')}</div>` : `<div class="empty" style="margin-top:12px">${q ? 'No encontré prendas con esa búsqueda.' : 'No hay prendas con este filtro.'}</div>`}`;
 }
 function viewSaved() {
   if (!S.loaded) return loaderHtml('Cargando…');
@@ -872,12 +1438,14 @@ function viewSaved() {
     ${saved.length ? `<div class="outfits">${saved.map(savedCard).join('')}</div>` : `<div class="empty">Todavía no guardas outfits. En Combinar, toca Guardar en los que te gusten.</div>`}`;
 }
 function card(g) {
-  return `<button class="card" data-action="open-garment" data-id="${esc(g.id)}">
-    ${media(g, true)}
-    <span class="card-body">
+  const wi = mainW(g), w = wi != null ? W[wi] : null, src = gSrc(g);
+  const tag = g.imagined ? `<span class="tag">${g.example ? 'Ejemplo' : 'Imaginada'}</span>` : '';
+  const top = src ? media(g, true) : `<div class="media ico">${catIconFill(g.category, w ? w.hex : 'none')}${tag}</div>`;
+  return `<button class="card swatch" data-action="open-garment" data-id="${esc(g.id)}">
+    ${top}
+    <span class="chipband" style="background:${w ? w.hex : 'var(--line)'};color:${w ? textOn(w) : 'var(--ink)'}">
       <span class="card-name">${esc(g.name)}</span>
-      <span class="card-meta"><span>${esc(CAT[g.category] ? CAT[g.category].chip : '')}${g.neutral ? ' · neutro' : ''}</span>
-      <span class="dots">${gColors(g).map(c => `<i style="--c:${W[c.wada].hex}" title="${esc(W[c.wada].name)}"></i>`).join('')}</span></span>
+      <span class="row2"><span class="swname">${w ? esc(w.name) + ' · ' + (w.i + 1) : ''}</span><span class="extra">${gColors(g).slice(1).map(c => `<i style="background:${W[c.wada].hex}"></i>`).join('')}</span></span>
     </span>
   </button>`;
 }
@@ -885,26 +1453,24 @@ function card(g) {
 function viewCombine() {
   if (!S.loaded) return loaderHtml('Cargando tu clóset…');
   const p = pool();
-  if (S.anchor && !p.find(g => g.id === S.anchor)) S.anchor = '';
-  const opts = [`<option value="">Sorpréndeme: todo el clóset</option>`]
-    .concat(CATS.map(c => {
-      const gs = p.filter(g => g.category === c.id);
-      return gs.length ? `<optgroup label="${c.chip}">${gs.map(g => `<option value="${esc(g.id)}"${S.anchor === g.id ? ' selected' : ''}>${esc(g.name)}</option>`).join('')}</optgroup>` : '';
-    }));
-  const res = suggest(p, { T: S.T, anchorId: S.anchor, recent: recentKeys(), limit: 30 });
-  const saved = S.outfits.slice().sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-  return `
-    ${usingExamples() ? `<p class="note"><b>Combinaciones del clóset de ejemplo.</b> Cuando registres tus prendas, verás las tuyas.</p>` : ''}
-    <div class="controls">
-      <div class="field"><label for="f-anchor">Partir de una prenda</label><select id="f-anchor">${opts.join('')}</select></div>
-      <div class="field"><label for="f-tol">Tolerancia de color <span class="mono muted">ΔE ${S.T}</span></label>
-        <div class="range-row"><input type="range" id="f-tol" min="8" max="30" step="1" value="${S.T}"></div>
-        <span class="hint">Más alta: más outfits, menos fieles a la paleta.</span></div>
-    </div>
-    <div class="summary"><span class="eyebrow">${res.length ? res.length + ' outfits posibles' : 'Sin outfits'}</span></div>
-    ${res.length ? `<div class="outfits">${res.map(outfitCard).join('')}</div>`
-      : `<div class="empty">Ninguna combinación de Wada se completa con ${S.anchor ? 'esta prenda' : 'tu clóset'} a esta tolerancia. Sube la tolerancia, o registra una parte de arriba y una de abajo con colores distintos.</div>`}
-    `;
+  if (!S.dr.init) {
+    S.dr.init = true;
+    const first = suggest(p, { T: S.T, recent: recentKeys(), limit: 1 })[0];
+    if (first) { S.dr.extra.outer = first.pieces.some(g => g.category === 'outer'); S.dr.extra.acc = first.pieces.some(g => drRowOf(g) === 'acc'); first.pieces.forEach(g => { S.dr.sel[drRowOf(g)] = g.id; }); }
+  }
+  drRowsOn().forEach(k => { if (!drItems(k).length) delete S.dr.pin[k]; });
+  const res = drComplete();
+  S.pasRes = res;
+  if (!(S.pasIdx >= 0 && S.pasIdx < res.length)) S.pasIdx = 0;
+  if (S.dsearch) return drSearchBar(res.length) + drSearchHtml();
+  const rows = drRowsOn();
+  const chip = (k, l) => `<button class="chip" data-action="dr-extra" data-k="${k}" aria-pressed="${!!S.dr.extra[k]}">${S.dr.extra[k] ? '✓ ' : '+ '}${l}</button>`;
+  return `${drSearchBar(res.length)}
+    ${demoNote('combine')}
+    ${coachHtml()}
+    <div class="chips dr-chips" role="group" aria-label="Filas extra">${chip('outer', 'Saco')}${chip('acc', 'Accesorio')}</div>
+    <section class="dr" id="dr" aria-label="Probador: una fila por tipo de prenda">${rows.map((k, i) => drRowHtml(k, i)).join('')}</section>
+    <div class="dr-foot" id="dr-foot">${drFoot()}</div>`;
 }
 function outfitCard(o) {
   const sv = savedFor(o.combo.no, o.key);
@@ -926,11 +1492,11 @@ function pieceHtml(g, assign) {
 function savedCard(o) {
   const gs = (o.garmentIds || []).map(findG);
   const missing = gs.some(g => !g);
-  const combo = COMBO_BY_NO[o.comboNo];
+  const combo = COMBO_BY_NO[o.comboNo] || { no: 0, colors: [...new Set(gs.filter(Boolean).map(mainW).filter(w => w != null))] };
   const worn = (o.wornAt || []).slice(-1)[0];
   const assign = missing ? [] : combo.colors.map(w => { let bg = null, bd = Infinity; gs.forEach(g => { const d = dist(g, w); if (d < bd) { bd = d; bg = g; } }); return { w, d: bd, g: bg }; }).filter(a => a.d <= 40);
   return `<article class="outfit">
-    <div class="outfit-head"><span class="no">N.º ${o.comboNo}</span><span class="fit">${worn ? 'Usado el ' + esc(worn) : 'Sin usar'}</span></div>
+    <div class="outfit-head"><span class="no">${o.comboNo ? 'N.º ' + o.comboNo : 'Mezcla libre'}</span><span class="fit">${worn ? 'Usado el ' + esc(worn) : 'Sin usar'}</span></div>
     ${paletteHtml(combo.colors)}
     ${missing ? `<p class="hint" style="padding:10px 12px;margin:0">Una de las prendas ya no está en tu clóset.</p>` : `<ul class="pieces">${gs.map(g => pieceHtml(g, assign)).join('')}</ul>`}
     <div class="outfit-foot">
@@ -942,11 +1508,23 @@ function savedCard(o) {
 
 function viewDict() {
   const q = S.dictQuery.trim().toLowerCase();
-  const list = W.filter(w => !q || w.name.toLowerCase().includes(q));
-  return `<div class="sec-head" style="margin-top:8px"><h2>Colores de Wada</h2></div><p class="muted" style="margin-top:0;max-width:62ch">Los 159 colores del diccionario. Toca uno para ver sus combinaciones y qué prendas tuyas lo tienen.</p>
-    <div class="field" style="max-width:360px"><label for="f-dict">Buscar color</label><input type="search" id="f-dict" placeholder="Ej. Olive, Slate, Pink" value="${esc(S.dictQuery)}"></div>
-    <div class="summary" style="margin-top:12px"><span class="eyebrow">${list.length} colores · ${COMBOS.length} combinaciones</span></div>
-    <div class="swgrid">${list.map(w => `<button class="sw" data-action="open-color" data-w="${w.i}"><div class="chipc" style="--c:${w.hex}"></div><div class="lbl"><b>${esc(w.name)}</b><span>${w.i + 1} · ${w.hex}</span></div></button>`).join('')}</div>`;
+  const nf = S.favs.length;
+  const view = S.dictView || (nf ? 'fav' : 'all');
+  const base = view === 'fav' ? S.favs.map(i => W[i]).filter(Boolean) : W;
+  const list = base.filter(w => !q || [w.name, colorWordEs(w.lab), ...DESC[w.i]].join(' ').toLowerCase().includes(q));
+  const demo = `<span class="fav-ico fav-demo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${HEART_PATH}" fill="none" stroke="#1d1d1f" stroke-width="2" stroke-linejoin="round"/></svg></span>`;
+  let body;
+  if (list.length) body = `<div class="bands-list">${list.map(w => bandHtml(w.i, { open: S.openBand === w.i, action: 'band', fav: true, ink: DICT_INK[w.i], kicker: `Color ${String(w.i + 1).padStart(3, '0')}` })).join('')}</div>`;
+  else if (view === 'fav' && !nf) body = `<div class="fav-empty"><b>Aún no tienes colores favoritos</b>Ve a “Todos” y toca el corazón ${demo} en los colores que más te gusten. Aquí te quedarán a la mano, sin tener que recorrer los 159.<div style="margin-top:14px"><button class="btn primary small" data-action="dict-view" data-v="all">Explorar los 159 colores</button></div></div>`;
+  else if (view === 'fav') body = `<div class="empty">Ninguno de tus favoritos coincide con “${esc(S.dictQuery)}”. <button class="linkbtn" data-action="dict-view" data-v="all">Buscar en todos</button></div>`;
+  else body = `<div class="empty">No encontré colores con esa búsqueda.</div>`;
+  return `<div class="sec-head" style="margin-top:8px"><h2>Colores de Wada</h2><span class="eyebrow">${view === 'fav' ? `${list.length} favorito${list.length === 1 ? '' : 's'}` : `${list.length} de 159`}</span></div>
+    <div class="chips dict-seg" role="group" aria-label="Qué colores ver">
+      <button class="chip" data-action="dict-view" data-v="fav" aria-pressed="${view === 'fav'}">♥ Mis favoritos<span class="n">${nf}</span></button>
+      <button class="chip" data-action="dict-view" data-v="all" aria-pressed="${view === 'all'}">Todos<span class="n">159</span></button>
+    </div>
+    ${view === 'fav' && !nf ? '' : `<div class="searchbar" style="margin-top:4px">${SEARCH_SVG}<input type="search" id="f-dict" placeholder="${view === 'fav' ? 'Busca en tus favoritos…' : 'Busca: rosado, calma, verano…'}" value="${esc(S.dictQuery)}" aria-label="Buscar color"></div>`}
+    ${body}`;
 }
 
 /* ---------- Ideas para una prenda (funciona aunque el clóset esté vacío) ---------- */
@@ -1009,6 +1587,630 @@ function pinBtn(colors, label) {
   return `<div class="pinbox"><a class="btn primary" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label || 'Ver outfits en Pinterest')}</a><span class="hint">Abre Pinterest buscando “${esc(q)}”.</span></div>`;
 }
 
+
+/* ---------- Cómo se ve: foto recortada o planchada ---------- */
+function lookCtx() {
+  const top = S.stack[S.stack.length - 1]; if (!top) return null;
+  if (top.type === 'draft' && S.draft && S.draft.look) { const d = S.draft; return { kind: 'draft', g: { category: d.category, colors: d.colors }, look: d.look, photo: d.preview, cutout: true }; }
+  if (top.type === 'garment') { const g = findG(top.data.id); if (!g) return null; return { kind: 'garment', g, look: lookOf(g), photo: gSrc(g), cutout: !!g.cutout }; }
+  return null;
+}
+function lookEditor(ctx) {
+  const { g, look, photo } = ctx;
+  const flatL = Object.assign({}, look, { mode: 'flat' });
+  const shapes = SHAPE_BY_CAT[g.category] || SHAPE_BY_CAT.top;
+  const cards = photo ? `<div class="look-modes" role="group" aria-label="Cómo se ve la prenda">
+      <button class="look-mode" data-action="look-set" data-k="mode" data-v="photo" aria-pressed="${look.mode === 'photo'}"><span class="lm-img${ctx.cutout ? ' cut' : ''}"><img src="${esc(photo)}" alt=""></span><b>Foto recortada</b></button>
+      <button class="look-mode" data-action="look-set" data-k="mode" data-v="flat" aria-pressed="${look.mode === 'flat'}"><span class="lm-img" id="look-flat">${flatSvg(g, flatL)}</span><b>Planchada</b></button>
+    </div>` : `<div class="hero-look" id="look-flat">${flatSvg(g, flatL)}</div>`;
+  const ctl = look.mode === 'flat' || !photo ? `
+    <div class="field"><span class="eyebrow">Forma</span><div class="chips" role="group" aria-label="Forma">${shapes.map(sh => `<button class="chip" data-action="look-set" data-k="shape" data-v="${sh}" aria-pressed="${flatL.shape === sh}">${SHAPES[sh].label}</button>`).join('')}</div></div>
+    <div class="field"><span class="eyebrow">Patrón</span><div class="chips" role="group" aria-label="Patrón">${PATTERNS.map(p => `<button class="chip" data-action="look-set" data-k="pattern" data-v="${p.id}" aria-pressed="${flatL.pattern === p.id}">${p.label}</button>`).join('')}${photo ? `<button class="chip" data-action="look-set" data-k="pattern" data-v="tela" aria-pressed="${flatL.pattern === 'tela'}">Tela de tu foto</button>` : ''}</div></div>
+    ${flatL.pattern === 'tela' && photo ? fabricPicker(photo) : ''}` : '';
+  return cards + ctl;
+}
+function fabricPicker(src) {
+  if (!S.fab) S.fab = { x: .5, y: .45, s: .3 };
+  return `<div class="field"><span class="eyebrow">Arrastra el cuadro sobre la tela</span>
+    <div class="fab-box" id="fab-box"><img id="fab-img" src="${esc(src)}" alt="Tu foto: elige un pedazo de la tela"><div class="fab-sel" id="fab-sel"></div></div>
+    <div class="field"><label for="fab-size">Tamaño del cuadro</label><input type="range" id="fab-size" min="12" max="70" step="1" value="${Math.round(S.fab.s * 100)}"></div>
+    <span class="hint">Elige una zona donde se vea bien el estampado, sin fondo, botones ni sombras fuertes.</span></div>`;
+}
+function curFabric() { const c = lookCtx(); return c && c.look ? c.look.fabric : null; }
+function mountFabric() {
+  const box = $('#fab-box'), img = $('#fab-img'), sel = $('#fab-sel');
+  if (!box || box.dataset.m) return; box.dataset.m = '1';
+  const f = S.fab;
+  const place = () => {
+    const w0 = img.clientWidth, h0 = img.clientHeight; if (!w0) return;
+    const sz = f.s * Math.min(w0, h0);
+    f.x = Math.min(Math.max(f.x, sz / 2 / w0), 1 - sz / 2 / w0);
+    f.y = Math.min(Math.max(f.y, sz / 2 / h0), 1 - sz / 2 / h0);
+    sel.style.width = sel.style.height = sz + 'px';
+    sel.style.left = (img.offsetLeft + f.x * w0 - sz / 2) + 'px';
+    sel.style.top = (img.offsetTop + f.y * h0 - sz / 2) + 'px';
+  };
+  box._place = place;
+  const ready = () => { place(); if (!curFabric()) extractFabric(); };
+  if (img.complete && img.naturalWidth) ready(); else img.addEventListener('load', ready, { once: true });
+  let drag = false;
+  const mv = e => { const r = img.getBoundingClientRect(); f.x = (e.clientX - r.left) / r.width; f.y = (e.clientY - r.top) / r.height; place(); };
+  box.addEventListener('pointerdown', e => { drag = true; try { box.setPointerCapture(e.pointerId); } catch (er) {} mv(e); e.preventDefault(); });
+  box.addEventListener('pointermove', e => { if (drag) mv(e); });
+  const up = () => { if (!drag) return; drag = false; extractFabric(); };
+  box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up);
+}
+async function extractFabric() {
+  const img = $('#fab-img'), ctx = lookCtx();
+  if (!img || !img.naturalWidth || !ctx) return;
+  const f = S.fab, nw = img.naturalWidth, nh = img.naturalHeight, sz = f.s * Math.min(nw, nh);
+  const sx = Math.min(Math.max(f.x * nw - sz / 2, 0), nw - sz), sy = Math.min(Math.max(f.y * nh - sz / 2, 0), nh - sz);
+  const c = document.createElement('canvas'); c.width = c.height = 128;
+  const x = c.getContext('2d');
+  x.fillStyle = flatColors(ctx.g)[0].hex; x.fillRect(0, 0, 128, 128);
+  // Cuatro copias en espejo: así el estampado se repite sin cortes visibles
+  for (const [fx, fy] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) {
+    x.save(); x.translate(fx < 0 ? 128 : 0, fy < 0 ? 128 : 0); x.scale(fx, fy);
+    x.drawImage(img, sx, sy, sz, sz, 0, 0, 64, 64); x.restore();
+  }
+  let url;
+  try { url = c.toDataURL('image/jpeg', 0.82); } catch (e) { toast('No se pudo leer la tela de esta foto.'); return; }
+  const L = Object.assign({}, ctx.look, { mode: 'flat', chosen: true, pattern: 'tela', fabric: url, fabricSize: Math.round(Math.min(Math.max(f.s * 320, 40), 180)) });
+  if (ctx.kind === 'draft') {
+    S.draft.look = L;
+    const pv = $('#look-flat'); if (pv) pv.innerHTML = flatSvg(ctx.g, L);
+  } else if (ctx.g.demo) { ctx.g.look = L; render();
+  } else if (!ctx.g.example) {
+    try { await Store.updateGarment(ctx.g.id, { look: L }); } catch (e) { toast('No se pudo guardar la tela.'); }
+  }
+}
+
+/* ---------- Pasarela: un outfit a la vez ---------- */
+const ARROW_L = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+const ARROW_R = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+const GRID_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>';
+const SLIDERS_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>';
+/* Cada tipo de prenda tiene su recuadro invisible en el escenario.
+   Los recuadros se reparten según qué prendas trae la combinación. */
+const PAS_ORDER = { outer: 0, top: 0, dress: 0, bottom: 1, acc: 1, shoes: 2 };
+function pasCells(has) {
+  const C = {}, side = ['acc', 'shoes'].filter(k => has[k]);
+  const sideCells = (y0, keys) => {
+    const h = 100 - y0;
+    if (keys.length === 2) { C[keys[0]] = [62, y0, 38, h * .45]; C[keys[1]] = [62, y0 + h * .45, 38, h * .55]; }
+    else if (keys.length === 1) C[keys[0]] = keys[0] === 'shoes' ? [62, y0 + h * .4, 38, h * .55] : [62, y0 + h * .25, 38, h * .5];
+  };
+  if (has.dress) {
+    const right = (has.outer ? ['outer'] : []).concat(side);
+    if (!right.length) { C.dress = [8, 0, 84, 100]; return C; }
+    C.dress = [0, 0, 62, 100];
+    if (has.outer) { C.outer = [62, 0, 38, side.length ? 40 : 60]; sideCells(40, side); }
+    else sideCells(0, side);
+    return C;
+  }
+  const both = has.top && has.outer, upper = has.top ? 'top' : has.outer ? 'outer' : null;
+  if (both) {
+    C.outer = [0, 0, 50, 44]; C.top = [50, 0, 50, 44];
+    if (has.bottom) C.bottom = side.length ? [0, 44, 62, 56] : [17, 44, 66, 56];
+    sideCells(44, side);
+  } else {
+    if (upper) C[upper] = side.length ? [0, 0, 62, 48] : [14, 0, 72, 48];
+    if (has.bottom) C.bottom = side.length ? [0, 47, 62, 53] : [17, 47, 66, 53];
+    if (!upper && !has.bottom) side.forEach((k, i) => { C[k] = [10, i * 50, 80, 50]; });
+    else sideCells(0, side);
+  }
+  return C;
+}
+function pasLayout(pieces) {
+  const has = {}, out = [];
+  pieces.forEach(g => { const k = PAS_ORDER[g.category] != null ? g.category : 'acc'; if (!has[k]) has[k] = g; });
+  const C = pasCells(has), AR = 1.25; // el escenario mide 4:5
+  for (const k of ['outer', 'top', 'dress', 'bottom', 'acc', 'shoes']) {
+    if (!has[k] || !C[k]) continue;
+    const [cx, cy, cw, ch] = C[k], g = has[k];
+    const flat = showsFlat(g), bx = flat ? flatBox(lookOf(g).shape) : [0, 0, 1, 1], a = bx[2] / bx[3];
+    // La prenda llena su recuadro sin deformarse (ancho en % del ancho, alto en % del alto)
+    const w = Math.min(cw, ch / AR * a) * .92, h = w / a * AR;
+    out.push({ g, flat, x: cx + (cw - w) / 2, y: cy + (ch - h) / 2, w, h, k: PAS_ORDER[k] });
+  }
+  return out;
+}
+function pasPiece(p) {
+  const g = p.g, flat = p.flat, src = gSrc(g);
+  return `<div class="pz${flat ? '' : g.cutout ? ' photo cut' : ' photo'}" data-k="${p.k}" style="left:${p.x.toFixed(2)}%;top:${p.y.toFixed(2)}%;width:${p.w.toFixed(2)}%;height:${p.h.toFixed(2)}%">${flat ? flatSvg(g, null, true) : `<img src="${esc(src)}" alt="" draggable="false"${g.assetId && g.thumb ? ` data-fb="${esc(g.thumb)}"` : ''}>`}</div>`;
+}
+function pasLayer(o) {
+  return `<div class="layer" role="img" aria-label="${esc(o.pieces.map(g => g.name).join(', '))}">${pasLayout(o.pieces).map(pasPiece).join('')}</div>`;
+}
+function pasWear(o) {
+  // Color principal de cada prenda, en el orden en que aparecen en el escenario
+  return pasLayout(o.pieces).map(p => {
+    const g = p.g, mw = mainW(g), a = o.assign.find(x => x.g.id === g.id);
+    return { g, w: mw, a: a ? a.w : null, d: a ? a.d : null };
+  });
+}
+function pasBg(o) {
+  const cs = [...new Set(pasWear(o).map(x => x.w).filter(w => w != null))].map(i => W[i].rgb.join(', '));
+  if (!cs.length) return 'none';
+  return [`radial-gradient(circle at 20% 16%, rgba(${cs[0]}, .30), transparent 58%)`, `radial-gradient(circle at 82% 84%, rgba(${cs[1] || cs[0]}, .30), transparent 58%)`]
+    .concat(cs[2] ? [`radial-gradient(circle at 86% 18%, rgba(${cs[2]}, .2), transparent 48%)`] : []).join(', ');
+}
+function pasStrip(o) { return `<div class="pas-strip" aria-hidden="true">${pasWear(o).map(x => `<span style="background:${x.w != null ? W[x.w].hex : 'var(--line)'}"></span>`).join('')}</div>`; }
+function pasInfo(o) {
+  const sv = savedFor(o.combo.no, o.key);
+  return `${pasStrip(o)}
+    <div class="pas-meta"><div><b>Combinación N.º ${o.combo.no}</b><span class="pas-wada"><span class="muted">${fitLabel(o.score)} a la paleta</span>${o.combo.colors.map(i => `<i style="--c:${W[i].hex}" title="${esc(W[i].name)}"></i>`).join('')}</span></div>
+      <div class="pas-acts">${pinIcon(o.combo.colors)}${usingExamples() ? '' : `<button class="btn small${sv ? ' primary' : ''}" data-action="save-outfit" data-no="${o.combo.no}" data-ids="${esc(o.key)}" aria-pressed="${!!sv}">${sv ? 'Guardado' : 'Guardar'}</button>`}</div></div>
+    <ul class="pas-list">${pasWear(o).map(x => `<li><i style="--c:${x.w != null ? W[x.w].hex : 'var(--line)'}"></i><button class="linkbtn" data-action="open-garment" data-id="${esc(x.g.id)}">${esc(x.g.name)}</button><span class="muted">${x.a == null ? 'Neutro' : x.a === x.w ? esc(W[x.w].name) : `Hace de <i class="sm" style="--c:${W[x.a].hex}"></i>${esc(W[x.a].name)}`}</span></li>`).join('')}</ul>
+    <div><button class="linkbtn" data-action="open-combo" data-no="${o.combo.no}">Ver la combinación de Wada</button></div>`;
+}
+let PAS_ANIMS = [];
+function pasGo(dir) {
+  const res = S.pasRes; if (!res || res.length < 2) return;
+  const stage = $('#stage'); if (!stage) return;
+  PAS_ANIMS.forEach(a => { try { a.finish(); } catch (e) {} }); PAS_ANIMS = [];
+  stage.querySelectorAll('.gone').forEach(el => el.remove());
+  S.pasIdx = (S.pasIdx + dir + res.length) % res.length;
+  const o = res[S.pasIdx];
+  const old = [...stage.querySelectorAll('.layer, .bgl')];
+  old.forEach(el => el.classList.add('gone'));
+  const tmp = document.createElement('div');
+  tmp.innerHTML = `<div class="bgl" style="background:${pasBg(o)}"></div>${pasLayer(o)}`;
+  const bg = tmp.firstElementChild, layer = tmp.lastElementChild;
+  stage.appendChild(bg); stage.appendChild(layer);
+  const cnt = $('#pas-count'); if (cnt) cnt.textContent = `${S.pasIdx + 1} / ${res.length}`;
+  const info = $('#pas-info'); if (info) info.innerHTML = pasInfo(o);
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const dist = stage.clientWidth * 1.15, wait = [];
+  const anim = (el, kf, opt) => { const a = el.animate(kf, Object.assign({ fill: 'both' }, opt)); PAS_ANIMS.push(a); wait.push(a.finished); return a; };
+  // Las piezas viejas quedan visibles debajo hasta que salen
+  old.filter(el => el.classList.contains('layer')).forEach(l => { l.style.zIndex = 1; });
+  layer.style.zIndex = 2;
+  anim(bg, [{ opacity: 0 }, { opacity: 1 }], { duration: reduce ? 200 : 650, easing: 'ease' });
+  if (reduce) {
+    old.filter(el => el.classList.contains('layer')).forEach(l => anim(l, [{ opacity: 1 }, { opacity: 0 }], { duration: 200 }));
+    anim(layer, [{ opacity: 0 }, { opacity: 1 }], { duration: 220 });
+  } else {
+    old.forEach(l => l.querySelectorAll('.pz').forEach(el => anim(el, [{ transform: 'translateX(0)' }, { transform: `translateX(${-dir * dist}px)` }], { duration: 400, delay: Number(el.dataset.k) * 90, easing: 'cubic-bezier(.55, 0, .8, .35)' })));
+    layer.querySelectorAll('.pz').forEach(el => anim(el, [{ transform: `translateX(${dir * dist}px)` }, { transform: 'translateX(0)' }], { duration: 520, delay: 220 + Number(el.dataset.k) * 90, easing: 'cubic-bezier(.2, .8, .25, 1)' }));
+  }
+  Promise.all(wait).catch(() => {}).then(() => { old.forEach(el => el.remove()); });
+}
+let PSW = null;
+document.addEventListener('pointerdown', e => {
+  if (!e.target.closest || !e.target.closest('#stage') || e.target.closest('button')) return;
+  PSW = { x: e.clientX, y: e.clientY };
+});
+document.addEventListener('pointerup', e => {
+  if (!PSW) return;
+  const dx = e.clientX - PSW.x, dy = e.clientY - PSW.y; PSW = null;
+  if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) pasGo(dx < 0 ? 1 : -1);
+});
+document.addEventListener('pointercancel', () => { PSW = null; });
+
+
+
+/* ---------- Fijar prendas y completar con Wada ---------- */
+const PIN_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6l-1 5 3 3v2H7v-2l3-3z"/><path d="M12 14v7"/></svg>';
+const CLOSE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+function bestIn(g, combo) { let w = null, d = Infinity; for (const c of combo.colors) { const x = dist(g, c); if (x < d) { d = x; w = c; } } return { w, d }; }
+function pinColor(g) {
+  const w = mainW(g); if (w == null) return '#d9d6cf';
+  const L = W[w].lab[0];
+  const partners = [...new Set(W[w].combos.flatMap(no => COMBO_BY_NO[no].colors))].filter(i => i !== w);
+  let best = null, bs = -Infinity;
+  for (const i of partners) {
+    const [L2, a, b] = W[i].lab, dL = Math.abs(L2 - L), C = Math.hypot(a, b);
+    // que contraste con la prenda, con color propio y sin ser ni muy oscuro ni casi blanco
+    const sc = Math.min(dL, 45) + Math.min(C, 50) * .6 - (L2 < 22 || L2 > 92 ? 40 : 0);
+    if (sc > bs) { bs = sc; best = i; }
+  }
+  return best != null ? W[best].hex : (L > 55 ? '#3b4a5a' : '#e9dcc4');
+}
+function drPinned() { return drRowsOn().filter(k => S.dr.pin[k]).map(k => findG(S.dr.sel[k])).filter(Boolean); }
+// Arma outfits de Wada que respetan las prendas fijadas y completan las demás filas visibles
+function drComplete() {
+  const rows = drRowsOn(), T = S.T;
+  const pinned = drPinned();
+  const free = ['top', 'bottom', 'shoes', 'outer', 'acc'].filter(k => rows.includes(k) && !S.dr.pin[k]);
+  const curTop = findG(S.dr.sel.top), wantDress = curTop && curTop.category === 'dress';
+  const out = [];
+  for (const combo of COMBOS) {
+    let ok = true, sum = 0, n = 0, neu = 0;
+    const covered = new Set(), assign = [], pieces = [];
+    for (const g of pinned) {
+      const m = bestIn(g, combo);
+      if (m.d <= T) { covered.add(m.w); assign.push({ g, w: m.w, d: m.d }); sum += m.d; n++; }
+      else if (g.neutral) neu++;
+      else { ok = false; break; }
+      pieces.push(g);
+    }
+    if (!ok) continue;
+    let dress = pinned.some(g => g.category === 'dress');
+    for (const k of free) {
+      if (k === 'bottom' && dress) continue;
+      let cands = drItems(k);
+      if (k === 'top' && S.dr.pin.bottom) cands = cands.filter(g => g.category !== 'dress');
+      let best = null;
+      for (const g of cands) {
+        const m = bestIn(g, combo), fits = m.d <= T;
+        if (!fits && !g.neutral) continue;
+        const sc = (fits && !covered.has(m.w) ? -100 : 0) + (fits ? m.d : T + 2.5) + (k === 'top' && (g.category === 'dress') !== !!wantDress ? 1.5 : 0);
+        if (!best || sc < best.sc) best = { g, m, fits, sc };
+      }
+      if (!best) { if (k === 'outer' || k === 'acc') continue; ok = false; break; }
+      if ((k === 'outer' || k === 'acc') && !best.fits) continue;
+      pieces.push(best.g);
+      if (best.fits) { covered.add(best.m.w); assign.push({ g: best.g, w: best.m.w, d: best.m.d }); sum += best.m.d; n++; } else neu++;
+      if (k === 'top' && best.g.category === 'dress') dress = true;
+    }
+    if (!ok || !n) continue;
+    const missing = combo.colors.filter(w => !covered.has(w));
+    if (missing.length > 1) continue;
+    out.push({ combo, pieces, assign, missing, score: sum / n + neu * 2.5 + missing.length * 4, key: pieces.map(g => g.id).sort().join(',') });
+  }
+  out.sort((a, b) => a.score - b.score);
+  const seen = new Set();
+  return out.filter(o => !seen.has(o.key) && seen.add(o.key)).slice(0, 40);
+}
+function drSig() { return [drRowsOn().join(), drRowsOn().filter(k => S.dr.pin[k]).map(k => k + ':' + S.dr.sel[k]).join(), S.T].join('|'); }
+
+/* ---------- Buscador de prendas con filtros ---------- */
+function drSearchBar(nAll) {
+  return `<div class="searchbar dr-search${S.dsearch ? ' open' : ''}" role="search">${SEARCH_SVG}<input type="search" id="f-dq" placeholder="Busca: camisa, azul, falda…" value="${esc(S.dq)}" aria-label="Buscar en tus prendas" autocomplete="off">
+    <span class="sb-btns">
+      ${S.dsearch ? `<button class="sb-btn" data-action="ds-close" aria-label="Cerrar búsqueda">${CLOSE_SVG}</button>` : ''}
+      <button class="sb-btn" data-action="pas-all" aria-label="Ver todas las combinaciones (${nAll})">${GRID_SVG}${nAll ? `<span class="bdg">${nAll > 99 ? '99+' : nAll}</span>` : ''}</button>
+      <button class="sb-btn" data-action="pas-adjust" aria-label="Ajustar">${SLIDERS_SVG}</button>
+    </span></div>`;
+}
+function drSearchHtml() {
+  const all = pool();
+  const cols = [...new Set(all.map(mainW).filter(w => w != null))].sort((a, b) => hueKey({ colors: [{ wada: a, weight: 1 }] }) - hueKey({ colors: [{ wada: b, weight: 1 }] }));
+  const list = all.filter(g => (!S.dcat || g.category === S.dcat) && (S.dcol == null || gColors(g).some(c => c.wada === S.dcol)) && matchQuery(g, S.dq.trim()))
+    .sort((a, b) => realRank(a) - realRank(b) || hueKey(a) - hueKey(b));
+  const counts = {}; all.forEach(g => { counts[g.category] = (counts[g.category] || 0) + 1; });
+  const inRows = new Set(drRowsOn().map(k => S.dr.sel[k]));
+  const chip = (id, label, n) => `<button class="chip" data-action="ds-cat" data-c="${id}" aria-pressed="${S.dcat === id}">${label}${n != null ? `<span class="n">${n}</span>` : ''}</button>`;
+  return `<div class="chips" role="group" aria-label="Tipo de prenda" style="margin-bottom:10px">${chip('', 'Todas', all.length)}${CATS.filter(c => counts[c.id]).map(c => chip(c.id, c.chip, counts[c.id])).join('')}</div>
+    <div class="ds-cols" role="group" aria-label="Filtrar por color">${cols.map(w => `<button class="ds-col" style="--c:${W[w].hex}" data-action="ds-col" data-w="${w}" aria-pressed="${S.dcol === w}" aria-label="${esc(W[w].name)}" title="${esc(W[w].name)}"></button>`).join('')}</div>
+    <div class="ds-meta"><span>${list.length} ${list.length === 1 ? 'prenda' : 'prendas'}</span>${S.dcat || S.dcol != null || S.dq ? `<button class="linkbtn" data-action="ds-clear">Quitar filtros</button>` : ''}</div>
+    ${list.length ? `<div class="ds-grid">${list.map(g => { const k = drRowOf(g), on = inRows.has(g.id), pin = on && S.dr.pin[k]; return `<div class="ds-card${on ? ' on' : ''}" role="button" tabindex="0" data-action="ds-pick" data-id="${esc(g.id)}" aria-label="Probar ${esc(g.name)}">
+        <span class="ds-img"${pin ? ` style="background:${pinColor(g)}"` : ''}>${drVisual(g)}</span><span class="ds-name">${esc(g.name)}</span>${on ? '<span class="ds-on">Puesta</span>' : ''}
+        <button class="ds-pin" data-action="ds-pin" data-id="${esc(g.id)}" aria-pressed="${!!pin}" aria-label="${pin ? 'Soltar' : 'Fijar'} ${esc(g.name)}">${PIN_SVG}</button></div>`; }).join('')}</div>`
+      : `<div class="empty">No encontré prendas con esos filtros.</div>`}`;
+}
+function drPut(g, pin) {
+  const k = drRowOf(g);
+  if (k === 'outer') S.dr.extra.outer = true;
+  if (k === 'acc') S.dr.extra.acc = true;
+  S.dr.sel[k] = g.id;
+  if (pin != null) S.dr.pin[k] = pin;
+  S.dr.cyc = null; S.dr.last = g.id;
+}
+
+
+/* ---------- Bienvenida para usuarios nuevos ---------- */
+const APP_VERSION = 'Prototipo v0.1';
+function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+const CAM_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+const DROP_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg>';
+const HANGER_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7.6a2.1 2.1 0 1 1 2.1-2.1c0 .9-.6 1.4-1.3 1.9-.5.3-.8.7-.8 1.2V9.3"/><path d="M12 9.3l-8.9 6.4c-.8.6-.4 1.8.6 1.8h16.6c1 0 1.4-1.2.6-1.8z"/></svg>';
+const CHAT_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>';
+const Onb = {
+  i: 0, dir: 1, el: null,
+  async maybeStart() { if (this.el || S.onbChecked) return; S.onbChecked = true; if (await Store.getFlag('onboarded')) return; try { await loadDemo(); } catch (e) {} this.open(); },
+  open() {
+    this.i = 0; this.dir = 1;
+    if (!this.el) { this.el = document.createElement('div'); this.el.className = 'onb'; this.el.id = 'onb'; this.el.setAttribute('role', 'dialog'); this.el.setAttribute('aria-modal', 'true'); this.el.setAttribute('aria-label', 'Bienvenida'); document.body.appendChild(this.el); }
+    this.draw(); const b = this.el.querySelector('.onb-next, .onb-choice'); if (b) b.focus();
+  },
+  close(done) { if (this.el) { this.el.remove(); this.el = null; } if (done !== false) Store.setFlag('onboarded'); },
+  go(d) { this.dir = d; this.i = Math.max(0, Math.min(3, this.i + d)); this.draw(); },
+  hero() {
+    const g = (DEMO.length ? DEMO : EXAMPLES).find(x => x.category === 'top');
+    return g ? (gSrc(g) ? `<img src="${esc(gSrc(g))}" alt="">` : flatSvg(g, null, true)) : '';
+  },
+  slides() {
+    const c = todayCombo();
+    const combos = [33, 190, 221].map(no => COMBO_BY_NO[no]).filter(Boolean);
+    const step = (k, ic, col, t, d) => `<li style="--k:${k}"><span class="ic" style="--c:${W[col].hex};--ci:${textOn(W[col])}">${ic}</span><div><b>${t}</b><span>${d}</span></div></li>`;
+    return [
+      `<div class="onb-vis" aria-hidden="true">${c.colors.map((w, k) => `<span class="band" style="--k:${k};background:${W[w].hex}"></span>`).join('')}<span class="hero">${this.hero()}</span></div>
+       <h2>Tu clóset, en clave de color.</h2>
+       <p>Fotografía tu ropa y descubre qué combina, con la ayuda de un diccionario de colores de casi cien años.</p>`,
+      `<div class="onb-combos" aria-hidden="true">${combos.map((cb, k) => `<div class="onb-combo" style="--k:${k}">${cb.colors.map(w => `<span style="background:${W[w].hex};color:${textOn(W[w])}">${esc(W[w].name)}</span>`).join('')}</div>`).join('')}</div>
+       <h2>Combinaciones que ya funcionan.</h2>
+       <p>En los años treinta, el artista japonés <b>Sanzo Wada</b> reunió <b>348 combinaciones de color</b> que se ven bien juntas. La app compara tu ropa con ellas, para que no tengas que adivinar.</p>`,
+      `<h2>Así funciona.</h2>
+       <ul class="onb-steps">
+         ${step(0, CAM_SVG, 120, 'Fotografía tu prenda', 'Recórtala con el dedo, como en un editor de fotos.')}
+         ${step(1, DROP_SVG, 13, 'Confirma su color', 'La app propone el color de Wada más parecido y tú decides.')}
+         ${step(2, HANGER_SVG, 66, 'Arma tus outfits', 'Desliza cada fila, fija 📌 lo que te gusta y toca ✦ para que Wada complete el resto.')}
+       </ul>`,
+      `<h2>¿Por dónde empiezas?</h2>
+       <p>Puedes registrar tu ropa ahora o explorar primero un clóset de ejemplo con fotos reales.</p>
+       <div class="onb-choices">
+         <button class="onb-choice main" data-onb="add"><span class="ic">${CAM_SVG}</span><span><b>Registrar mi primera prenda</b><small>Toma o sube una foto</small></span></button>
+         <button class="onb-choice" data-onb="explore"><span class="ic">${HANGER_SVG}</span><span><b>Explorar con un clóset de ejemplo</b><small>Prueba el probador sin subir nada</small></span></button>
+       </div>`
+    ];
+  },
+  draw() {
+    const n = 4, last = this.i === n - 1;
+    this.el.innerHTML = `<div class="onb-top"><div class="onb-dots" aria-hidden="true">${Array.from({ length: n }, (_, k) => `<i class="${k === this.i ? 'on' : ''}"></i>`).join('')}</div>
+        <button class="onb-skip" data-onb="skip">${last ? '' : 'Saltar'}</button></div>
+      <div class="onb-body${this.dir < 0 ? ' back' : ''}" aria-live="polite"><span class="vh">Paso ${this.i + 1} de ${n}</span>${this.slides()[this.i]}</div>
+      <div class="onb-foot">${this.i ? '<button class="onb-prev" data-onb="prev">Atrás</button>' : ''}${last ? '' : `<button class="onb-next" data-onb="next">${this.i ? 'Siguiente' : 'Empezar'}</button>`}</div>`;
+  },
+  act(a) {
+    if (a === 'next') this.go(1);
+    else if (a === 'prev') this.go(-1);
+    else if (a === 'skip') this.close();
+    else if (a === 'add') { this.close(); A['add-menu'](); }
+    else if (a === 'explore') { this.close(); S.tab = 'combine'; savePrefs(); render(); window.scrollTo({ top: 0 }); }
+  }
+};
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-onb]'); if (b && Onb.el) { e.preventDefault(); Onb.act(b.dataset.onb); } });
+let ONB_X = null;
+document.addEventListener('pointerdown', e => { if (Onb.el && e.target.closest('#onb')) ONB_X = e.clientX; });
+document.addEventListener('pointerup', e => { if (ONB_X == null || !Onb.el) return; const dx = e.clientX - ONB_X; ONB_X = null; if (Math.abs(dx) > 60) { if (dx < 0 && Onb.i < 3) Onb.go(1); else if (dx > 0 && Onb.i > 0) Onb.go(-1); } });
+document.addEventListener('keydown', e => { if (!Onb.el) return; if (e.key === 'Escape') Onb.close(); else if (e.key === 'ArrowRight' && Onb.i < 3) Onb.go(1); else if (e.key === 'ArrowLeft' && Onb.i > 0) Onb.go(-1); });
+function coachHtml() {
+  if (lsGet('closet-wada-coach')) return '';
+  return `<div class="coach" role="note"><b>Así se usa el probador</b><ul>
+    <li><i aria-hidden="true">↔</i>Desliza cada fila para cambiar de prenda.</li>
+    <li><i aria-hidden="true">${PIN_SVG}</i>Fija con el pin las que te gustan: su fila se pinta y ya no se mueve.</li>
+    <li><i aria-hidden="true">${MAGIC_SVG}</i>Toca ✦ y Wada completa el resto con colores que combinan.</li>
+  </ul><button data-action="coach-ok">Entendido</button></div>`;
+}
+
+/* ---------- Opiniones de quienes prueban la app ---------- */
+const FB_TAGS = ['Fácil de usar', 'Me perdí en algún paso', 'Me encantan los colores', 'Las combinaciones me sirven', 'Las fotos se ven mal', 'Recortar es difícil', 'Quiero más ideas', 'Se siente lenta'];
+const FB_FACES = [['😞', 'Muy mal'], ['🙁', 'Mal'], ['😐', 'Regular'], ['🙂', 'Bien'], ['😍', 'Me encanta']];
+function fbText(f) {
+  return `Opinión sobre Clóset Wada (${APP_VERSION})\nCalificación: ${f.rate ? FB_FACES[f.rate - 1][1] : 'sin calificar'}\n${f.tags.length ? 'Etiquetas: ' + f.tags.join(', ') + '\n' : ''}${f.good ? 'Lo que más me gustó: ' + f.good + '\n' : ''}${f.better ? 'Lo que mejoraría: ' + f.better + '\n' : ''}`;
+}
+async function fbSend() {
+  const f = S.fb; if (!f || f.sending) return;
+  const entry = { at: Date.now(), rate: f.rate || 0, tags: f.tags.slice(0, 8), good: f.good.trim().slice(0, 1200), better: f.better.trim().slice(0, 1200), tab: S.tab, prendas: S.garments.length, ejemplo: usingExamples(), app: APP_VERSION, apk: IN_APP };
+  if (Store.canWrite && Store.anyDb && Store.uid) {
+    f.sending = true; renderSheet();
+    try {
+      const ref = Store.anyDb.doc('feedback/' + Store.uid);
+      const cur = await ref.get();
+      const entries = (cur.exists && Array.isArray(cur.data().entries) ? cur.data().entries : []).concat([entry]).slice(-30);
+      await ref.set({ entries, updatedAt: Date.now() });
+      S.fb = null; closeAll(); toast('¡Gracias! Tu opinión llegó.'); return;
+    } catch (e) { f.sending = false; }
+  }
+  f.share = true; renderSheet();
+}
+async function fbLoadAll() {
+  S.fbAll = { loading: true, list: [] }; renderSheet();
+  try {
+    const snap = await Store.anyDb.collection('feedback').get();
+    const ids = snap.docs.map(d => d.id);
+    let ps = {};
+    try { ps = Store.user && ids.length ? await Store.user.profiles(ids) : {}; } catch (e) {}
+    const list = [];
+    snap.docs.forEach((d, k) => { const who = (ps[d.id] && ps[d.id].name) || `Tester ${k + 1}`; (d.data().entries || []).forEach(en => list.push(Object.assign({ who }, en))); });
+    list.sort((a, b) => b.at - a.at);
+    S.fbAll = { loading: false, list };
+  } catch (e) { S.fbAll = { loading: false, list: [], error: true }; }
+  renderSheet();
+}
+
+/* ---------- Probador: una fila por tipo de prenda ---------- */
+const DR_ROWS = { outer: { label: 'Saco', h: 21, noun: 'un saco' }, top: { label: 'Arriba', h: 27, noun: 'una prenda de arriba' }, bottom: { label: 'Abajo', h: 30, noun: 'una prenda de abajo' }, shoes: { label: 'Zapatos', h: 12, noun: 'zapatos' }, acc: { label: 'Accesorio', h: 11, noun: 'un accesorio' } };
+const MAGIC_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v6M4 7h6M16 3l1.6 4.4L22 9l-4.4 1.6L16 15l-1.6-4.4L10 9l4.4-1.6z"/><path d="M8 14l1 2.6 2.6 1-2.6 1L8 21l-1-2.4-2.6-1 2.6-1z"/></svg>';
+function drRowOf(g) { return g.category === 'dress' ? 'top' : (DR_ROWS[g.category] ? g.category : 'acc'); }
+function hueKey(g) {
+  const w = mainW(g); if (w == null) return 999;
+  const [L, a, b] = W[w].lab, C = Math.hypot(a, b);
+  if (C < 12 || g.neutral) return 400 + (100 - L);       // neutros al final, de claro a oscuro
+  let h = Math.atan2(b, a) * 180 / Math.PI; if (h < 0) h += 360; return h;
+}
+function drItems(k) {
+  return pool().filter(g => drRowOf(g) === k).sort((a, b) => realRank(a) - realRank(b) || hueKey(a) - hueKey(b));
+}
+function drRowsOn() {
+  const top = findG(S.dr.sel.top), isDress = top && top.category === 'dress';
+  return [S.dr.extra.outer && 'outer', 'top', !isDress && 'bottom', 'shoes', S.dr.extra.acc && 'acc'].filter(Boolean);
+}
+function drPieces() { return drRowsOn().map(k => findG(S.dr.sel[k])).filter(Boolean); }
+function matchMix(pieces) {
+  if (!pieces.length) return null;
+  let best = null;
+  for (const combo of COMBOS) {
+    let ok = true, sum = 0, n = 0;
+    const assign = [], covered = new Set();
+    for (const g of pieces) {
+      let bw = null, bd = Infinity;
+      for (const w of combo.colors) { const d = dist(g, w); if (d < bd) { bd = d; bw = w; } }
+      if (bd <= S.T) { assign.push({ g, w: bw, d: bd }); covered.add(bw); sum += bd; n++; }
+      else if (g.neutral) sum += 2.5;
+      else { ok = false; break; }
+    }
+    if (!ok || !n) continue;
+    const missing = combo.colors.filter(w => !covered.has(w));
+    if (missing.length > 1) continue;
+    const score = sum / n + missing.length * 4;
+    if (!best || score < best.score) best = { combo, assign, score, missing };
+  }
+  return best;
+}
+function drVisual(g) {
+  if (showsFlat(g)) return flatSvg(g, null, true);
+  return `<img src="${esc(gSrc(g))}" alt="" draggable="false" decoding="async"${g.assetId && g.thumb ? ` data-fb="${esc(g.thumb)}"` : ''}>`;
+}
+function drRowHtml(k, i) {
+  const items = drItems(k), R = DR_ROWS[k];
+  if (!items.length) return `<div class="dr-row" data-row="${k}" style="--h:${Math.min(R.h, 14)};--i:${i}"><div class="dr-empty">Aún no tienes ${R.noun}. <button class="btn small" data-action="dr-add" data-cat="${k}">Imaginar ${k === 'shoes' ? 'unos' : 'una'}</button></div></div>`;
+  if (!items.some(g => g.id === S.dr.sel[k])) S.dr.sel[k] = items[0].id;
+  const pin = !!S.dr.pin[k], pg = pin ? findG(S.dr.sel[k]) : null;
+  return `<div class="dr-row${pin ? ' pinned' : ''}" data-row="${k}" style="--h:${R.h};--i:${i}${pg ? `;--pinbg:${pinColor(pg)}` : ''}">
+    <button class="dr-pin" data-action="dr-pin" data-row="${k}" aria-pressed="${pin}" aria-label="${pin ? 'Soltar' : 'Fijar'} ${R.label.toLowerCase()}" title="${pin ? 'Soltar' : 'Fijar esta prenda'}">${PIN_SVG}</button>
+    <div class="dr-track" tabindex="0" role="listbox" aria-label="${R.label}: desliza para cambiar de prenda">
+      ${items.map(g => { const flat = showsFlat(g); return `<button class="dr-item${flat ? '' : g.cutout ? ' photo cut' : ' photo'}${g.id === S.dr.sel[k] ? ' cur' : ''}" role="option" aria-selected="${g.id === S.dr.sel[k]}" data-action="dr-tap" data-row="${k}" data-id="${esc(g.id)}" aria-label="${esc(g.name)}">${drVisual(g)}</button>`; }).join('')}
+    </div></div>`;
+}
+function drFoot() {
+  const pieces = drPieces(), m = matchMix(pieces);
+  const key = pieces.map(g => g.id).sort().join(','), no = m ? m.combo.no : 0;
+  const sv = key ? savedFor(no, key) : null;
+  const wear = pieces.map(g => { const a = m && m.assign.find(x => x.g.id === g.id); return { g, w: mainW(g), a: a ? a.w : null }; });
+  const strip = `<div class="pas-strip" aria-hidden="true">${wear.map(x => `<span style="background:${x.w != null ? W[x.w].hex : 'var(--line)'}"></span>`).join('')}</div>`;
+  const head = m
+    ? `<div class="dr-match"><b>Combinación N.º ${m.combo.no}</b><span class="pas-wada"><span class="muted">${fitLabel(m.score)} a la paleta</span>${m.combo.colors.map(i => `<i style="--c:${W[i].hex}" title="${esc(W[i].name)}"></i>`).join('')}</span>
+        ${m.missing.length ? `<span class="muted">Le falta un toque de <i class="sm" style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${W[m.missing[0]].hex}"></i> ${esc(W[m.missing[0]].name)}, por ejemplo en un accesorio.</span>` : ''}</div>`
+    : `<div class="dr-match"><b>Mezcla libre</b><span class="muted">Esta mezcla no está en el diccionario de Wada. Toca ✦ para que Wada la complete.</span></div>`;
+  return `<div class="dr-bar">
+      <div>${usingExamples() || !key ? '' : `<button class="btn small${sv ? ' primary' : ''}" data-action="save-outfit" data-no="${no}" data-ids="${esc(key)}" aria-pressed="${!!sv}">${sv ? 'Guardado' : 'Guardar'}</button>`}</div>
+      <div><button class="dr-magic" data-action="dr-magic" aria-label="${drPinned().length ? 'Completar con Wada' : 'Combinar con Wada'}">${MAGIC_SVG}</button><span class="dr-cap">${drPinned().length ? 'Completar con Wada' : 'Combinar con Wada'}</span></div>
+      ${pieces.length ? pinIcon([...new Set(wear.map(x => x.w).filter(w => w != null))]) : '<span></span>'}
+    </div>
+    ${strip}${head}
+    <ul class="pas-list">${wear.map(x => `<li><i style="--c:${x.w != null ? W[x.w].hex : 'var(--line)'}"></i><button class="linkbtn" data-action="open-garment" data-id="${esc(x.g.id)}">${esc(x.g.name)}</button><span class="muted">${!m ? (x.w != null ? esc(W[x.w].name) : '') : x.a == null ? 'Neutro' : x.a === x.w ? esc(W[x.w].name) : `Hace de <i class="sm" style="--c:${W[x.a].hex}"></i>${esc(W[x.a].name)}`}</span></li>`).join('')}</ul>`;
+}
+function drRefreshFoot() { const f = $('#dr-foot'); if (f) f.innerHTML = drFoot(); }
+function drNearest(track) {
+  const c = track.scrollLeft + track.clientWidth / 2;
+  let best = null, bd = Infinity;
+  track.querySelectorAll('.dr-item').forEach(el => { const d = Math.abs(el.offsetLeft + el.offsetWidth / 2 - c); if (d < bd) { bd = d; best = el; } });
+  return best;
+}
+function drCenter(track, el, smooth) {
+  track.scrollTo({ left: el.offsetLeft - (track.clientWidth - el.offsetWidth) / 2, behavior: smooth ? 'smooth' : 'auto' });
+}
+function drMarkCur(track) {
+  const n = drNearest(track);
+  track.querySelectorAll('.dr-item').forEach(el => { const on = el === n; el.classList.toggle('cur', on); el.setAttribute('aria-selected', String(on)); });
+}
+function drCommit(track) {
+  const k = track.parentElement.dataset.row, n = drNearest(track); if (!n) return;
+  const id = n.dataset.id;
+  if (S.dr.sel[k] === id) return;
+  const wasDress = drRowsOn().join();
+  S.dr.sel[k] = id;
+  if (Date.now() > S.dr.progUntil) { S.dr.last = id; S.dr.cyc = null; }
+  if (drRowsOn().join() !== wasDress) { render(); return; }
+  drRefreshFoot();
+}
+function mountDress(animate) {
+  const rows = document.querySelectorAll('#dr .dr-row');
+  rows.forEach(row => {
+    const track = row.querySelector('.dr-track'); if (!track) return;
+    let px = null;
+    track.addEventListener('pointerdown', e => { if (row.classList.contains('pinned')) px = { x: e.clientX, y: e.clientY }; });
+    track.addEventListener('pointermove', e => {
+      if (!px || !row.classList.contains('pinned')) return;
+      if (Math.abs(e.clientX - px.x) > 14 && Math.abs(e.clientX - px.x) > Math.abs(e.clientY - px.y)) {
+        px = null; row.classList.remove('nudge'); void row.offsetWidth; row.classList.add('nudge');
+        track.dataset.justDragged = '1'; setTimeout(() => { delete track.dataset.justDragged; }, 450);
+        if (navigator.vibrate) try { navigator.vibrate(18); } catch (er) {}
+      }
+    });
+    track.addEventListener('pointerup', () => { px = null; });
+    const k = row.dataset.row, cur = track.querySelector(`.dr-item[data-id="${CSS.escape(S.dr.sel[k] || '')}"]`) || track.querySelector('.dr-item');
+    if (cur) drCenter(track, cur, false);
+    if (animate) row.classList.add('dr-enter');
+    let raf = 0, t = 0;
+    track.addEventListener('scroll', () => {
+      if (!raf) raf = requestAnimationFrame(() => { raf = 0; drMarkCur(track); });
+      clearTimeout(t); t = setTimeout(() => drCommit(track), 160);
+    }, { passive: true });
+    // Arrastrar con el mouse (en el celular el dedo ya desliza solo)
+    let drag = null;
+    track.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || row.classList.contains('pinned')) return; drag = { x: e.clientX, l: track.scrollLeft, moved: false }; });
+    track.addEventListener('pointermove', e => {
+      if (!drag) return; const dx = e.clientX - drag.x;
+      if (Math.abs(dx) > 4) { drag.moved = true; track.classList.add('drag'); }
+      if (drag.moved) track.scrollLeft = drag.l - dx;
+    });
+    const end = () => {
+      if (!drag) return; const moved = drag.moved; drag = null;
+      if (moved) { track.dataset.justDragged = '1'; setTimeout(() => { delete track.dataset.justDragged; }, 50); const n = drNearest(track); track.classList.remove('drag'); if (n) drCenter(track, n, true); }
+    };
+    track.addEventListener('pointerup', end); track.addEventListener('pointerleave', end);
+  });
+}
+function drApply(o, animate) {
+  const before = drRowsOn().join();
+  S.dr.extra.outer = o.pieces.some(g => g.category === 'outer') || !!(S.dr.extra.outer && S.dr.pin.outer);
+  S.dr.extra.acc = o.pieces.some(g => drRowOf(g) === 'acc') || !!(S.dr.extra.acc && S.dr.pin.acc);
+  o.pieces.forEach(g => { S.dr.sel[drRowOf(g)] = g.id; });
+  S.dr.progUntil = Date.now() + 1200;
+  if (drRowsOn().join() !== before || !$('#dr')) { S.dr.enter = animate !== false; render(); return; }
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('#dr .dr-row').forEach((row, i) => {
+    const track = row.querySelector('.dr-track'); if (!track) return;
+    const el = track.querySelector(`.dr-item[data-id="${CSS.escape(S.dr.sel[row.dataset.row] || '')}"]`);
+    if (el) setTimeout(() => drCenter(track, el, !reduce), reduce ? 0 : i * 110);
+  });
+  drRefreshFoot();
+}
+
+/* ---------- Franjas de color (estilo muestrario desplegable) ---------- */
+const PIN_PATH = 'M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z';
+function pinIcon(colors) {
+  const words = [...new Set(colors.map(i => colorWordEs(W[i].lab)))];
+  const q = 'outfit ' + words.join(' ');
+  const url = 'https://www.pinterest.com/search/pins/?q=' + encodeURIComponent(q);
+  return `<a class="pin-ico" href="${esc(url)}" target="_blank" rel="noopener noreferrer" data-action="ext" title="Ver outfits en Pinterest: ${esc(q)}" aria-label="Ver outfits en Pinterest: ${esc(q)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#E60023" d="${PIN_PATH}"/></svg></a>`;
+}
+function hsl(rgb) {
+  const [r, g, b] = rgb.map(v => v / 255), mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2;
+  let h = 0, s = 0;
+  if (mx !== mn) {
+    const d = mx - mn; s = l > .5 ? d / (2 - mx - mn) : d / (mx + mn);
+    h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60;
+  }
+  return `${Math.round(h)}°, ${Math.round(s * 100)}%, ${Math.round(l * 100)}%`;
+}
+function inkAmong(i, candidates) {
+  let best = null, bd = -1;
+  for (const j of candidates) { if (j === i) continue; const d = Math.abs(W[j].lab[0] - W[i].lab[0]); if (d > bd) { bd = d; best = j; } }
+  return best != null && bd >= 38 ? W[best].hex : textOn(W[i]);
+}
+/* Descripción amigable de cada color: frase, qué transmite, a qué recuerda, en qué lucirlo */
+const DESC = [["Un rubor suave que endulza cualquier look.", "Ternura", "Pétalos de cerezo", "Una blusa ligera de día"], ["Rosa empolvado, coqueto sin hacer ruido.", "Calma romántica", "Algodón de azúcar", "Un suéter tejido"], ["Un rosa antiguo con aire de camafeo.", "Nostalgia elegante", "Joyas de la abuela", "Un vestido midi"], ["Un nude cálido que se funde con la piel.", "Serenidad", "Café con mucha leche", "Una gabardina liviana"], ["Malva tostado, discreto y muy sofisticado.", "Madurez tranquila", "Rosas secas", "Un pantalón de lino"], ["Coral vibrante que sabe a vacaciones.", "Alegría", "Arrecifes al atardecer", "Una camisa de playa"], ["Durazno encendido, fresco y optimista.", "Energía amable", "Mango maduro", "Un top de verano"], ["Un salmón intenso con mucha personalidad.", "Entusiasmo", "Granadina con hielo", "Una falda que se mueva"], ["Rosa chicle que no pide permiso.", "Diversión", "Chicle de fresa", "Unos tenis o un bolso"], ["Fucsia suave con chispa de joya.", "Coquetería", "Flores de buganvilia", "Un accesorio llamativo"], ["Rosa viejo, romántico y con historia.", "Dulzura madura", "Cartas de amor", "Una blusa con lazo"], ["Rojo coral que calienta el ambiente.", "Pasión alegre", "Sandía fresca", "Un vestido de fiesta"], ["Rojo frambuesa, vivo y seguro de sí.", "Confianza", "Frambuesas", "Una chaqueta corta"], ["Tierra tostada que huele a otoño y canela.", "Calidez", "Canela y hojas secas", "Unas botas de cuero"], ["Naranja óxido con alma de taller artesanal.", "Creatividad", "Barro cocido", "Una camisa de pana"], ["Naranja fuego que enciende cualquier outfit.", "Audacia", "Una fogata", "Un solo detalle potente"], ["El rojo puro de un semáforo: imposible no mirarlo.", "Poder", "Un labial rojo", "La prenda protagonista"], ["Bermellón ardiente lleno de energía.", "Impulso", "Chiles maduros", "Un buzo deportivo"], ["Rojo terracota de vasija antigua.", "Calor de hogar", "Tejas de barro", "Un vestido de lino"], ["Óxido profundo, rústico y con carácter.", "Firmeza", "Ladrillo al sol", "Una chaqueta de gamuza"], ["Rojo apagado, terroso y fácil de llevar.", "Equilibrio", "Tierra roja", "Un cárdigan"], ["Escarlata elegante, rojo de alfombra roja.", "Glamour", "Rosas rojas", "Un vestido de noche"], ["Carmín intenso, el rojo del corazón.", "Amor y deseo", "Cerezas brillantes", "Unos zapatos rojos"], ["Frambuesa profunda con aire bohemio.", "Misterio dulce", "Moras y vino", "Una falda larga"], ["Magenta suave, femenino y atrevido.", "Seguridad", "Orquídeas", "Una blusa satinada"], ["Rojo granada, jugoso y apasionado.", "Intensidad", "Una granada abierta", "Un abrigo llamativo"], ["Rosa vino, sobrio y encantador.", "Elegancia cálida", "Hortensias de otoño", "Un suéter de cuello alto"], ["Ladrillo clásico, sólido y confiable.", "Estabilidad", "Casas de barrio antiguo", "Una camisa de franela"], ["Rojo cereza oscuro, el rojo de los clásicos.", "Elegancia", "Vino tinto", "Un saco o blazer"], ["Rojo de fresco romano, intenso y noble.", "Determinación", "Murales antiguos", "Un pantalón de tela"], ["Un rojo vino profundo que se siente lujoso.", "Sofisticación", "Terciopelo", "Un vestido de terciopelo"], ["Café chocolate, cálido y acogedor.", "Confort", "Chocolate caliente", "Unas botas o un cinturón"], ["Óxido rojizo con espíritu de campo.", "Autenticidad", "Hojas de roble", "Una chaqueta de trabajo"], ["Rojo sangre de toro, serio y poderoso.", "Autoridad", "Cuero envejecido", "Un bolso de cuero"], ["Borgoña profundo, el tinto del clóset.", "Lujo discreto", "Vino de reserva", "Un abrigo largo"], ["Granate oscuro, intenso y sereno a la vez.", "Profundidad", "Mermelada de mora", "Un suéter grueso"], ["Ciruela madura, misteriosa y elegante.", "Introspección", "Ciruelas maduras", "Una prenda de noche"], ["Malva oscuro, como un atardecer nublado.", "Melancolía bonita", "Té de frutos rojos", "Un pantalón de pinzas"], ["Crema luminosa, como la luz de la mañana.", "Paz", "Vainilla", "Una camisa amplia"], ["Amarillo pastel que se siente como un día soleado.", "Optimismo suave", "Limonada", "Un top de algodón"], ["Amarillo mantequilla, tierno y luminoso.", "Calidez amable", "Pan recién horneado", "Un vestido camisero"], ["Marfil arena, la base que combina con todo.", "Naturalidad", "Dunas de playa", "Una camiseta básica"], ["Durazno pálido como el interior de una concha.", "Delicadeza", "Conchas de mar", "Una blusa vaporosa"], ["Durazno suave con un toque de especia.", "Cercanía", "Galletas de canela", "Un suéter liviano"], ["Caramelo claro, dulce y acogedor.", "Calidez", "Arequipe", "Un cárdigan amplio"], ["Albaricoque luminoso que da buena cara.", "Vitalidad", "Albaricoques", "Una camisa de lino"], ["Amarillo miel que ilumina el día.", "Felicidad", "Miel y sol", "Un vestido de verano"], ["Naranja dorado de atardecer en la costa.", "Entusiasmo", "Una puesta de sol", "Una falda plisada"], ["Salmón empolvado, cálido y femenino.", "Dulzura", "Melocotón en almíbar", "Una blusa de seda"], ["Camel rosado, elegante y fácil de combinar.", "Sencillez", "Arena tostada", "Un abrigo camel"], ["Beige dorado con aire de safari.", "Aventura tranquila", "Paja seca", "Un pantalón cargo"], ["Caramelo suave como jarabe de arce.", "Calidez", "Jarabe de arce", "Un blazer de pana"], ["Verde salvia pálido, natural y sereno.", "Frescura", "Hojas de olivo", "Una camisa de lino"], ["Crudo natural, como tela sin teñir.", "Simplicidad", "Lino crudo", "Un pantalón amplio"], ["Amarillo puro, pura energía eléctrica.", "Alegría total", "Un rayo de sol", "Un detalle pequeño"], ["Limón brillante, ácido y divertido.", "Frescura", "Limones recién cortados", "Unos tenis o una gorra"], ["Amarillo yema, cálido y lleno de vida.", "Optimismo", "Girasoles", "Un impermeable"], ["Mostaza dorada con brillo de oro viejo.", "Riqueza discreta", "Oro antiguo", "Un suéter de punto"], ["Mostaza luminosa con estilo retro.", "Nostalgia alegre", "Mostaza de Dijon", "Una falda midi"], ["Ocre soleado como un campo de trigo.", "Abundancia", "Trigo maduro", "Una camisa estampada"], ["Mandarina dorada, chispeante y feliz.", "Entusiasmo", "Jugo de naranja", "Una prenda deportiva"], ["Naranja calabaza, juguetón y cálido.", "Diversión", "Calabazas", "Una chaqueta corta"], ["Mandarina suave, simpática y cercana.", "Simpatía", "Mandarinas", "Una blusa ligera"], ["Naranja puro, el color de la energía.", "Energía", "Naranjas jugosas", "Un buzo con capota"], ["Naranja tomate, intenso y veraniego.", "Vitalidad", "Tomates maduros", "Un vestido de playa"], ["Naranja ladrillo con carácter británico.", "Seguridad", "Los buses de Londres", "Un suéter de lana"], ["Canela tostada, cálida y otoñal.", "Calma cálida", "Rollos de canela", "Una gabardina"], ["Cobre brillante, terroso y vivo.", "Vitalidad terrenal", "Ollas de cobre", "Unas botas"], ["Mostaza oliva, retro y muy setentero.", "Personalidad", "Los años 70", "Una camisa de cuello amplio"], ["Ámbar tostado, robusto y aventurero.", "Resistencia", "Whisky añejo", "Una chaqueta utilitaria"], ["Verde lima apagado, fresco y original.", "Originalidad", "Aceitunas verdes", "Un pantalón chino"], ["Oliva dorado, natural y elegante.", "Equilibrio", "Aceite de oliva", "Un vestido camisero"], ["Caqui oliva, sobrio y muy versátil.", "Practicidad", "Uniformes de campo", "Un pantalón cargo"], ["Verde musgo grisáceo, tranquilo y urbano.", "Serenidad", "Piedras con musgo", "Una chaqueta liviana"], ["Oliva gris, discreto y relajado.", "Calma", "Hierbas secas", "Un suéter básico"], ["Verde salvia oscuro, natural y elegante.", "Armonía", "Salvia del jardín", "Una camisa de lino"], ["Oliva clásico, el verde más fácil de vestir.", "Estabilidad", "Olivares", "Una chaqueta militar"], ["Bronce cálido con alma de otoño.", "Calidez", "Miel oscura", "Un cinturón o un bolso"], ["Terracota suave, cálido y amable.", "Cercanía", "Macetas de barro", "Un vestido de punto"], ["Verde oliva profundo, natural y sereno.", "Equilibrio", "Un bosque en otoño", "Un pantalón o chaqueta"], ["Café verdoso, terroso y discreto.", "Sencillez", "Corteza de árbol", "Un abrigo de lana"], ["Oliva oscuro, sobrio y con fuerza.", "Firmeza", "Hojas de té", "Una chaqueta de campo"], ["Café nuez, cálido y elegante.", "Confianza", "Nueces tostadas", "Unos zapatos de cuero"], ["Sepia de foto antigua, nostálgico y cálido.", "Nostalgia", "Fotos de los abuelos", "Una chaqueta de gamuza"], ["Café rojizo, intenso y otoñal.", "Pasión serena", "Castañas asadas", "Un suéter de cuello alto"], ["Tabaco profundo, cálido y con carácter.", "Seguridad", "Cuero de silla de montar", "Unas botas"], ["Café espresso, oscuro y elegante.", "Solidez", "Café recién molido", "Un pantalón de vestir"], ["Verde menta pastel, fresco como la brisa.", "Frescura", "Helado de menta", "Una blusa liviana"], ["Verde agua grisáceo, sereno y limpio.", "Calma", "Eucalipto", "Una camisa de algodón"], ["Salvia pálido, natural y relajante.", "Descanso", "Hojas de salvia", "Un vestido suelto"], ["Verde limón fresco, primaveral y alegre.", "Renovación", "Brotes nuevos", "Un top de verano"], ["Verde pera, ácido y juvenil.", "Juventud", "Peras verdes", "Un accesorio llamativo"], ["Verde hoja vibrante, lleno de vida.", "Vitalidad", "Pasto recién cortado", "Una prenda deportiva"], ["Oliva claro, tranquilo y natural.", "Serenidad", "Té verde", "Un pantalón amplio"], ["Verde gris azulado, sofisticado y calmado.", "Introspección", "Hojas de ajenjo", "Un abrigo largo"], ["Gris verdoso, urbano y elegante.", "Discreción", "Piedra mojada", "Un blazer"], ["Verde musgo suave, fresco y natural.", "Naturalidad", "Ranitas de bosque", "Una camisa de campo"], ["Verde salvia medio, sereno y versátil.", "Armonía", "Un jardín de hierbas", "Un suéter"], ["Verde pistacho grisáceo, suave y elegante.", "Tranquilidad", "Pistachos", "Un vestido midi"], ["Turquesa marino, fresco y vibrante.", "Libertad", "Aguas del Caribe", "Un vestido de baño"], ["Verde azulado intenso, moderno y fresco.", "Creatividad", "Lagunas tropicales", "Una chaqueta liviana"], ["Verde porcelana, limpio y sofisticado.", "Claridad", "Jade pulido", "Una blusa satinada"], ["Verde hoja natural, sano y equilibrado.", "Bienestar", "Hojas de hierbabuena", "Una camisa casual"], ["Verde esmeralda, rico y elegante.", "Prosperidad", "Esmeraldas colombianas", "Un vestido de fiesta"], ["Verde oliva brillante, fresco y campestre.", "Energía natural", "Aceitunas frescas", "Una chaqueta"], ["Verde botella, profundo y clásico.", "Elegancia", "Botellas de vidrio", "Un abrigo o suéter"], ["Verde bosque, sereno y protector.", "Seguridad", "Pinos", "Una chaqueta de campo"], ["Verde musgo oscuro, como un bosque antiguo.", "Misterio", "El bosque de Robin Hood", "Un pantalón de pana"], ["Verde casi negro, sobrio y profundo.", "Fortaleza", "La selva de noche", "Un abrigo"], ["Verde noche, el negro más natural.", "Discreción", "Hojas en la sombra", "Una prenda base"], ["Celeste agua, suave como un río en calma.", "Tranquilidad", "Agua cristalina", "Una camisa de verano"], ["Azul cielo pastel, ligero y soñador.", "Ligereza", "Un cielo despejado", "Un vestido vaporoso"], ["Azul grisáceo suave, sereno y limpio.", "Calma", "Neblina de mañana", "Una blusa"], ["Azul lavanda empolvado, dulce y tranquilo.", "Serenidad", "Flores de salvia", "Una camisa de oficina"], ["Verde menta, fresco y optimista.", "Frescura", "Hojas de hierbabuena", "Un top o una falda"], ["Aguamarina luminoso, fresco y alegre.", "Alegría tranquila", "Piscinas en verano", "Un vestido de baño"], ["Turquesa veneciano, fresco y encantador.", "Inspiración", "Los canales de Venecia", "Una falda"], ["Azul petróleo vivo, profundo y fresco.", "Confianza", "Mar profundo", "Una chaqueta"], ["Azul pavo real, intenso y elegante.", "Distinción", "Plumas de pavo real", "Un vestido"], ["Verde azulado, moderno y sereno.", "Equilibrio", "Lagos de montaña", "Un suéter"], ["Azul medio, deportivo y confiable.", "Confianza", "Cielo de la tarde", "Una camisa"], ["Azul rey, clásico y lleno de seguridad.", "Seguridad", "Banderas al viento", "Un blazer"], ["Azul petróleo profundo, intelectual y sereno.", "Concentración", "Tinta de pluma", "Un abrigo"], ["Azul profundo, sólido y profesional.", "Profesionalismo", "Lagos suizos", "Un traje"], ["Gris azulado, sobrio y elegante.", "Sobriedad", "Pizarra mojada", "Un pantalón de vestir"], ["Verde petróleo oscuro, misterioso y rico.", "Profundidad", "Bosque de noche", "Un vestido largo"], ["Azul cobalto oscuro, elegante y firme.", "Autoridad", "Porcelana azul", "Un saco"], ["Azul pizarra con un toque violeta.", "Calma profunda", "Cielo antes de llover", "Un suéter"], ["Azul marino verdoso, profundo y marinero.", "Estabilidad", "Mar abierto", "Una chaqueta"], ["Azul marino clásico, serio y elegante.", "Confianza", "Uniformes navales", "Un blazer"], ["Violeta medianoche, casi negro y misterioso.", "Misterio", "Una noche estrellada", "Un vestido de noche"], ["Índigo profundo, el azul del mejor jean.", "Solidez", "Denim oscuro", "Unos jeans"], ["Verde pizarra casi negro, sobrio y profundo.", "Serenidad", "Bosque al anochecer", "Un abrigo"], ["Lavanda suave, tranquila y soñadora.", "Relajación", "Campos de lavanda", "Un suéter liviano"], ["Malva grisáceo, delicado y romántico.", "Ternura", "Pétalos secos", "Una blusa"], ["Rosa orquídea, romántico y elegante.", "Romance", "Orquídeas", "Un vestido"], ["Lila suave, creativo y femenino.", "Imaginación", "Lilas en flor", "Una falda"], ["Magenta floral, alegre y atrevido.", "Audacia", "Flores silvestres", "La prenda protagonista"], ["Malva lavanda, artístico y sereno.", "Creatividad", "Violetas", "Un suéter"], ["Violeta orquídea, creativo y original.", "Originalidad", "Flores de acónito", "Una blusa"], ["Lavanda oscuro, misterioso y calmado.", "Misterio suave", "El crepúsculo", "Un vestido"], ["Violeta azulado, profundo y soñador.", "Imaginación", "Cielo nocturno", "Una chaqueta"], ["Violeta intenso, creativo y espiritual.", "Inspiración", "Amatistas", "Un suéter"], ["Malva tostado, sobrio y cálido.", "Madurez", "Vino rosado", "Un pantalón"], ["Gris plomo, neutro y moderno.", "Neutralidad", "Nubes de tormenta", "Un abrigo"], ["Ciruela rosada, elegante y cálida.", "Sofisticación", "Ciruelas", "Una blusa"], ["Berenjena suave, misteriosa y cálida.", "Profundidad", "Berenjenas", "Un suéter"], ["Malva oscuro, sobrio y romántico.", "Elegancia", "Vino añejo", "Un vestido"], ["Vino rosado oscuro, elegante y cálido.", "Romance maduro", "Arándanos", "Un abrigo"], ["Violeta real, profundo y majestuoso.", "Nobleza", "Mantos de la realeza", "Un vestido"], ["Púrpura profundo, misterioso y lujoso.", "Lujo", "Uvas maduras", "Un detalle elegante"], ["Berenjena intensa, dramática y elegante.", "Drama", "Moras silvestres", "Un vestido de noche"], ["Ciruela oscura, profunda y sofisticada.", "Sofisticación", "Vino de ciruela", "Un abrigo"], ["Blanco puro, luz que lo combina todo.", "Limpieza", "Sábanas recién lavadas", "Una camisa clásica"], ["Gris perla, sereno y moderno.", "Neutralidad", "Un cielo nublado", "Una chaqueta"], ["Gris verdoso, mineral y tranquilo.", "Calma", "Piedras de río", "Un suéter"], ["Gris cálido, suave y acogedor.", "Equilibrio", "Piedra caliza", "Un pantalón"], ["Gris pizarra, urbano y sereno.", "Seriedad", "Tejados de pizarra", "Un abrigo"], ["Negro profundo, el clásico que nunca falla.", "Elegancia", "La noche", "Cualquier prenda"]];
+const DICT_INK = W.map(w => inkAmong(w.i, [...new Set(w.combos.flatMap(no => COMBO_BY_NO[no].colors))]));
+const HEART_PATH = 'M12 20.6s-7.6-4.6-9.4-9.3C1.4 8 3.4 4.6 6.9 4.6c2.1 0 3.6 1.2 5.1 3 1.5-1.8 3-3 5.1-3 3.5 0 5.5 3.4 4.3 6.7-1.8 4.7-9.4 9.3-9.4 9.3z';
+function isFav(i) { return S.favs.includes(i); }
+function favBtn(i) {
+  const on = isFav(i), name = W[i].name;
+  return `<button class="fav-ico${on ? ' on' : ''}" data-action="fav" data-w="${i}" aria-pressed="${on}" aria-label="${on ? 'Quitar de favoritos' : 'Guardar en favoritos'}: ${esc(name)}" title="${on ? 'Quitar de favoritos' : 'Guardar en favoritos'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${HEART_PATH}" fill="none" stroke="#1d1d1f" stroke-width="2" stroke-linejoin="round"/></svg></button>`;
+}
+function bandHtml(i, o) {
+  const w = W[i], open = !!o.open;
+  const n = pool().filter(g => dist(g, i) <= S.T).length;
+  return `<div class="band${open ? ' open' : ''}${o.fav ? '' : ' no-fav'}" ${o.action ? `data-action="${o.action}" role="button" tabindex="0" aria-expanded="${open}"` : ''} data-w="${i}" style="--bg:${w.hex};--ink:${o.ink}">
+    ${o.fav ? favBtn(i) : ''}
+    <div class="band-head"><span class="band-k">${esc(o.kicker)}</span><span class="band-name">${esc(w.name)}.</span><span class="band-tag">${esc(DESC[i][0])}</span></div>
+    <div class="band-body">
+      ${pinIcon(o.pinColors || [i])}
+      <dl class="specs"><div><dt>Transmite</dt><dd>${esc(DESC[i][1])}</dd></div><div><dt>Te recuerda a</dt><dd>${esc(DESC[i][2])}</dd></div><div><dt>Lúcelo en</dt><dd>${esc(DESC[i][3])}</dd></div></dl>
+      <span class="vlabel" aria-hidden="true">SANZO WADA</span>
+      ${o.actions === false ? '' : `<div class="band-actions"><button class="band-btn" data-action="open-color" data-w="${i}">Ver sus ${w.combos.length} combinaciones</button><span class="band-note">${n ? `Tienes ${n} ${n === 1 ? 'prenda' : 'prendas'} de este color` : 'Aún no tienes prendas de este color'}</span></div>`}
+    </div>
+  </div>`;
+}
+function comboAccordion(c, openIdx) {
+  return `<div class="acc" role="group" aria-label="Combinación ${c.no}">${c.colors.map((i, k) => bandHtml(i, { open: k === (openIdx || 0), action: 'acc', ink: inkAmong(i, c.colors), kicker: `Color ${String(k + 1).padStart(2, '0')}`, pinColors: c.colors, actions: false })).join('')}</div>`;
+}
+function toggleBand(el, single) {
+  const list = el.parentElement;
+  const wasOpen = el.classList.contains('open');
+  if (single && wasOpen) return;
+  list.querySelectorAll(':scope > .band.open').forEach(b => { b.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); });
+  if (!wasOpen) {
+    el.classList.add('open'); el.setAttribute('aria-expanded', 'true');
+    if (!single) { S.openBand = Number(el.dataset.w); setTimeout(() => el.scrollIntoView({ block: 'nearest', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }), 460); }
+  } else if (!single) S.openBand = null;
+}
+
 /* ---------- Hojas ---------- */
 function openSheet(type, data) { S.stack.push({ type, data: data || {} }); S.armed = null; renderSheet(); }
 function closeSheet() { S.stack.pop(); S.armed = null; renderSheet(); }
@@ -1017,7 +2219,9 @@ function renderSheet() {
   const sh = $('#sheet'), panel = $('#sheet-panel');
   const top = S.stack[S.stack.length - 1];
   if (!top) { if (!sh.hidden) { sh.hidden = true; panel.innerHTML = ''; } return; }
-  const prevFocus = document.activeElement && document.activeElement.id;
+  const ae = document.activeElement, prevFocus = ae && ae.id;
+  // Guardar dónde estaba el cursor para no perderlo al redibujar (si no, se escribe al revés)
+  let sel = null; try { if (ae && typeof ae.selectionStart === 'number') sel = [ae.selectionStart, ae.selectionEnd]; } catch (e) {}
   const scroll = panel.scrollTop;
   const back = S.stack.length > 1;
   const { title, body } = SHEETS[top.type](top.data);
@@ -1027,8 +2231,9 @@ function renderSheet() {
   const wasHidden = sh.hidden;
   sh.hidden = false;
   panel.scrollTop = wasHidden ? 0 : scroll;
-  if (prevFocus) { const el = document.getElementById(prevFocus); if (el && panel.contains(el)) el.focus(); }
+  if (prevFocus) { const el = document.getElementById(prevFocus); if (el && panel.contains(el)) { el.focus(); if (sel) try { el.setSelectionRange(sel[0], sel[1]); } catch (e) {} } }
   if (top.type === 'draft' && S.draft && S.draft.step === 'cut') mountCutter();
+  if ($('#fab-box')) mountFabric();
 }
 function catChips(sel, action) {
   return `<div class="chips" role="group" aria-label="Tipo de prenda">${CATS.map(c => `<button class="chip" data-action="${action}" data-cat="${c.id}" aria-pressed="${sel === c.id}">${c.chip}</button>`).join('')}</div>`;
@@ -1052,17 +2257,81 @@ const SHEETS = {
       <button class="add-opt" data-action="imagine"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20L16 8M14 4v3M20 10h-3M18.5 5.5l-2 2"/></svg></span><span><b>Imaginar prenda</b><span>Algo que aún no tienes, para ver con qué combina</span></span></button>
     </div>` };
   },
+  feedback() {
+    const f = S.fb || (S.fb = { rate: 0, tags: [], good: '', better: '' });
+    if (f.share) {
+      const txt = fbText(f);
+      return { title: 'Envía tu opinión', body: `<p style="margin:0">No pudimos guardarla desde aquí. Envíala por WhatsApp o cópiala y mándala a quien te invitó a probar la app.</p>
+        <textarea readonly aria-label="Tu opinión">${esc(txt)}</textarea>
+        <div class="row"><a class="btn primary" href="https://wa.me/?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener noreferrer">Enviar por WhatsApp</a><button class="btn" data-action="fb-copy">Copiar texto</button></div>` };
+    }
+    const can = f.rate || f.tags.length || f.good.trim() || f.better.trim();
+    return { title: '¿Qué te parece la app?', body: `
+      <div class="fb-faces" role="group" aria-label="Calificación">${FB_FACES.map(([e, l], k) => `<button class="fb-face" data-action="fb-rate" data-v="${k + 1}" aria-pressed="${f.rate === k + 1}" aria-label="${l}" title="${l}">${e}</button>`).join('')}</div>
+      <div class="field"><span class="eyebrow">Marca lo que aplique</span><div class="chips">${FB_TAGS.map(t => `<button class="chip" data-action="fb-tag" data-v="${esc(t)}" aria-pressed="${f.tags.includes(t)}">${esc(t)}</button>`).join('')}</div></div>
+      <div class="field"><label for="fb-good">¿Qué fue lo que más te gustó?</label><textarea id="fb-good" maxlength="1200" placeholder="Opcional">${esc(f.good)}</textarea></div>
+      <div class="field"><label for="fb-better">¿Qué mejorarías o qué te costó?</label><textarea id="fb-better" maxlength="1200" placeholder="Opcional">${esc(f.better)}</textarea></div>
+      <div class="row"><button class="btn primary" data-action="fb-send"${can && !f.sending ? '' : ' disabled'}>${f.sending ? 'Enviando…' : 'Enviar opinión'}</button></div>
+      <span class="hint">Se envía junto con la pantalla en la que estabas y cuántas prendas tienes. Nada más.</span>` };
+  },
+  fbadmin() {
+    const a = S.fbAll || { loading: true, list: [] };
+    if (a.loading) return { title: 'Comentarios de testers', body: loaderHtml('Cargando comentarios…') };
+    if (a.error) return { title: 'Comentarios de testers', body: '<p>No se pudieron cargar los comentarios.</p>' };
+    const avg = a.list.filter(x => x.rate).reduce((s, x, _, arr) => s + x.rate / arr.length, 0);
+    return { title: `Comentarios de testers · ${a.list.length}`, body: a.list.length ? `
+      ${avg ? `<p style="margin:0">Promedio: <b>${FB_FACES[Math.round(avg) - 1][0]} ${avg.toFixed(1)} de 5</b></p>` : ''}
+      ${a.list.map(x => `<div class="fb-item"><div class="fb-h"><b>${esc(x.who)}</b><span>${x.rate ? FB_FACES[x.rate - 1][0] + ' ' : ''}${new Date(x.at).toLocaleDateString('es-CO', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</span></div>
+        ${x.tags && x.tags.length ? `<div class="fb-tags">${x.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>` : ''}
+        ${x.good ? `<p>👍 ${esc(x.good)}</p>` : ''}${x.better ? `<p>🔧 ${esc(x.better)}</p>` : ''}
+        <span class="hint">${x.ejemplo ? 'Con el clóset de ejemplo' : `${x.prendas} prendas propias`} · ${x.apk ? 'APK' : 'Web'} · ${esc(x.app || '')}</span></div>`).join('')}`
+      : '<div class="empty">Todavía nadie ha dejado comentarios. Comparte la app con tus testers como Colaboradores.</div>' };
+  },
+  pasall() {
+    const res = S.pasRes || [];
+    return { title: res.length === 1 ? '1 outfit posible' : `${res.length} outfits posibles`, body: `<div class="pas-grid">${res.map((o, k) => `<button class="pas-mini${k === S.pasIdx ? ' cur' : ''}" data-action="pas-pick" data-k="${k}" aria-label="Outfit ${k + 1}, combinación ${o.combo.no}"><div class="stage"><div class="bgl" style="background:${pasBg(o)}"></div>${pasLayer(o)}</div>${pasStrip(o)}<span class="mini-no">N.º ${o.combo.no} · ${fitLabel(o.score)}</span></button>`).join('')}</div>` };
+  },
+  pasadj() {
+    const p = pool();
+    const opts = [`<option value="">Sorpréndeme: todo el clóset</option>`].concat(CATS.map(c => {
+      const gs = p.filter(g => g.category === c.id);
+      return gs.length ? `<optgroup label="${c.chip}">${gs.map(g => `<option value="${esc(g.id)}"${S.anchor === g.id ? ' selected' : ''}>${esc(g.name)}</option>`).join('')}</optgroup>` : '';
+    }));
+    const lp = (v, l) => `<button class="chip" data-action="look-pref" data-v="${v}" aria-pressed="${S.lookPref === v}">${l}</button>`;
+    return { title: 'Ajustar combinaciones', body: `
+      <p class="hint" style="margin:0">Para partir de una prenda, fíjala con 📌 en su fila: Wada completa el resto.</p>
+      <div class="field"><label for="f-tol">¿Qué tan fiel a la paleta de Wada?</label>
+        <input type="range" id="f-tol" min="8" max="30" step="1" value="${S.T}" aria-describedby="f-tol-h">
+        <div class="adj-scale"><span>Muy fiel</span><span>Más opciones</span></div>
+        <span class="hint" id="f-tol-h"><span id="f-tol-n">${(S.pasRes || []).length}</span> outfits con este ajuste.</span></div>
+      <div class="field"><span class="eyebrow">Mostrar mis prendas</span><div class="chips" role="group" aria-label="Mostrar mis prendas">${lp('photo', 'Fotos originales')}${lp('flat', 'Todas planchadas')}</div>
+        <span class="hint">Con fotos originales, solo se ven planchadas las prendas sin foto y las que planches tú desde su ficha.</span></div>
+      ${S.garments.length ? `<div class="field"><span class="eyebrow">Clóset de prueba</span><div class="row"><button class="btn small${S.demo ? ' primary' : ''}" data-action="${S.demo ? 'demo-off' : 'demo-on'}">${S.demo ? 'Salir del clóset de prueba' : 'Usar clóset de prueba con fotos reales'}</button></div>
+        <span class="hint">Más de 50 prendas reales fotografiadas en casa, para ver cómo se ve la app con ropa de verdad. Tu clóset no cambia.</span></div>` : ''}
+      <div class="field"><span class="eyebrow">Ayuda</span><div class="row"><button class="btn small" data-action="onb-again">Ver la bienvenida otra vez</button><button class="btn small" data-action="fb-open">Dar mi opinión</button>${S.isOwner && Store.anyDb ? '<button class="btn small" data-action="fb-admin">Comentarios de testers</button>' : ''}</div></div>
+      <p class="proto-ver">Clóset Wada · ${APP_VERSION}</p>` };
+  },
   draft() {
     const d = S.draft;
     if (!d) return { title: 'Nueva prenda', body: '' };
     if (d.step === 'loading') return { title: 'Nueva prenda', body: loaderHtml('Preparando la foto…') };
     if (d.step === 'error') return { title: 'Nueva prenda', body: `<p>${esc(d.error)}</p><div class="row"><label class="btn primary" for="in-camera">Tomar otra foto</label><label class="btn" for="in-gallery">Subir otra</label></div>` };
+    if (d.step === 'look' && d.look) {
+      return {
+        title: '¿Cómo quieres verla?',
+        body: `<p class="step"><span class="mono">3 / 3</span> Elige cómo se verá en tu clóset y en Combinar</p>
+          ${lookEditor(lookCtx())}
+          <span class="hint">Puedes cambiarlo cuando quieras desde la ficha de la prenda. Tu foto siempre queda guardada.</span>
+          <div class="row"><button class="btn" data-action="look-back">Volver</button>
+            <button class="btn primary" data-action="save-draft"${d.saving ? ' disabled' : ''}>${d.saving ? 'Guardando…' : 'Guardar en el clóset'}</button></div>`
+      };
+    }
     if (d.step === 'cut') {
       const c = d.cut;
       const tool = (id, label) => `<button class="chip" data-action="cut-tool" data-tool="${id}" aria-pressed="${c.tool === id}">${label}</button>`;
       return {
         title: 'Recortar prenda',
-        body: `<p class="step"><span class="mono">1 / 2</span> Deja visible solo la prenda</p>
+        body: `<p class="step"><span class="mono">1 / 3</span> Deja visible solo la prenda</p>
           <div class="cutbox"><canvas id="cut-canvas" aria-label="Foto de la prenda para recortar"></canvas></div>
           <p class="hint" id="cut-help" style="margin:0">${CUT_HELP[c.tool]}</p>
           <div class="chips" role="group" aria-label="Herramienta de recorte">${tool('wand', 'Varita')}${tool('lasso', 'Lazo')}${tool('erase', 'Borrar')}${tool('restore', 'Restaurar')}</div>
@@ -1082,7 +2351,7 @@ const SHEETS = {
     if (!d.category) missing.push('elige el tipo de prenda');
     return {
       title: 'Confirmar color',
-      body: `<p class="step"><span class="mono">2 / 2</span> ¿Este es el color de tu prenda?</p>
+      body: `<p class="step"><span class="mono">2 / 3</span> ¿Este es el color de tu prenda?</p>
         <div class="cutbox"><img class="cutimg" src="${esc(d.preview)}" alt="Prenda recortada"></div>
         <div>${d.colors.map(confirmRow).join('')}</div>
         <span class="hint">A la izquierda, el color medido en tu foto. A la derecha, el color del diccionario de Wada más parecido.</span>
@@ -1090,8 +2359,8 @@ const SHEETS = {
         <div class="field"><label for="d-name">Nombre</label><input type="text" id="d-name" maxlength="60" placeholder="Ej. camisa de lino" value="${esc(d.name)}"></div>
         <label class="switch"><input type="checkbox" id="d-neutral"${d.neutral ? ' checked' : ''}> Tratar como neutro (combina con todo)</label>
         <div class="row"><button class="btn" data-action="cut-back">Volver a recortar</button>
-          <button class="btn primary" data-action="save-draft"${missing.length || d.saving ? ' disabled' : ''}>${d.saving ? 'Guardando…' : 'Guardar en el clóset'}</button></div>
-        ${missing.length ? `<span class="hint">Para guardar: ${missing.join(', ')}.</span>` : ''}`
+          <button class="btn primary" data-action="to-look"${missing.length ? ' disabled' : ''}>Siguiente: cómo se verá</button></div>
+        ${missing.length ? `<span class="hint">Para seguir: ${missing.join(', ')}.</span>` : ''}`
     };
   },
   imagine() {
@@ -1117,8 +2386,9 @@ const SHEETS = {
     const armed = S.armed === 'del-' + g.id;
     return {
       title: esc(g.name),
-      body: `<div class="${g.cutout ? 'cutbox' : 'hero-img'}">${gSrc(g) ? `<img src="${esc(gSrc(g))}" alt="${esc(g.name)}"${g.assetId && g.thumb ? ` data-fb="${esc(g.thumb)}"` : ''}>` : `<div class="bands">${gColors(g).map(c => `<span style="background:${W[c.wada].hex};flex:${c.weight}"></span>`).join('')}</div>`}</div>
-        ${ex ? `<p class="note" style="margin:0">Es una prenda de ejemplo. Registra tus prendas para editarlas.</p>` : ''}
+      body: `${ex && !g.demo ? `<div class="hero-look">${flatSvg(g)}</div>` : `<div class="field"><span class="eyebrow">Cómo se ve</span>${lookEditor({ kind: 'garment', g, look: lookOf(g), photo: gSrc(g), cutout: !!g.cutout })}
+          ${gSrc(g) && S.lookPref === 'flat' ? `<span class="hint">Ahora mismo todas las prendas se ven planchadas (Combinar › Ajustar).</span>` : ''}</div>`}
+        ${ex ? `<p class="note" style="margin:0">${g.demo ? 'Prenda del clóset de prueba: puedes plancharla para ver cómo queda, pero no se guarda.' : 'Es una prenda de ejemplo. Registra tus prendas para editarlas.'}</p>` : ''}
         ${ex ? '' : `<div class="field"><label for="g-name">Nombre</label><input type="text" id="g-name" maxlength="60" value="${esc(g.name)}" data-id="${esc(g.id)}"></div>`}
         <div class="field"><span class="eyebrow">Tipo${g.pattern ? ' · ' + esc(g.pattern) : ''}</span>${ex ? `<span>${CAT[g.category].chip}</span>` : catChips(g.category, 'garment-cat')}</div>
         <div class="field"><span class="eyebrow">Colores</span><div>${colorRows(g.colors, 'garment', !ex)}</div></div>
@@ -1167,9 +2437,7 @@ const SHEETS = {
       .sort((a, b) => (b.have / b.c.colors.length) - (a.have / a.c.colors.length));
     return {
       title: esc(w.name),
-      body: `<div class="hero-img"><div class="bands"><span style="background:${w.hex}"></span></div></div>
-        <span class="mono muted">Color ${w.i + 1} de 159 · ${w.hex} · L*a*b* ${w.lab.map(v => Math.round(v)).join(' / ')}</span>
-        ${pinBtn([w.i], 'Ver outfits de este color en Pinterest')}
+      body: `<div class="acc" style="height:420px">${bandHtml(w.i, { open: true, ink: DICT_INK[w.i], kicker: `Color ${String(w.i + 1).padStart(3, '0')}`, actions: false, fav: true })}</div>
         <div class="field"><span class="eyebrow">En tu clóset</span>
           ${mine.length ? `<div class="list">${mine.map(x => `<div class="need">${media(x.g)}<span>${esc(x.g.name)}</span><span class="mono muted">ΔE ${round1(x.d)}</span></div>`).join('')}</div>` : `<span class="muted">Ninguna prenda tiene este color a tolerancia ΔE ${S.T}.</span>`}
           <div><button class="btn small" data-action="imagine-from" data-w="${w.i}">Imaginar una prenda de este color</button></div></div>
@@ -1188,8 +2456,7 @@ const SHEETS = {
     const res = suggest(p, { T: S.T, onlyCombo: c.no, limit: 1 });
     return {
       title: `Combinación N.º ${c.no}`,
-      body: `${paletteHtml(c.colors)}
-        ${pinBtn(c.colors)}
+      body: `${comboAccordion(c, data.openIdx)}
         <div class="field"><span class="eyebrow">Color por color</span><div class="list">
         ${rows.map(r => r.g ? `<div class="need">${media(r.g)}<span><b style="font-family:var(--f-display)">${esc(W[r.i].name)}</b><br><span class="muted">${esc(r.g.name)}</span></span><span class="mono muted">ΔE ${round1(r.d)}</span></div>`
           : `<div class="need"><i style="--c:${W[r.i].hex}"></i><span><b style="font-family:var(--f-display)">${esc(W[r.i].name)}</b><br><span class="muted">Te falta una prenda de este color</span></span><button class="btn small" data-action="imagine-from" data-w="${r.i}">Imaginar</button></div>`).join('')}
@@ -1461,7 +2728,8 @@ async function saveDraft() {
   const doc = {
     name: (d.name || '').trim() || `${CAT[d.category].noun} ${W[clean[0].wada].name}`,
     category: d.category, imagined: false, cutout: true, colors: clean, neutral: !!d.neutral,
-    assetId: assetId || null, thumb: d.thumb, createdAt: Date.now(), archived: false
+    assetId: assetId || null, thumb: d.thumb, createdAt: Date.now(), archived: false,
+    look: d.look ? { mode: d.look.mode, chosen: !!d.look.chosen, shape: d.look.shape, pattern: d.look.pattern, fabric: d.look.pattern === 'tela' ? (d.look.fabric || null) : null, fabricSize: d.look.fabricSize || null } : null
   };
   try {
     const id = await Store.addGarment(doc);
@@ -1493,6 +2761,100 @@ const A = {
   filter(el) { S.filter = el.dataset.f; render(); },
   'add-menu'() { S.stack = [{ type: 'add', data: {} }]; renderSheet(); },
   imagine() { S.imagine = { category: '', wada: null, name: '', q: '' }; S.stack = [{ type: 'imagine', data: {} }]; renderSheet(); },
+  band(el) { toggleBand(el, false); },
+  'pas-next'() { pasGo(1); },
+  'pas-prev'() { pasGo(-1); },
+  'pas-all'() { openSheet('pasall'); },
+  'pas-adjust'() { openSheet('pasadj'); },
+  'pas-pick'(el) { S.pasIdx = Number(el.dataset.k); const o = S.pasRes[S.pasIdx]; closeAll(); S.dsearch = false; window.scrollTo({ top: 0 }); if (o) { S.dr.cyc = null; drApply(o); } },
+  async 'demo-on'() {
+    toast('Cargando el clóset de prueba…');
+    if (!(await loadDemo())) { toast('No se pudo cargar el clóset de prueba.'); return; }
+    S.demo = true; demoReset(); closeAll(); render(); window.scrollTo({ top: 0 }); toast(`Clóset de prueba: ${DEMO.length} prendas reales.`);
+  },
+  'demo-off'() { S.demo = false; demoReset(); closeAll(); render(); window.scrollTo({ top: 0 }); },
+  'coach-ok'() { lsSet('closet-wada-coach', '1'); const c = document.querySelector('.coach'); if (c) c.remove(); },
+  'onb-again'() { closeAll(); Onb.open(); },
+  'fb-open'() { S.fb = null; openSheet('feedback'); },
+  'fb-admin'() { openSheet('fbadmin'); fbLoadAll(); },
+  'fb-rate'(el) { S.fb.rate = Number(el.dataset.v); renderSheet(); },
+  'fb-tag'(el) { const t = el.dataset.v, f = S.fb; f.tags = f.tags.includes(t) ? f.tags.filter(x => x !== t) : f.tags.concat([t]); renderSheet(); },
+  'fb-send'() { fbSend(); },
+  async 'fb-copy'() { try { await navigator.clipboard.writeText(fbText(S.fb)); toast('Copiado. Pégalo en un mensaje.'); } catch (e) { toast('No se pudo copiar: selecciona el texto y cópialo.'); } },
+  'dr-extra'(el) { const k = el.dataset.k; S.dr.extra[k] = !S.dr.extra[k]; if (!S.dr.extra[k]) delete S.dr.pin[k]; S.dr.cyc = null; S.dr.enter = false; render(); },
+  'dr-pin'(el) {
+    const k = el.dataset.row; S.dr.pin[k] = !S.dr.pin[k]; if (!S.dr.pin[k]) delete S.dr.pin[k];
+    S.dr.cyc = null; render();
+    const g = findG(S.dr.sel[k]);
+  },
+  'ds-close'() { S.dsearch = false; render(); window.scrollTo({ top: 0 }); },
+  'ds-cat'(el) { S.dcat = el.dataset.c; render(); },
+  'ds-col'(el) { const w = Number(el.dataset.w); S.dcol = S.dcol === w ? null : w; render(); },
+  'ds-clear'() { S.dcat = ''; S.dcol = null; S.dq = ''; render(); },
+  'ds-pick'(el) { const g = findG(el.dataset.id); if (!g) return; drPut(g); S.dsearch = false; render(); window.scrollTo({ top: 0 }); toast(`Te pusiste ${g.name}.`); },
+  'ds-pin'(el) {
+    const g = findG(el.dataset.id); if (!g) return;
+    const k = drRowOf(g), on = S.dr.sel[k] === g.id && S.dr.pin[k];
+    if (on) delete S.dr.pin[k]; else drPut(g, true);
+    render();
+  },
+  'dr-tap'(el) {
+    const track = el.parentElement; if (track.dataset.justDragged) return;
+    if (el.classList.contains('cur')) { openSheet('garment', { id: el.dataset.id }); return; }
+    drCenter(track, el, !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  },
+  'dr-add'(el) { S.imagine = { category: el.dataset.cat, wada: null, name: '', q: '' }; S.stack = [{ type: 'imagine', data: {} }]; renderSheet(); },
+  'dr-magic'() {
+    const sig = drSig();
+    const c = S.dr.cyc && S.dr.cyc.sig === sig ? S.dr.cyc : (S.dr.cyc = { sig, list: drComplete(), i: -1 });
+    const pins = drPinned();
+    if (!c.list.length) { toast(pins.length ? 'Wada no encontró cómo completar lo que fijaste. Suelta una prenda o prueba en Ajustar.' : 'No encontré combinaciones completas en tu clóset.'); return; }
+    c.i = (c.i + 1) % c.list.length;
+    drApply(c.list[c.i]);
+    S.dr.cyc.sig = drSig();
+    if (c.list.length > 1) toast(`Opción ${c.i + 1} de ${c.list.length}${pins.length ? ' con lo que fijaste' : ''}`);
+  },
+  'clear-anchor'() { S.anchor = ''; S.pasIdx = 0; render(); },
+  'look-pref'(el) { S.lookPref = el.dataset.v; savePrefs(); render(); },
+  'to-look'() {
+    const d = S.draft; if (!d) return;
+    const shapes = SHAPE_BY_CAT[d.category] || SHAPE_BY_CAT.top;
+    if (!d.look) d.look = Object.assign(suggestLook({ category: d.category, colors: d.colors }), { mode: 'photo' });
+    if (!shapes.includes(d.look.shape)) d.look.shape = shapes[0];
+    d.step = 'look'; renderSheet();
+    const pn = $('#sheet-panel'); if (pn) pn.scrollTop = 0;
+  },
+  'look-back'() { if (S.draft) { S.draft.step = 'confirm'; renderSheet(); } },
+  async 'look-set'(el) {
+    const ctx = lookCtx(); if (!ctx) return;
+    const k = el.dataset.k, v = el.dataset.v;
+    const L = Object.assign({}, ctx.look, { [k]: v, chosen: true });
+    if (k !== 'mode') L.mode = 'flat';
+    if (ctx.kind === 'draft') { S.draft.look = L; renderSheet(); return; }
+    if (ctx.g.demo) { ctx.g.look = L; render(); return; }
+    if (ctx.g.example) return;
+    try { await Store.updateGarment(ctx.g.id, { look: L }); } catch (e) { toast('No se pudo actualizar.'); }
+  },
+  acc(el) { toggleBand(el, true); },
+  'dict-view'(el) { S.dictView = el.dataset.v; S.openBand = null; savePrefs(); render(); window.scrollTo({ top: 0 }); },
+  fav(el) {
+    const i = Number(el.dataset.w), on = isFav(i);
+    S.favs = on ? S.favs.filter(x => x !== i) : S.favs.concat([i]);
+    Store.saveFavs();
+    const inFavView = S.tab === 'dict' && (S.dictView || (on ? 'fav' : 'all')) === 'fav';
+    {
+      // Actualizar solo el corazón para no cortar la animación de la franja
+      el.classList.toggle('on', !on); el.setAttribute('aria-pressed', String(!on));
+      const lbl = (!on ? 'Quitar de favoritos' : 'Guardar en favoritos');
+      el.setAttribute('aria-label', lbl + ': ' + W[i].name); el.title = lbl;
+      el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop');
+      const n = document.querySelector('[data-action="dict-view"][data-v="fav"] .n'); if (n) n.textContent = S.favs.length;
+    }
+    if (inFavView && (on || S.stack.length)) { if (on && S.openBand === i) S.openBand = null; render(); }
+    toast(on ? 'Quitado de tus favoritos.' : 'Guardado en tus favoritos ♥');
+  },
+  'next-palette'() { S.palShift = (S.palShift || 0) + 1; render(); },
+  'color-filter'(el) { const w = Number(el.dataset.w); S.colorF = S.colorF === w ? null : w; render(); },
   'open-ideas'(el) { openSheet('ideas', { id: el.dataset.id }); },
   'imagine-from'(el) { S.imagine = { category: el.dataset.cat || '', wada: Number(el.dataset.w), name: '', q: '' }; S.stack = [{ type: 'imagine', data: {} }]; renderSheet(); },
   'imagine-cat'(el) { S.imagine.category = el.dataset.cat; renderSheet(); },
@@ -1538,7 +2900,7 @@ const A = {
     const id = S.stack[S.stack.length - 1].data.id;
     try { await Store.updateGarment(id, { category: el.dataset.cat }); } catch (e) { toast('No se pudo cambiar el tipo.'); }
   },
-  'combine-with'(el) { S.anchor = el.dataset.id; S.tab = 'combine'; savePrefs(); closeAll(); render(); window.scrollTo({ top: 0 }); },
+  'combine-with'(el) { const g = findG(el.dataset.id); S.tab = 'combine'; savePrefs(); closeAll(); S.dr.init = true; S.dsearch = false; if (g) { S.dr.pin = {}; drPut(g, true); } render(); window.scrollTo({ top: 0 }); if (g) A['dr-magic'](); },
   async archive(el) {
     const g = findG(el.dataset.id);
     try { await Store.updateGarment(g.id, { archived: !g.archived }); toast(g.archived ? 'La prenda volvió al clóset.' : 'Prenda archivada.'); closeAll(); }
@@ -1572,10 +2934,24 @@ document.addEventListener('click', e => {
   const fn = A[el.dataset.action];
   if (fn) { e.preventDefault(); fn(el); }
 });
+document.addEventListener('focusin', e => {
+  if (e.target && e.target.id === 'f-dq' && !S.dsearch) { S.dsearch = true; render(); const i = $('#f-dq'); if (i) i.focus(); }
+});
 document.addEventListener('input', e => {
   const t = e.target;
-  if (t.id === 'f-tol') { S.T = Number(t.value); savePrefs(); render(); }
+  if (t.id === 'f-tol') {
+    S.T = Number(t.value); savePrefs();
+    if (S.stack.length) { const n = $('#f-tol-n'); if (n) n.textContent = drComplete().length; }
+    else render();
+  }
+  else if (t.id === 'fab-size' && S.fab) { S.fab.s = Number(t.value) / 100; const b = $('#fab-box'); if (b && b._place) b._place(); }
   else if (t.id === 'f-dict') { S.dictQuery = t.value; render(); }
+  else if (t.id === 'f-dq') { S.dq = t.value; S.dsearch = true; render(); }
+  else if ((t.id === 'fb-good' || t.id === 'fb-better') && S.fb) {
+    const was = !!(S.fb.rate || S.fb.tags.length || S.fb.good.trim() || S.fb.better.trim());
+    S.fb[t.id === 'fb-good' ? 'good' : 'better'] = t.value;
+    const b = document.querySelector('[data-action="fb-send"]'); if (b) b.disabled = !(S.fb.rate || S.fb.tags.length || S.fb.good.trim() || S.fb.better.trim());
+  }
   else if (t.id === 'f-search') { S.query = t.value; render(); }
   else if (t.id === 'd-name' && S.draft) S.draft.name = t.value;
   else if ((t.id === 'c-tol' || t.id === 'c-brush') && S.draft && S.draft.cut) {
@@ -1589,7 +2965,9 @@ document.addEventListener('input', e => {
 document.addEventListener('change', async e => {
   const t = e.target;
   if (t.id === 'in-camera' || t.id === 'in-gallery') { const f = t.files && t.files[0]; t.value = ''; handleFile(f); }
-  else if (t.id === 'f-anchor') { S.anchor = t.value; render(); }
+  else if (t.id === 'f-anchor') { S.anchor = t.value; S.pasIdx = 0; render(); }
+  else if (t.id === 'f-tol') { S.pasIdx = 0; render(); }
+  else if (t.id === 'fab-size') { extractFabric(); }
   else if (t.id === 'd-neutral' && S.draft) { S.draft.neutral = t.checked; S.draft.neutralTouched = true; }
   else if (t.id === 'g-neutral') { try { await Store.updateGarment(t.dataset.id, { neutral: t.checked }); } catch (er) { toast('No se pudo actualizar.'); } }
   else if (t.id === 'g-name') {
@@ -1597,7 +2975,12 @@ document.addEventListener('change', async e => {
     if (v) { try { await Store.updateGarment(t.dataset.id, { name: v }); toast('Nombre actualizado.'); } catch (er) { toast('No se pudo cambiar el nombre.'); } }
   }
 });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && S.stack.length) closeAll(); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && S.stack.length) { closeAll(); return; }
+  if (e.target && e.target.id === 'stage' && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { e.preventDefault(); pasGo(e.key === 'ArrowRight' ? 1 : -1); return; }
+  const el = e.target;
+  if ((e.key === 'Enter' || e.key === ' ') && el && el.getAttribute && el.getAttribute('role') === 'button' && el.dataset.action && A[el.dataset.action]) { e.preventDefault(); A[el.dataset.action](el); }
+});
 document.addEventListener('error', e => {
   const t = e.target;
   if (t && t.tagName === 'IMG' && t.dataset.fb && t.src !== t.dataset.fb) t.src = t.dataset.fb;
@@ -1610,7 +2993,7 @@ if (window.Capacitor) {
 }
 render();
 Store.init();
+// El clóset de ejemplo usa fotos reales en cuanto cargan
+loadDemo().then(ok => { if (ok && usingExamples() && !S.demo) { demoReset(); render(); } });
 </script>
-
-</body>
-</html>
+</body></html>
