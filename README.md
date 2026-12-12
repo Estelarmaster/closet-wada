@@ -90,4 +90,4 @@ Toda la app vive en `www/index.html` (HTML, CSS y JavaScript en un solo archivo,
 
 ## Licencia
 
-© 2026 Estelarmaster. **Todos los derechos reservados.** El código se publica solo para consulta; no se permite copiarlo, modificarlo ni usarlo sin autorización. Ver [LICENSE](LICENSE).
+© 2026 Joshua David Bobadilla Diaz (Estelarmaster). **Todos los derechos reservados.** El código se publica solo para consulta; no se permite copiarlo, modificarlo ni usarlo sin autorización. Ver [LICENSE](LICENSE).
